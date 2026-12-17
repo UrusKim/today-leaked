@@ -18,7 +18,16 @@
     ],
     "headers": [
       {
-        "source": "**/*.@(js|css|svg|png|jpg|webp|woff2)",
+        "source": "/@(sw.js|manifest.json|index.html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**/*.@(js|css|svg|png|jpg|webp|woff2)",
         "headers": [
           {
             "key": "Cache-Control",

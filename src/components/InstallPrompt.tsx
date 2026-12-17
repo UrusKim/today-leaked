@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Download, Monitor, Share, Smartphone, X } from 'lucide-react';
+import { Download, ExternalLink, Monitor, Share, Smartphone, X } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
+declare global {
+  interface Window {
+    __pwaDeferredPrompt?: BeforeInstallPromptEvent | null;
+  }
 }
 
 interface InstallPromptProps {
@@ -17,23 +23,30 @@ function detectPlatform() {
   const ua = navigator.userAgent;
   const isIOS = /iPad|iPhone|iPod/.test(ua);
   const isAndroid = /Android/.test(ua);
+  const isSamsung = /SamsungBrowser/i.test(ua);
+  const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|BAND/i.test(ua);
   const isMobile = isIOS || isAndroid;
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
     (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-  return { isIOS, isAndroid, isMobile, isStandalone };
+  return { isIOS, isAndroid, isSamsung, isInApp, isMobile, isStandalone };
 }
 
 export function InstallPrompt({
   externalOpenSignal,
   onStandaloneDetected,
 }: InstallPromptProps) {
-  const [{ isIOS, isAndroid, isMobile, isStandalone }] = useState(detectPlatform);
+  const [{ isIOS, isAndroid, isSamsung, isInApp, isMobile, isStandalone }] =
+    useState(detectPlatform);
   const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
+    useState<BeforeInstallPromptEvent | null>(
+      () => window.__pwaDeferredPrompt ?? null
+    );
   const [showBanner, setShowBanner] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
   const [installing, setInstalling] = useState(false);
+
+  const chromeIntentUrl = `intent://${window.location.host}${window.location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
 
   useEffect(() => {
     onStandaloneDetected?.(isStandalone);
@@ -42,44 +55,53 @@ export function InstallPrompt({
   useEffect(() => {
     if (isStandalone) return;
 
+    const syncPrompt = () => {
+      if (window.__pwaDeferredPrompt) {
+        setDeferredPrompt(window.__pwaDeferredPrompt);
+        if (!localStorage.getItem(DISMISS_KEY)) {
+          setShowBanner(true);
+        }
+      }
+    };
+
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-      if (!localStorage.getItem(DISMISS_KEY)) {
-        setShowBanner(true);
-      }
+      window.__pwaDeferredPrompt = e as BeforeInstallPromptEvent;
+      syncPrompt();
     };
 
     const onInstalled = () => {
       setShowBanner(false);
       setShowGuide(false);
+      window.__pwaDeferredPrompt = null;
       setDeferredPrompt(null);
       localStorage.setItem(DISMISS_KEY, '1');
       onStandaloneDetected?.(true);
     };
 
+    syncPrompt();
+    window.addEventListener('pwa-prompt-ready', syncPrompt);
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
     window.addEventListener('appinstalled', onInstalled);
 
-    // First-time visitor popup (iOS, PC, or Android browsers where beforeinstallprompt is delayed/unsupported)
     let timer: number | undefined;
     if (!localStorage.getItem(DISMISS_KEY)) {
       timer = window.setTimeout(() => {
         setShowBanner(true);
-      }, 1800);
+      }, 1500);
     }
 
     return () => {
       if (timer) window.clearTimeout(timer);
+      window.removeEventListener('pwa-prompt-ready', syncPrompt);
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
       window.removeEventListener('appinstalled', onInstalled);
     };
   }, [isStandalone, onStandaloneDetected]);
 
-  // Triggered when user clicks the header "앱 설치" button
   useEffect(() => {
     if (externalOpenSignal === 0 || isStandalone) return;
-    if (deferredPrompt) {
+    if (deferredPrompt || window.__pwaDeferredPrompt) {
       handleInstallClick();
     } else {
       setShowBanner(false);
@@ -89,19 +111,25 @@ export function InstallPrompt({
   }, [externalOpenSignal]);
 
   const handleInstallClick = async () => {
-    if (deferredPrompt) {
+    const promptEvt = deferredPrompt ?? window.__pwaDeferredPrompt;
+    if (promptEvt) {
       setInstalling(true);
       try {
-        await deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
+        await promptEvt.prompt();
+        const choice = await promptEvt.userChoice;
         if (choice.outcome === 'accepted') {
           setShowBanner(false);
           localStorage.setItem(DISMISS_KEY, '1');
         }
       } finally {
+        window.__pwaDeferredPrompt = null;
         setDeferredPrompt(null);
         setInstalling(false);
       }
+      return;
+    }
+    if (isAndroid && isInApp) {
+      window.location.href = chromeIntentUrl;
       return;
     }
     setShowBanner(false);
@@ -120,6 +148,8 @@ export function InstallPrompt({
 
   if (isStandalone) return null;
 
+  const canNativeInstall = Boolean(deferredPrompt || window.__pwaDeferredPrompt);
+
   return (
     <>
       {/* First-visit Bottom Floating Popup Banner */}
@@ -137,7 +167,11 @@ export function InstallPrompt({
               <strong>
                 {isMobile ? '홈 화면에 바로가기 추가' : '바탕화면에 앱으로 설치'}
               </strong>
-              <span>새 개인정보 유출 소식을 앱처럼 한 번에 확인하세요</span>
+              <span>
+                {isAndroid && isInApp
+                  ? '인앱 브라우저에서는 Chrome으로 열어야 설치됩니다'
+                  : '새 개인정보 유출 소식을 앱처럼 한 번에 확인하세요'}
+              </span>
             </div>
             <div className="pwa-banner-actions">
               <button
@@ -146,12 +180,21 @@ export function InstallPrompt({
                 onClick={handleInstallClick}
                 disabled={installing}
               >
-                <Download size={13} />
-                {installing
-                  ? '설치 중...'
-                  : deferredPrompt
-                  ? '바로 설치'
-                  : '추가 방법'}
+                {isAndroid && isInApp && !canNativeInstall ? (
+                  <>
+                    <ExternalLink size={13} />
+                    크롬으로 설치
+                  </>
+                ) : (
+                  <>
+                    <Download size={13} />
+                    {installing
+                      ? '설치 중...'
+                      : canNativeInstall
+                      ? '바로 설치'
+                      : '추가 방법'}
+                  </>
+                )}
               </button>
               <button
                 type="button"
@@ -167,7 +210,7 @@ export function InstallPrompt({
         </aside>
       )}
 
-      {/* Platform-specific Manual Guide Modal (iOS / Android In-app / Desktop) */}
+      {/* Platform-specific Manual Guide Modal */}
       {showGuide && (
         <div
           className="pwa-overlay"
@@ -199,7 +242,7 @@ export function InstallPrompt({
                   {isIOS
                     ? '아이폰 홈 화면에 추가'
                     : isAndroid
-                    ? '안드로이드 홈 화면에 추가'
+                    ? '갤럭시·안드로이드 홈 화면에 추가'
                     : 'PC 바탕화면·앱 바로가기 추가'}
                 </h3>
                 <p>별도 앱스토어 없이 바로 실행할 수 있습니다.</p>
@@ -231,26 +274,66 @@ export function InstallPrompt({
                   </span>
                 </li>
               </ol>
+            ) : isAndroid && isInApp ? (
+              <>
+                <ol className="pwa-steps">
+                  <li>
+                    <span className="pwa-step-num">1</span>
+                    <span>
+                      카카오톡·네이버 등 <strong>인앱 브라우저</strong>에서는 홈 화면 바로가기 생성이 차단되어 있습니다.
+                    </span>
+                  </li>
+                  <li>
+                    <span className="pwa-step-num">2</span>
+                    <span>
+                      아래 <strong>“Chrome으로 열기”</strong> 버튼을 누르면 크롬에서 바로 설치 팝업이 뜹니다.
+                    </span>
+                  </li>
+                </ol>
+                <a
+                  href={chromeIntentUrl}
+                  className="pwa-install-btn"
+                  style={{ width: '100%', justifyContent: 'center', marginBottom: 14, padding: '10px 12px' }}
+                >
+                  <ExternalLink size={14} />
+                  Chrome으로 열어서 바로 설치하기
+                </a>
+              </>
+            ) : isAndroid && isSamsung ? (
+              <ol className="pwa-steps">
+                <li>
+                  <span className="pwa-step-num">1</span>
+                  <span>
+                    삼성 인터넷 주소창 오른쪽의 <strong>다운로드(↓) 아이콘</strong>을 누르면 바로 설치됩니다.
+                  </span>
+                </li>
+                <li>
+                  <span className="pwa-step-num">2</span>
+                  <span>
+                    아이콘이 안 보이면 하단 <strong>메뉴(≡) → 현재 페이지 추가 → 홈 화면</strong>을 선택하세요.
+                  </span>
+                </li>
+              </ol>
             ) : isAndroid ? (
               <ol className="pwa-steps">
                 <li>
                   <span className="pwa-step-num">1</span>
                   <span>
                     Chrome 우측 상단 <strong>메뉴(⋮)</strong>를 탭하세요.
-                    <br />
-                    <small>(카카오톡 등 인앱 브라우저라면 “다른 브라우저로 열기” 먼저 선택)</small>
                   </span>
                 </li>
                 <li>
                   <span className="pwa-step-num">2</span>
                   <span>
                     <strong>“홈 화면에 추가”</strong> 또는 <strong>“앱 설치”</strong>를 선택하세요.
+                    <br />
+                    <small>(이미 방금 새로고침 전이라면 1회 새로고침 후 “바로 설치”가 활성화됩니다)</small>
                   </span>
                 </li>
                 <li>
                   <span className="pwa-step-num">3</span>
                   <span>
-                    <strong>“설치”</strong>를 누르면 홈 화면에서 앱처럼 바로 열립니다.
+                    <strong>“설치”</strong>를 누르면 홈 화면에 아이콘이 생성됩니다.
                   </span>
                 </li>
               </ol>
@@ -268,19 +351,21 @@ export function InstallPrompt({
                     아이콘이 안 보이면 우측 상단 <strong>메뉴(⋮) → 전송, 저장 및 공유 → 바로가기 만들기(또는 앱으로 설치)</strong>를 선택하세요.
                   </span>
                 </li>
-                <li>
-                  <span className="pwa-step-num">3</span>
-                  <span>
-                    바탕화면이나 작업표시줄에서 바로 실행할 수 있습니다.
-                  </span>
-                </li>
               </ol>
             )}
 
             <div className="pwa-modal-foot">
               <span className="pwa-device-tag">
                 {isMobile ? <Smartphone size={12} /> : <Monitor size={12} />}
-                {isIOS ? 'iOS Safari' : isAndroid ? 'Android Chrome' : 'Desktop Chrome · Edge'}
+                {isIOS
+                  ? 'iOS Safari'
+                  : isAndroid && isInApp
+                  ? '안드로이드 인앱 브라우저'
+                  : isAndroid && isSamsung
+                  ? '삼성 인터넷'
+                  : isAndroid
+                  ? 'Android Chrome'
+                  : 'Desktop Chrome · Edge'}
               </span>
               <button type="button" className="btn-dark" onClick={handleDismiss}>
                 확인했습니다
