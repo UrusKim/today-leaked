@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Heart, MessageSquare, Send, Trash2, X } from 'lucide-react';
+import { Icon } from './Icon';
 import { trackEvent } from '../utils/analytics';
 
 const BOARD_BASE =
@@ -214,7 +214,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       <div className="board-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="board-header">
           <div className="board-title-group">
-            <MessageSquare size={18} color="#d9261c" />
+            <Icon name="chat-square-text" size={18} style={{ color: '#d9261c' }} />
             <div>
               <h2>유출 제보 · 자유 게시판</h2>
               <p>빠진 유출 사건 제보나 피해 경험, 대응 팁을 자유롭게 남겨주세요.</p>
@@ -226,7 +226,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             onClick={onClose}
             aria-label="게시판 닫기"
           >
-            <X size={20} />
+            <Icon name="x-lg" size={20} />
           </button>
         </div>
 
@@ -258,7 +258,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
               className="board-submit-btn"
               disabled={submitting || !text.trim()}
             >
-              <Send size={14} />
+              <Icon name="send" size={14} />
               {submitting ? '등록 중' : '등록'}
             </button>
           </div>
@@ -296,7 +296,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                         onClick={() => handleLike(post)}
                         aria-label="공감"
                       >
-                        <Heart size={13} fill={isLiked ? 'currentColor' : 'none'} />
+                        <Icon name={isLiked ? 'heart-fill' : 'heart'} size={13} />
                         <span>{post.likes}</span>
                       </button>
                       {isMine && (
@@ -307,7 +307,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                           aria-label="삭제"
                           title="내 글 삭제"
                         >
-                          <Trash2 size={13} />
+                          <Icon name="trash3" size={13} />
                         </button>
                       )}
                     </div>

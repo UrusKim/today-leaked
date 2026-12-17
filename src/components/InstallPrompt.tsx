@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, ExternalLink, Monitor, Share, Smartphone, X } from 'lucide-react';
+import { Icon } from './Icon';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -182,12 +182,12 @@ export function InstallPrompt({
               >
                 {isAndroid && isInApp && !canNativeInstall ? (
                   <>
-                    <ExternalLink size={13} />
+                    <Icon name="box-arrow-up-right" size={13} />
                     크롬으로 설치
                   </>
                 ) : (
                   <>
-                    <Download size={13} />
+                    <Icon name="download" size={13} />
                     {installing
                       ? '다운로드 중...'
                       : canNativeInstall
@@ -203,7 +203,7 @@ export function InstallPrompt({
                 aria-label="닫기"
                 title="다시 보지 않기"
               >
-                <X size={16} />
+                <Icon name="x-lg" size={16} />
               </button>
             </div>
           </div>
@@ -226,7 +226,7 @@ export function InstallPrompt({
               onClick={handleDismiss}
               aria-label="닫기"
             >
-              <X size={18} />
+              <Icon name="x-lg" size={18} />
             </button>
 
             <div className="pwa-modal-head">
@@ -252,23 +252,23 @@ export function InstallPrompt({
             {isIOS ? (
               <ol className="pwa-steps">
                 <li>
-                  <span className="pwa-step-num">1</span>
+                  <Icon name="1-circle-fill" className="pwa-step-num" />
                   <span>
                     Safari 하단 메뉴의{' '}
                     <strong>
-                      공유 버튼 <Share size={13} style={{ verticalAlign: -2 }} />
+                      공유 버튼 <Icon name="box-arrow-up" size={13} style={{ verticalAlign: -2 }} />
                     </strong>
                     을 탭하세요.
                   </span>
                 </li>
                 <li>
-                  <span className="pwa-step-num">2</span>
+                  <Icon name="2-circle-fill" className="pwa-step-num" />
                   <span>
                     목록에서 <strong>“홈 화면에 추가”</strong>를 선택하세요.
                   </span>
                 </li>
                 <li>
-                  <span className="pwa-step-num">3</span>
+                  <Icon name="3-circle-fill" className="pwa-step-num" />
                   <span>
                     오른쪽 상단 <strong>“추가”</strong>를 누르면 홈 화면에 아이콘이 생성됩니다.
                   </span>
@@ -278,13 +278,13 @@ export function InstallPrompt({
               <>
                 <ol className="pwa-steps">
                   <li>
-                    <span className="pwa-step-num">1</span>
+                    <Icon name="1-circle-fill" className="pwa-step-num" />
                     <span>
                       카카오톡·네이버 등 <strong>인앱 브라우저</strong>에서는 홈 화면 바로가기 생성이 차단되어 있습니다.
                     </span>
                   </li>
                   <li>
-                    <span className="pwa-step-num">2</span>
+                    <Icon name="2-circle-fill" className="pwa-step-num" />
                     <span>
                       아래 <strong>“Chrome으로 열기”</strong> 버튼을 누르면 크롬에서 바로 설치 팝업이 뜹니다.
                     </span>
@@ -295,14 +295,14 @@ export function InstallPrompt({
                   className="pwa-install-btn"
                   style={{ width: '100%', justifyContent: 'center', marginBottom: 14, padding: '10px 12px' }}
                 >
-                  <ExternalLink size={14} />
+                  <Icon name="box-arrow-up-right" size={14} />
                   Chrome으로 열어서 바로 설치하기
                 </a>
               </>
             ) : isAndroid && isSamsung ? (
               <ol className="pwa-steps">
                 <li>
-                  <span className="pwa-step-num">1</span>
+                  <Icon name="1-circle-fill" className="pwa-step-num" />
                   <span>
                     하단 주소창 오른쪽의 <strong>다운로드(↓) 아이콘</strong>을 탭하면 앱이 설치됩니다.
                     <br />
@@ -310,7 +310,7 @@ export function InstallPrompt({
                   </span>
                 </li>
                 <li>
-                  <span className="pwa-step-num">2</span>
+                  <Icon name="2-circle-fill" className="pwa-step-num" />
                   <span>
                     아이콘이 안 보이면 우측 하단 <strong>메뉴(⋮) → 현재 페이지 추가 → 홈 화면</strong>을 선택하세요.
                   </span>
@@ -319,13 +319,13 @@ export function InstallPrompt({
             ) : isAndroid ? (
               <ol className="pwa-steps">
                 <li>
-                  <span className="pwa-step-num">1</span>
+                  <Icon name="1-circle-fill" className="pwa-step-num" />
                   <span>
                     Chrome 우측 상단 <strong>메뉴(⋮)</strong>를 탭하세요.
                   </span>
                 </li>
                 <li>
-                  <span className="pwa-step-num">2</span>
+                  <Icon name="2-circle-fill" className="pwa-step-num" />
                   <span>
                     <strong>“홈 화면에 추가”</strong> 또는 <strong>“앱 설치”</strong>를 선택하세요.
                     <br />
@@ -333,7 +333,7 @@ export function InstallPrompt({
                   </span>
                 </li>
                 <li>
-                  <span className="pwa-step-num">3</span>
+                  <Icon name="3-circle-fill" className="pwa-step-num" />
                   <span>
                     <strong>“설치”</strong>를 누르면 홈 화면에 아이콘이 생성됩니다.
                   </span>
@@ -342,13 +342,13 @@ export function InstallPrompt({
             ) : (
               <ol className="pwa-steps">
                 <li>
-                  <span className="pwa-step-num">1</span>
+                  <Icon name="1-circle-fill" className="pwa-step-num" />
                   <span>
                     Chrome · Edge 주소창 오른쪽 끝의 <strong>설치 아이콘(⊕ / 모니터)</strong>을 클릭하세요.
                   </span>
                 </li>
                 <li>
-                  <span className="pwa-step-num">2</span>
+                  <Icon name="2-circle-fill" className="pwa-step-num" />
                   <span>
                     아이콘이 안 보이면 우측 상단 <strong>메뉴(⋮) → 전송, 저장 및 공유 → 바로가기 만들기(또는 앱으로 설치)</strong>를 선택하세요.
                   </span>
@@ -358,7 +358,7 @@ export function InstallPrompt({
 
             <div className="pwa-modal-foot">
               <span className="pwa-device-tag">
-                {isMobile ? <Smartphone size={12} /> : <Monitor size={12} />}
+                {isMobile ? <Icon name="phone" size={12} /> : <Icon name="display" size={12} />}
                 {isIOS
                   ? 'iOS Safari'
                   : isAndroid && isInApp

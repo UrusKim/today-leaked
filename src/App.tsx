@@ -1,18 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowUpDown,
-  BarChart3,
-  Download,
-  ExternalLink,
-  MessageCircle,
-  MessageSquare,
-  RotateCcw,
-  Search,
-  ShieldCheck,
-  SlidersHorizontal,
-  Users,
-  X,
-} from 'lucide-react';
+import { Icon } from './components/Icon';
 import rawIncidents from './data/incidents.json';
 import { BreachIncident, Category, RiskTag } from './types';
 import { MonthlyChart } from './components/MonthlyChart';
@@ -258,7 +245,7 @@ export default function App() {
       {/* Breaking News Ticker */}
       <div className="ticker-bar" aria-label="최신 주요 개인정보 유출 속보">
         <span className="ticker-label">
-          <span className="pulse-dot" />
+          <Icon name="broadcast" size={13} />
           BREACH LOG
         </span>
         <div className="ticker-track-wrap">
@@ -284,7 +271,7 @@ export default function App() {
               </h1>
               {visits && (
                 <div className="visit-counter" title="오늘 순방문자 / 누적 방문자">
-                  <Users size={12} />
+                  <Icon name="people" size={12} />
                   <span className="visit-label">오늘</span>
                   <span className="visit-today">{visits.today.toLocaleString()}</span>
                   <span className="visit-sep">/</span>
@@ -293,18 +280,18 @@ export default function App() {
               )}
             </div>
             <p className="live-line">
-              <span className="live-dot" />
+              <Icon name="exclamation-circle-fill" size={14} className="live-icon" />
               12월에만 <strong>{decCount}건</strong> {sortBy === 'occurred' ? '발생' : '보도'} · 마지막 공지{' '}
               {daysSinceLatest === 0 ? '오늘' : `D+${daysSinceLatest}`}
             </p>
 
             <div className={`action-grid ${isStandaloneApp ? 'no-install' : ''}`}>
               <button type="button" className="action-btn is-kakao" onClick={() => handleKakaoShare('header')}>
-                <MessageCircle size={15} fill="currentColor" />
+                <Icon name="chat-fill" size={15} />
                 카톡 공유
               </button>
               <button type="button" className="action-btn" onClick={() => openBoard('header')}>
-                <MessageSquare size={15} />
+                <Icon name="chat-square-text" size={15} />
                 게시판
                 {boardCount > 0 && <span className="action-cnt">{boardCount}</span>}
               </button>
@@ -313,12 +300,12 @@ export default function App() {
                 className={`action-btn ${showChart ? 'active' : ''}`}
                 onClick={() => toggleChart('header')}
               >
-                <BarChart3 size={15} />
+                <Icon name="bar-chart-line" size={15} />
                 월별 추이
               </button>
               {!isStandaloneApp && (
                 <button type="button" className="action-btn" onClick={() => openInstall('header')}>
-                  <Download size={15} />
+                  <Icon name="download" size={15} />
                   앱 설치
                 </button>
               )}
@@ -330,7 +317,7 @@ export default function App() {
               내가 쓰는 서비스, 털렸을까?
             </label>
             <div className="hero-search">
-              <Search size={18} className="hero-search-icon" />
+              <Icon name="search" size={18} className="hero-search-icon" />
               <input
                 id="service-search"
                 type="search"
@@ -347,7 +334,7 @@ export default function App() {
                   onClick={() => setSearch('')}
                   aria-label="검색어 지우기"
                 >
-                  <X size={16} />
+                  <Icon name="x-lg" size={16} />
                 </button>
               )}
             </div>
@@ -359,7 +346,6 @@ export default function App() {
                   className={`quick-chip ${search === q ? 'on' : ''}`}
                   onClick={() => applyQuick(q, label)}
                 >
-                  <span className="quick-dot" />
                   {label}
                 </button>
               ))}
@@ -418,7 +404,7 @@ export default function App() {
                 }}
                 title="발생일·보도일 정렬 전환"
               >
-                <ArrowUpDown size={14} />
+                <Icon name="arrow-down-up" size={14} />
                 {sortBy === 'occurred' ? '발생일순' : '보도일순'}
               </button>
               <button
@@ -427,7 +413,7 @@ export default function App() {
                 onClick={() => setShowFilters((v) => !v)}
                 aria-expanded={showFilters}
               >
-                <SlidersHorizontal size={14} />
+                <Icon name="sliders" size={14} />
                 필터
                 {activeFilterCount > 0 && <span className="bar-cnt">{activeFilterCount}</span>}
               </button>
@@ -497,7 +483,7 @@ export default function App() {
                 </div>
                 {activeFilterCount > 0 && (
                   <button type="button" className="btn-ghost-sm fp-reset" onClick={resetAllFilters}>
-                    <RotateCcw size={11} style={{ marginRight: 3, verticalAlign: -1 }} />
+                    <Icon name="arrow-counterclockwise" size={11} style={{ marginRight: 3, verticalAlign: -1 }} />
                     필터 초기화
                   </button>
                 )}
@@ -563,7 +549,7 @@ export default function App() {
               <a key={hub.name} href={hub.url} target="_blank" rel="noopener noreferrer" className="hub-card">
                 <div className="hub-card-top">
                   <span>{hub.name}</span>
-                  <ExternalLink size={15} />
+                  <Icon name="box-arrow-up-right" size={15} />
                 </div>
                 <div className="hub-card-desc">{hub.desc}</div>
                 <div className="hub-card-domain">{hub.domain}</div>
@@ -571,7 +557,7 @@ export default function App() {
             ))}
           </div>
           <div className="smishing-banner">
-            <ShieldCheck size={20} style={{ flexShrink: 0, marginTop: 2, color: '#fca5a5' }} />
+            <Icon name="shield-check" size={20} style={{ flexShrink: 0, marginTop: 2, color: '#fca5a5' }} />
             <div>
               <strong>스미싱 주의:</strong> 문자 속 유출 조회·보상금 단축 URL은 누르지 말고 공식 앱이나 도메인으로 직접 접속하세요.
             </div>
@@ -588,21 +574,21 @@ export default function App() {
       {/* Mobile bottom dock (thumb zone) */}
       <nav className={`mobile-dock ${isStandaloneApp ? 'no-install' : ''}`} aria-label="빠른 실행">
         <button type="button" className="dock-btn is-kakao" onClick={() => handleKakaoShare('dock')}>
-          <MessageCircle size={17} fill="currentColor" />
+          <Icon name="chat-fill" size={17} />
           카톡으로 공유
         </button>
         <button type="button" className="dock-btn" onClick={() => openBoard('dock')}>
-          <MessageSquare size={17} />
+          <Icon name="chat-square-text" size={17} />
           <span>게시판</span>
           {boardCount > 0 && <span className="dock-cnt">{boardCount}</span>}
         </button>
         <button type="button" className={`dock-btn ${showChart ? 'active' : ''}`} onClick={() => toggleChart('dock')}>
-          <BarChart3 size={17} />
+          <Icon name="bar-chart-line" size={17} />
           <span>월별</span>
         </button>
         {!isStandaloneApp && (
           <button type="button" className="dock-btn" onClick={() => openInstall('dock')}>
-            <Download size={17} />
+            <Icon name="download" size={17} />
             <span>앱 설치</span>
           </button>
         )}

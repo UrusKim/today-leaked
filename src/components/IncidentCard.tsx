@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, ExternalLink, Gavel, Newspaper, Phone, ShieldAlert } from 'lucide-react';
+import { Icon } from './Icon';
 import { BreachIncident } from '../types';
 import { trackEvent } from '../utils/analytics';
 
@@ -78,7 +78,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
             <span className="icard-date" title={`유출 발생·인지일 ${incident.occurredDate}`}>
               {occ} 발생
             </span>
-            <span className="icard-dot">·</span>
+            <Icon name="dot" className="icard-dot" />
             <span title={`공지·보도일 ${incident.announcedDate}`}>{ann} 보도</span>
           </>
         ) : (
@@ -86,11 +86,11 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
             <span className="icard-date" title={`공지·보도일 ${incident.announcedDate}`}>
               {ann} 보도
             </span>
-            <span className="icard-dot">·</span>
+            <Icon name="dot" className="icard-dot" />
             <span title={`유출 발생·인지일 ${incident.occurredDate}`}>{occ} 발생</span>
           </>
         )}
-        <span className="icard-dot">·</span>
+        <Icon name="dot" className="icard-dot" />
         <span>{incident.category}</span>
         {incident.tier === 'minor' && <span className="icard-minor">마이너</span>}
         {lagDays >= LAG_THRESHOLD_DAYS && (
@@ -103,7 +103,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
       <div className="icard-tags">
         {incident.penalty && (
           <span className="icard-penalty">
-            <Gavel size={11} />
+            <Icon name="hammer" size={11} />
             {incident.penalty}
           </span>
         )}
@@ -135,7 +135,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
           }
         >
           {cta.label}
-          <ExternalLink size={13} />
+          <Icon name="box-arrow-up-right" size={13} />
         </a>
         {incident.articleUrl && (
           <a
@@ -152,7 +152,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
               })
             }
           >
-            <Newspaper size={13} />
+            <Icon name="newspaper" size={13} />
             기사
           </a>
         )}
@@ -163,7 +163,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
           aria-expanded={expanded}
           aria-label={expanded ? '상세 접기' : '상세 보기'}
         >
-          {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          {expanded ? <Icon name="chevron-up" size={16} /> : <Icon name="chevron-down" size={16} />}
         </button>
       </div>
 
@@ -179,7 +179,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
             >
               <span className="icard-src">{incident.articleSource}</span>
               <span className="icard-art-title">{incident.articleTitle}</span>
-              <ExternalLink size={12} className="icard-art-ext" />
+              <Icon name="box-arrow-up-right" size={12} className="icard-art-ext" />
             </a>
           )}
           <div className="icard-meta-line">
@@ -194,18 +194,21 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
             <span>{incident.cause}</span>
           </div>
           <div className="icard-meta-line">
-            <ShieldAlert size={13} style={{ flexShrink: 0, marginTop: 4 }} />
+            <Icon name="shield-exclamation" size={13} style={{ flexShrink: 0, marginTop: 4 }} />
             <span>{incident.checkGuide}</span>
             {incident.hotline && (
               <a href={`tel:${incident.hotline}`} className="icard-tel">
-                <Phone size={11} /> {incident.hotline}
+                <Icon name="telephone" size={11} /> {incident.hotline}
               </a>
             )}
           </div>
           {incident.actionTips.length > 0 && (
             <ul className="icard-tips">
               {incident.actionTips.map((tip) => (
-                <li key={tip}>{tip}</li>
+                <li key={tip}>
+                  <Icon name="check2" className="icard-tip-icon" />
+                  <span>{tip}</span>
+                </li>
               ))}
             </ul>
           )}
