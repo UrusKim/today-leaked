@@ -189,10 +189,10 @@ export function InstallPrompt({
                   <>
                     <Download size={13} />
                     {installing
-                      ? '설치 중...'
+                      ? '다운로드 중...'
                       : canNativeInstall
-                      ? '바로 설치'
-                      : '추가 방법'}
+                      ? '다운로드'
+                      : '다운로드'}
                   </>
                 )}
               </button>
@@ -305,13 +305,13 @@ export function InstallPrompt({
                   <span className="pwa-step-num">1</span>
                   <span>
                     하단 주소창 오른쪽(새로고침 ↻ 왼쪽)에 떠 있는{' '}
-                    <strong>빨간 방패(앱 설치) 아이콘</strong>을 탭하면 바로 홈 화면에 아이콘이 설치됩니다.
+                    <strong>초록 방패(앱 설치) 아이콘</strong>을 탭하면 홈 화면에 아이콘이 설치됩니다.
                   </span>
                 </li>
                 <li>
                   <span className="pwa-step-num">2</span>
                   <span>
-                    방패 아이콘이 안 보이면 우측 하단 <strong>메뉴(⋮) → 현재 페이지 추가 → 홈 화면</strong>을 선택하세요.
+                    아이콘이 안 보이면 우측 하단 <strong>메뉴(⋮) → 현재 페이지 추가 → 홈 화면</strong>을 선택하세요.
                   </span>
                 </li>
               </ol>

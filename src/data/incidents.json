@@ -274,6 +274,38 @@
     "tier": "major"
   },
   {
+    "id": "jeju-citygas-2026-12",
+    "company": "제주도시가스",
+    "service": "제주도시가스",
+    "announcedDate": "2026-12-15",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "고객 정보 유출 가능성",
+    "leakedItems": [
+      "고객 개인정보",
+      "자동이체 계좌정보 유출 가능성"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "랜섬웨어 공격에 따른 내부 시스템 침해",
+    "summary": "제주도시가스가 랜섬웨어 공격을 받아 고객 개인정보 및 자동이체 계좌정보 유출 가능성을 공지했습니다.",
+    "officialCheckUrl": "https://www.jejucitygas.com",
+    "officialCheckLabel": "제주도시가스 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "제주도시가스 공식 홈페이지 공지사항 및 고객센터 확인",
+    "actionTips": [
+      "자동이체 계좌의 이상 출금 여부를 점검하고 요금 사칭 문자를 주의하세요."
+    ],
+    "articleTitle": "제주도시가스 \"개인정보 유출 가능성…고객별 확인 어려워\"",
+    "articleSource": "뉴시스",
+    "articleUrl": "https://www.newsis.com/view/NISX20261215_0003908995"
+  },
+  {
     "id": "hanmi-pharm-2026-12",
     "company": "한미약품",
     "service": "한미약품",
@@ -373,6 +405,39 @@
     "tier": "minor"
   },
   {
+    "id": "pac-2026-12",
+    "company": "언론중재위원회",
+    "service": "언론중재위 전자신청시스템",
+    "announcedDate": "2026-12-14",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "전자신청 이용자 유출 가능성",
+    "leakedItems": [
+      "주민등록증 사본",
+      "여권 등 신분증 정보",
+      "신청인 연락처"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "연락처·주소"
+    ],
+    "cause": "전자신청시스템 외부 해킹 공격",
+    "summary": "언론중재위원회 전자신청시스템이 해킹 공격을 받아 주민등록증·여권 등 제출 신분증과 개인정보 유출 가능성이 확인되었습니다.",
+    "officialCheckUrl": "https://www.pac.or.kr",
+    "officialCheckLabel": "언론중재위 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "언론중재위원회 공식 홈페이지 공지사항 확인",
+    "actionTips": [
+      "신분증 사본을 제출한 이력이 있다면 엠세이퍼 명의도용 방지를 설정하세요."
+    ],
+    "articleTitle": "언론중재위, 해킹으로 전자신청시스템 개인정보 유출 가능성",
+    "articleSource": "연합뉴스",
+    "articleUrl": "https://www.yna.co.kr/view/AKR20261214029900005"
+  },
+  {
     "id": "pulmuone-2026-12",
     "company": "풀무원",
     "service": "샵풀무원 (풀무원 온라인몰)",
@@ -452,6 +517,75 @@
     "articleTitle": "CU 고객센터 해킹...개인정보 497건 유출",
     "articleSource": "YTN 사이언스",
     "tier": "minor"
+  },
+  {
+    "id": "gangnamunni-2026-12",
+    "company": "힐링페이퍼",
+    "service": "강남언니",
+    "announcedDate": "2026-12-11",
+    "incidentPeriod": "2026년 7월 유출 / 12월 보도",
+    "category": "통신·플랫폼",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": 1720000,
+    "affectedLabel": "약 172만 명",
+    "leakedItems": [
+      "수술·시술 정보",
+      "상담 사진",
+      "회원 기본정보",
+      "연락처"
+    ],
+    "riskTags": [
+      "상담·이력서",
+      "연락처·주소"
+    ],
+    "cause": "시스템 침해 및 민감 의료·미용 데이터 유출",
+    "summary": "미용의료 플랫폼 강남언니에서 약 172만 명 규모의 수술정보·사진 등 극도로 민감한 개인정보가 유출된 사실이 뒤늦게 드러났습니다.",
+    "officialCheckUrl": "https://www.gangnamunni.com",
+    "officialCheckLabel": "강남언니 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "강남언니 앱 공지사항 및 개별 안내 확인",
+    "actionTips": [
+      "시술·상담 이력을 악용한 협박·사칭 연락에 주의하고 비밀번호를 교체하세요."
+    ],
+    "popular": true,
+    "articleTitle": "강남언니, 7월에도 172만명 정보 유출...수술정보·사진 등",
+    "articleSource": "지디넷코리아",
+    "articleUrl": "https://zdnet.co.kr/view/?no=20261211152453"
+  },
+  {
+    "id": "global-fin-nice-2026-12",
+    "company": "글로벌금융판매",
+    "service": "글로벌금융판매 (보험GA)",
+    "announcedDate": "2026-12-11",
+    "category": "금융·결제",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "보험계약·설계사 정보 유출 정황",
+    "leakedItems": [
+      "고객 보험계약 정보",
+      "설계사 주민등록번호",
+      "계좌정보"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "결제·계좌"
+    ],
+    "cause": "외부 해킹 공격에 따른 내부 시스템 침해 정황",
+    "summary": "대형 법인보험대리점(GA) 글로벌금융판매가 해킹 공격을 받아 고객 보험계약 정보와 설계사 주민번호·계좌정보 유출 정황이 확인되었습니다.",
+    "officialCheckUrl": "https://www.globalga.co.kr",
+    "officialCheckLabel": "글로벌금융판매 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "글로벌금융판매 공식 홈페이지 안내 및 개별 통지 확인",
+    "actionTips": [
+      "보험 리모델링·환급금 수령 사칭 보이스피싱 전화에 각별히 주의하세요."
+    ],
+    "articleTitle": "글로벌금융판매·나이스정보통신 잇단 해킹…정보 유출 정황",
+    "articleSource": "뉴스토마토",
+    "articleUrl": "https://www.newstomato.com/readnews.aspx?no=1323929"
   },
   {
     "id": "lotteon-2026-12",
@@ -582,6 +716,70 @@
     "tier": "major"
   },
   {
+    "id": "woongjin-thinkbig-2026-12",
+    "company": "웅진씽크빅",
+    "service": "웅진씽크빅",
+    "announcedDate": "2026-12-09",
+    "category": "교육·채용",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "회원 정보 추가 유출 확인",
+    "leakedItems": [
+      "회원 이름",
+      "학년",
+      "학부모 연락처 등"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "보안 사고 조사 과정 중 추가 개인정보 유출 확인",
+    "summary": "교육 기업 웅진씽크빅에서 기존 침해 조사에 이어 회원 이름과 학년 등 개인정보 추가 유출 사실이 확인되었습니다.",
+    "officialCheckUrl": "https://www.wjthinkbig.com",
+    "officialCheckLabel": "웅진씽크빅 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "웅진씽크빅 공식 홈페이지 공지사항 및 개별 통지 확인",
+    "hotline": "1577-1500",
+    "actionTips": [
+      "학습지·교재비 결제 사칭 문자 및 자녀 사칭 피싱에 주의하세요."
+    ],
+    "articleTitle": "웅진씽크빅, 개인정보 추가유출 확인…이번엔 회원이름·학년 등",
+    "articleSource": "연합뉴스",
+    "articleUrl": "https://www.yna.co.kr/view/AKR20261209155800030"
+  },
+  {
+    "id": "woongjin-freedlife-2026-12",
+    "company": "웅진프리드라이프",
+    "service": "웅진프리드라이프 (상조)",
+    "announcedDate": "2026-12-09",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "비정상 접근·유출 정황",
+    "leakedItems": [
+      "상조 회원 정보 유출 가능성 (조사 중)"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "비정상 외부 접근 정황 확인",
+    "summary": "국내 대형 상조 서비스 웅진프리드라이프에서 비정상 외부 접근으로 인한 개인정보 유출 의심 정황이 확인되어 조사에 착수했습니다.",
+    "officialCheckUrl": "https://www.freedlife.co.kr",
+    "officialCheckLabel": "웅진프리드라이프 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "웅진프리드라이프 공식 홈페이지 공지사항 및 고객센터 확인",
+    "hotline": "1588-3740",
+    "actionTips": [
+      "상조 해약 환급금·납입금 사칭 연락에 주의하세요."
+    ],
+    "articleTitle": "웅진프리드라이프 해킹 정황... 개인정보 유출 가능성",
+    "articleSource": "보안뉴스",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=147890"
+  },
+  {
     "id": "payco-2026-12",
     "company": "NHN페이코",
     "service": "페이코 (PAYCO)",
@@ -624,6 +822,37 @@
     "tier": "major"
   },
   {
+    "id": "ksd-2026-12",
+    "company": "한국예탁결제원",
+    "service": "한국예탁결제원 (주주 정보)",
+    "announcedDate": "2026-12-08",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "일부 개인주주 정보 유출",
+    "leakedItems": [
+      "개인주주 성명",
+      "주소 등 주주 개인정보"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부 해킹 침해사고",
+    "summary": "증권 예탁·결제 핵심 기관인 한국예탁결제원이 해킹 피해를 입어 일부 개인주주의 주소 등 개인정보 유출 정황이 확인되었습니다.",
+    "officialCheckUrl": "https://www.ksd.or.kr",
+    "officialCheckLabel": "한국예탁결제원 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "한국예탁결제원 공식 홈페이지 공지사항 및 개별 안내 확인",
+    "actionTips": [
+      "배당금 수령·주식 리딩방을 사칭하는 우편·문자 연락에 주의하세요."
+    ],
+    "articleTitle": "한국예탁결제원도 해킹 피해…일부 주주 개인정보 유출",
+    "articleSource": "연합뉴스",
+    "articleUrl": "https://www.yna.co.kr/view/AKR20261208158100008"
+  },
+  {
     "id": "lfmall-2026-12",
     "company": "LF",
     "service": "LF몰 (LFmall)",
@@ -664,6 +893,140 @@
     "tier": "major"
   },
   {
+    "id": "daewoong-2026-12",
+    "company": "대웅그룹 (대웅제약)",
+    "service": "대웅그룹 · 대웅제약",
+    "announcedDate": "2026-12-07",
+    "incidentPeriod": "2026-11-30 비인가 접근 / 12-07 보도",
+    "category": "솔루션·공급망",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "임직원·거래처 정보 유출 정황",
+    "leakedItems": [
+      "임직원 계정 정보",
+      "거래처·협력사 관계자 정보"
+    ],
+    "riskTags": [
+      "비밀번호",
+      "연락처·주소"
+    ],
+    "cause": "전산 시스템 외부 비인가 접근 해킹 정황",
+    "summary": "대웅그룹(대웅제약 등) 일부 전산 시스템에서 비인가 접근 정황이 발견되어 전·현직 임직원 계정 및 거래처·협력사 개인정보 유출 범위를 조사 중입니다.",
+    "officialCheckUrl": "https://www.daewoong.co.kr",
+    "officialCheckLabel": "대웅제약 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "대웅제약 공식 홈페이지 공지사항 및 임직원·거래처 개별 통지 확인",
+    "actionTips": [
+      "대웅그룹 관계사·거래처 담당자라면 사칭 결제·세금계산서 피싱 메일에 각별히 주의하세요."
+    ],
+    "popular": true,
+    "articleTitle": "임직원 계정부터 거래처 정보까지… 대웅그룹, 개인정보 유출 정황",
+    "articleSource": "IT조선",
+    "articleUrl": "https://it.chosun.com/news/articleView.html?idxno=3000000002804"
+  },
+  {
+    "id": "kdb-2026-12",
+    "company": "한국산업은행",
+    "service": "한국산업은행 (퇴직연금·뱅킹)",
+    "announcedDate": "2026-12-07",
+    "category": "금융·결제",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": 216,
+    "affectedLabel": "고객 216명 (13종 민감정보)",
+    "leakedItems": [
+      "주민등록번호",
+      "계좌번호",
+      "퇴직연금 계약번호",
+      "성명",
+      "연락처 등 13종"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "결제·계좌"
+    ],
+    "cause": "퇴직연금·뱅킹 시스템 외부 해킹 공격",
+    "summary": "국책은행 한국산업은행의 퇴직연금·뱅킹 시스템이 해킹되어 고객 216명의 주민등록번호·계좌번호 등 핵심 신용정보 13종이 유출되었습니다.",
+    "officialCheckUrl": "https://www.kdb.co.kr",
+    "officialCheckLabel": "산업은행 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "한국산업은행 공식 홈페이지 공지사항 및 유출 대상 고객 개별 통지 확인",
+    "hotline": "1588-1500",
+    "actionTips": [
+      "개별 통지를 받은 경우 어카운트인포 비대면 계좌개설 안심차단 및 엠세이퍼를 설정하세요."
+    ],
+    "articleTitle": "산업은행 해킹 사고로 고객 200여명 개인신용정보 유출…주민번호·계좌번호 포함",
+    "articleSource": "매일일보",
+    "articleUrl": "https://www.m-i.kr/news/articleView.html?idxno=2028155"
+  },
+  {
+    "id": "haevichi-2026-12",
+    "company": "해비치호텔앤드리조트",
+    "service": "해비치호텔·골프장 4곳",
+    "announcedDate": "2026-12-06",
+    "category": "커머스·유통",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "호텔·골프장 4곳 고객 유출",
+    "leakedItems": [
+      "회원 성명",
+      "연락처",
+      "이메일 등"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부 해킹 침해사고",
+    "summary": "해비치호텔앤드리조트가 해킹을 당해 운영 중인 호텔 및 골프장 4곳의 고객 개인정보 유출 사실을 공식 공지했습니다.",
+    "officialCheckUrl": "https://www.haevichi.com",
+    "officialCheckLabel": "해비치 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "해비치 공식 홈페이지 공지사항 확인",
+    "actionTips": [
+      "숙박·골프 예약 결제 변경을 사칭하는 스미싱 문자에 주의하세요."
+    ],
+    "articleTitle": "해비치호텔앤드리조트 해킹…호텔·골프장 4곳 개인정보 유출 관련 공지",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210002"
+  },
+  {
+    "id": "prosecution-welfare-2026-12",
+    "company": "공소청 (복지사이트)",
+    "service": "공소청 복지사이트",
+    "announcedDate": "2026-12-06",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": 14000,
+    "affectedLabel": "약 1만 4,000명",
+    "leakedItems": [
+      "소속 임직원 성명",
+      "연락처",
+      "복지포털 회원정보"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "복지사이트 시스템 해킹",
+    "summary": "공소청 복지사이트가 해킹되어 검사 및 직원 등 약 1만 4,000명의 개인정보가 유출되었습니다.",
+    "officialCheckUrl": "https://www.spo.go.kr",
+    "officialCheckLabel": "관련 기관 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "복지포털 공지 및 내부 개별 안내 확인",
+    "actionTips": [
+      "복지포털과 동일한 비밀번호를 사용하는 타 계정의 비밀번호를 변경하세요."
+    ],
+    "articleTitle": "검사도 털렸다…공소청 복지사이트 1.4만명 개인정보 유출",
+    "articleSource": "연합뉴스",
+    "articleUrl": "https://www.yna.co.kr/view/AKR20261206035500004"
+  },
+  {
     "id": "11st-2026-12",
     "company": "11번가",
     "service": "11번가 (판매자·일부 고객)",
@@ -697,6 +1060,169 @@
     "articleTitle": "11번가 개인정보 7485건 유출…“실질 피해 발생시 보상”",
     "articleSource": "동아일보",
     "tier": "minor"
+  },
+  {
+    "id": "trost-2026-12",
+    "company": "휴마트컴퍼니",
+    "service": "트로스트 (심리상담 앱)",
+    "announcedDate": "2026-12-04",
+    "category": "통신·플랫폼",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "정신건강 민감정보 포함 유출",
+    "leakedItems": [
+      "정신건강·심리상담 민감정보",
+      "회원 기본정보",
+      "연락처"
+    ],
+    "riskTags": [
+      "상담·이력서",
+      "연락처·주소"
+    ],
+    "cause": "내부 시스템 침해 및 민감정보 노출",
+    "summary": "국내 대표 비대면 심리상담 플랫폼 '트로스트'에서 이용자의 정신건강 관련 초민감 정보까지 유출된 사실이 드러났습니다.",
+    "officialCheckUrl": "https://trost.co.kr",
+    "officialCheckLabel": "트로스트 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "트로스트 앱·공식 홈페이지 공지사항 및 개별 안내 확인",
+    "actionTips": [
+      "계정 비밀번호를 즉시 변경하고 상담 내용 사칭 연락에 절대 응답하지 마세요."
+    ],
+    "articleTitle": "[단독] 트로스트 개인정보 유출…정신건강 민감정보까지 털려",
+    "articleSource": "매일일보",
+    "articleUrl": "https://www.m-i.kr/news/articleView.html?idxno=2027294"
+  },
+  {
+    "id": "goodoc-2026-12",
+    "company": "굿닥",
+    "service": "굿닥 (병원 예약·접수)",
+    "announcedDate": "2026-12-02",
+    "category": "통신·플랫폼",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": 93332,
+    "affectedLabel": "9만 3,332명",
+    "leakedItems": [
+      "이용자 성명",
+      "연락처",
+      "병원 예약 관련 정보"
+    ],
+    "riskTags": [
+      "연락처·주소",
+      "상담·이력서"
+    ],
+    "cause": "병원 예약관리 플랫폼 시스템 침해",
+    "summary": "병원 접수·예약 플랫폼 '굿닥'에서 9만 3,332명의 개인정보가 유출되어 당국 신고 및 안내가 진행되었습니다.",
+    "officialCheckUrl": "https://www.goodoc.co.kr",
+    "officialCheckLabel": "굿닥 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "굿닥 앱 공지사항 및 개별 통지 확인",
+    "actionTips": [
+      "병원 진료·건강검진 결과를 사칭하는 스미싱 링크 클릭을 주의하세요."
+    ],
+    "popular": true,
+    "articleTitle": "병원 예약관리 플랫폼 ‘굿닥’ 9만3332명 개인정보 유출",
+    "articleSource": "보안뉴스",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=147703"
+  },
+  {
+    "id": "hanwhalife-2026-12",
+    "company": "한화생명",
+    "service": "한화생명",
+    "announcedDate": "2026-12-01",
+    "category": "금융·결제",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": 288,
+    "affectedLabel": "고객·설계사 288명",
+    "leakedItems": [
+      "고객·보험설계사 개인정보",
+      "연락처"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부 해킹 공격",
+    "summary": "한화생명에서 외부 해킹으로 고객 및 보험설계사 288명의 개인정보가 유출되어 금융당국 신고 및 개별 통지가 진행되었습니다.",
+    "officialCheckUrl": "https://www.hanwhalife.com",
+    "officialCheckLabel": "한화생명 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "한화생명 공식 홈페이지 공지사항 및 대상자 개별 통지 확인",
+    "hotline": "1588-6363",
+    "actionTips": [
+      "보험금 지급·대출 안내를 사칭한 보이스피싱에 주의하세요."
+    ],
+    "articleTitle": "한화생명서 해킹으로 고객·보험설계사 288명 개인정보 유출",
+    "articleSource": "연합뉴스TV",
+    "articleUrl": "https://www.yonhapnewstv.co.kr/news/AKR20261201172558Xb2"
+  },
+  {
+    "id": "publog-2026-12",
+    "company": "퍼블로그",
+    "service": "퍼블로그 (포토북·인화)",
+    "announcedDate": "2026-12-01",
+    "category": "커머스·유통",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "회원 계정 정보 유출",
+    "leakedItems": [
+      "고객 아이디",
+      "비밀번호",
+      "휴대전화번호"
+    ],
+    "riskTags": [
+      "비밀번호",
+      "연락처·주소"
+    ],
+    "cause": "외부 해킹 침입",
+    "summary": "사진 인화·포토북 쇼핑몰 퍼블로그가 해킹되어 고객 아이디, 비밀번호, 휴대전화번호 등 개인정보가 유출되었습니다.",
+    "officialCheckUrl": "https://www.publog.co.kr",
+    "officialCheckLabel": "퍼블로그 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "퍼블로그 공식 홈페이지 공지사항 확인",
+    "actionTips": [
+      "퍼블로그와 동일한 비밀번호를 사용하는 타 사이트 비밀번호를 즉시 변경하세요."
+    ],
+    "articleTitle": "퍼블로그 해킹…고객 아이디·비밀번호·휴대전화번호 등 개인정보 유출",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=209864"
+  },
+  {
+    "id": "krx-2026-11",
+    "company": "한국거래소 (KRX)",
+    "service": "한국거래소 상장공시시스템",
+    "announcedDate": "2026-11-30",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": 138,
+    "affectedLabel": "138명",
+    "leakedItems": [
+      "상장공시 담당자 개인정보",
+      "연락처"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "상장공시시스템 악성코드 감염",
+    "summary": "한국거래소(KRX) 상장공시시스템이 악성코드에 감염되어 138명의 개인정보가 유출되었습니다.",
+    "officialCheckUrl": "https://www.krx.co.kr",
+    "officialCheckLabel": "한국거래소 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "한국거래소 공식 안내 및 대상자 개별 통지 확인",
+    "actionTips": [
+      "상장사 공시 담당자 사칭 피싱 메일에 주의하세요."
+    ],
+    "articleTitle": "한국거래소, 상장공시시스템 뚫려 138명 개인정보 유출",
+    "articleSource": "보안뉴스",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=147629"
   },
   {
     "id": "metam-supplychain-2026-11",
@@ -739,6 +1265,178 @@
     "tier": "major"
   },
   {
+    "id": "samsung-pop-2026-11",
+    "company": "삼성증권",
+    "service": "삼성증권",
+    "announcedDate": "2026-11-28",
+    "category": "금융·결제",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": 12168,
+    "affectedLabel": "1만 2,168명 (추가 확대)",
+    "leakedItems": [
+      "고객 성명",
+      "연락처",
+      "개인신용정보"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "해킹 사고 후속 점검 중 유출 규모 확대(8,241명 → 12,168명)",
+    "summary": "삼성증권 개인정보 유출 사고에서 3,927명이 추가 확인되며 총 피해 규모가 1만 2,168명으로 확대되었습니다.",
+    "officialCheckUrl": "https://www.samsungpop.com",
+    "officialCheckLabel": "삼성증권 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "삼성증권 mPOP 앱·홈페이지 공지사항 및 대상자 개별 통지 확인",
+    "hotline": "1588-2323",
+    "actionTips": [
+      "삼성증권 사칭 공모주·투자 리딩방 문자와 전화에 각별히 주의하세요."
+    ],
+    "popular": true,
+    "articleTitle": "삼성증권 개인정보 유출, 8241명→1만2168명 확대",
+    "articleSource": "보안뉴스",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=147605"
+  },
+  {
+    "id": "sema-2026-11",
+    "company": "과학기술인공제회",
+    "service": "과학기술인공제회",
+    "announcedDate": "2026-11-27",
+    "category": "공공·인프라",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": 200000,
+    "affectedLabel": "전 회원 약 20만 명 추정",
+    "leakedItems": [
+      "주민등록번호",
+      "비밀번호",
+      "성명",
+      "연락처",
+      "회원 기본정보"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "비밀번호",
+      "연락처·주소"
+    ],
+    "cause": "공제회 전산 시스템 외부 해킹 침입",
+    "summary": "과학기술인공제회가 해킹당해 회원 약 20만 명 전원의 주민등록번호·비밀번호 등 핵심 개인정보 유출 피해가 추정되는 대형 사고가 발생했습니다.",
+    "officialCheckUrl": "https://www.sema.or.kr",
+    "officialCheckLabel": "과학기술인공제회 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "active",
+    "checkGuide": "과학기술인공제회(sema.or.kr) 공식 공지사항 및 유출 안내 확인",
+    "hotline": "1577-3994",
+    "actionTips": [
+      "비밀번호 즉시 변경 및 엠세이퍼 명의도용 방지·어카운트인포 안심차단을 설정하세요."
+    ],
+    "articleTitle": "과학기술인공제회 해킹…회원 주민번호·비밀번호 등 개인정보 유출",
+    "articleSource": "전자신문",
+    "articleUrl": "https://www.etnews.com/20261127000113"
+  },
+  {
+    "id": "suhyup-bank-2026-11",
+    "company": "Sh수협은행",
+    "service": "Sh수협은행",
+    "announcedDate": "2026-11-27",
+    "category": "금융·결제",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "대출·신용정보 유출 확인",
+    "leakedItems": [
+      "대출 정보",
+      "개인신용정보",
+      "고객 연락처"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "외부 해킹 침해사고",
+    "summary": "Sh수협은행에서도 해킹 피해로 인해 고객의 대출 및 신용정보가 유출된 사실이 확인되었습니다.",
+    "officialCheckUrl": "https://www.suhyup-bank.com",
+    "officialCheckLabel": "수협은행 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "수협은행 공식 홈페이지 공지사항 및 개별 통지 확인",
+    "hotline": "1588-1515",
+    "actionTips": [
+      "저금리 대출 전환을 사칭한 보이스피싱 연락에 각별히 주의하세요."
+    ],
+    "articleTitle": "수협은행도 해킹 피해…대출·신용정보까지 유출",
+    "articleSource": "시사저널",
+    "articleUrl": "https://www.sisajournal.com/news/articleView.html?idxno=395465"
+  },
+  {
+    "id": "hanasavings-2026-11",
+    "company": "하나저축은행",
+    "service": "하나저축은행",
+    "announcedDate": "2026-11-25",
+    "category": "금융·결제",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": 552,
+    "affectedLabel": "552명",
+    "leakedItems": [
+      "주민등록번호",
+      "개인신용정보",
+      "고객 연락처"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "결제·계좌"
+    ],
+    "cause": "외부 해킹 침해사고",
+    "summary": "하나저축은행이 해킹을 당해 고객 552명의 주민등록번호 등 개인신용정보 유출이 확인되었습니다.",
+    "officialCheckUrl": "https://www.hanasavings.com",
+    "officialCheckLabel": "하나저축은행 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "하나저축은행 공식 홈페이지 공지사항 및 개별 통지 확인",
+    "hotline": "1899-1111",
+    "actionTips": [
+      "개별 통지를 받았다면 엠세이퍼 및 어카운트인포 안심차단을 설정하세요."
+    ],
+    "articleTitle": "하나저축은행 해킹…고객 552명 주민등록번호 등 개인신용정보 유출 확인",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=209707"
+  },
+  {
+    "id": "miso-2026-11",
+    "company": "미소 (Miso)",
+    "service": "미소 (홈서비스·가사도우미)",
+    "announcedDate": "2026-11-23",
+    "category": "통신·플랫폼",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": 28000,
+    "affectedLabel": "약 2만 8,000명",
+    "leakedItems": [
+      "자택 주소",
+      "연락처",
+      "가사·이사 예약정보"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "홈서비스 앱 시스템 해킹 침해",
+    "summary": "가사·청소·이사 홈서비스 앱 '미소'가 뚫려 약 2만 8,000명의 집 주소와 예약정보 등이 유출되었습니다.",
+    "officialCheckUrl": "https://miso.kr",
+    "officialCheckLabel": "미소 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "미소 앱 공지사항 및 개별 안내 확인",
+    "actionTips": [
+      "방문 일정 변경·추가 결제를 사칭하는 스미싱 문자에 주의하세요."
+    ],
+    "articleTitle": "[단독] 홈서비스 ‘미소’, 2만 8천 명 개인정보 유출…주소·예약정보 등",
+    "articleSource": "KBS 뉴스",
+    "articleUrl": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8720118"
+  },
+  {
     "id": "kepco-2026-11",
     "company": "한국전력공사",
     "service": "한전ON · 전자조달 SRM",
@@ -779,6 +1477,41 @@
     "tier": "major"
   },
   {
+    "id": "miraeasset-gopax-2026-11",
+    "company": "미래에셋생명 · 고팍스",
+    "service": "미래에셋생명 (·고팍스 동시)",
+    "announcedDate": "2026-11-18",
+    "category": "금융·결제",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": 12427,
+    "affectedLabel": "미래에셋 1만 418명 · 고팍스 2,009명",
+    "leakedItems": [
+      "개인신용정보",
+      "고객 성명",
+      "연락처",
+      "금융·거래 관련 정보"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "외부 해킹에 따른 개인신용정보 유출 및 추가 피해 확대",
+    "summary": "미래에셋생명(1만 418명)과 가상자산 거래소 고팍스(스트리미·2,009명)에서 초기 발표 대비 2배 이상 늘어난 개인신용정보 유출이 확인되었습니다.",
+    "officialCheckUrl": "https://life.miraeasset.com",
+    "officialCheckLabel": "미래에셋생명 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "미래에셋생명·고팍스 공식 공지사항 및 개별 통지 확인",
+    "hotline": "1588-0220",
+    "actionTips": [
+      "보험·가상자산 출금을 사칭한 보이스피싱과 피싱 메일에 각별히 주의하세요."
+    ],
+    "articleTitle": "미래에셋생명 해킹 유출 1만명 넘어…스트리미 2천명으로 늘어",
+    "articleSource": "연합뉴스",
+    "articleUrl": "https://www.yna.co.kr/view/AKR20261117164600002"
+  },
+  {
     "id": "epost-2026-11",
     "company": "우정사업본부",
     "service": "인터넷우체국",
@@ -814,6 +1547,36 @@
     "articleTitle": "인터넷우체국 해킹 개인정보 유출 73만여명... 첫 조사보다 60만여명 늘어",
     "articleSource": "보안뉴스",
     "tier": "major"
+  },
+  {
+    "id": "fsec-2026-11",
+    "company": "금융보안원 (FSEC)",
+    "service": "금융보안원 상시평가시스템",
+    "announcedDate": "2026-11-10",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": 300,
+    "affectedLabel": "금융사 직원 300여 건",
+    "leakedItems": [
+      "금융사 보안담당 직원 개인정보 (미마스킹 우려)"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "'가짜 금감원 계정' 생성을 통한 상시평가 시스템 침투",
+    "summary": "국내 금융권 보안의 컨트롤타워인 금융보안원마저 가짜 금감원 계정을 악용한 해킹에 뚫려 금융사 직원 개인정보 300여 건이 유출되었습니다.",
+    "officialCheckUrl": "https://www.fsec.or.kr",
+    "officialCheckLabel": "금융보안원 공식 사이트",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "금융보안원 공식 홈페이지 보도자료·공지 확인",
+    "actionTips": [
+      "금융감독원·금융보안원 담당자를 사칭한 스피어피싱 이메일에 주의하세요."
+    ],
+    "articleTitle": "금융보안원 상시평가 시스템서 정보 유출… 접속 차단·정밀 조사",
+    "articleSource": "한국보험신문",
+    "articleUrl": "https://www.insnews.co.kr/news/articleView.html?idxno=93783"
   },
   {
     "id": "bithumb-2026-10",

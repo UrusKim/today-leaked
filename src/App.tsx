@@ -4,6 +4,8 @@ import {
   Download,
   ExternalLink,
   Filter,
+  MessageCircle,
+  MessageSquare,
   RotateCcw,
   Search,
   ShieldCheck,
@@ -16,6 +18,7 @@ import { BreachIncident, Category, RiskTag } from './types';
 import { MonthlyChart } from './components/MonthlyChart';
 import { IncidentCard } from './components/IncidentCard';
 import { InstallPrompt } from './components/InstallPrompt';
+import { BoardModal } from './components/BoardModal';
 import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])].sort(
@@ -105,8 +108,35 @@ export default function App() {
 
   const [showQuickCheck, setShowQuickCheck] = useState(false);
   const [showChart, setShowChart] = useState(false);
+  const [showBoard, setShowBoard] = useState(false);
+  const [boardCount, setBoardCount] = useState(0);
+  const [shareToast, setShareToast] = useState<string | null>(null);
   const [installTrigger, setInstallTrigger] = useState(0);
   const [isStandaloneApp, setIsStandaloneApp] = useState(false);
+
+  const handleKakaoShare = async () => {
+    const shareUrl = 'https://today-leaked.web.app';
+    const shareText = `오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 (${INCIDENTS.length}건)\n내가 쓰는 곳 털렸는지 공식 링크로 바로 확인해 보세요.`;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: '오늘도 털렸어? — 국내 개인정보 유출 타임라인',
+          text: shareText,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+      setShareToast('링크가 복사되었습니다! 카톡 채팅방에 붙여넣기 하세요.');
+    } catch {
+      setShareToast('주소창 링크를 복사해 카톡에 공유해 주세요.');
+    }
+    window.setTimeout(() => setShareToast(null), 2800);
+  };
 
   const [myServiceIds, setMyServiceIds] = useState<string[]>(() => loadSet(STORAGE_MY_SERVICES));
 
@@ -284,6 +314,14 @@ export default function App() {
                     <span className="visit-total">{visits.total.toLocaleString()}</span>
                   </div>
                 )}
+                <button
+                  type="button"
+                  className="kakao-share-btn"
+                  onClick={handleKakaoShare}
+                >
+                  <MessageCircle size={13} fill="currentColor" />
+                  카톡 공유
+                </button>
               </div>
               <div className="tool-toggles">
                 <button
@@ -309,15 +347,24 @@ export default function App() {
                   <BarChart3 size={12} />
                   월별 추이
                 </button>
+                <button
+                  type="button"
+                  className={`tool-btn ${showBoard ? 'active' : ''}`}
+                  onClick={() => setShowBoard(true)}
+                >
+                  <MessageSquare size={12} />
+                  게시판
+                  {boardCount > 0 && <span className="tool-cnt">{boardCount}</span>}
+                </button>
                 {!isStandaloneApp && (
                   <button
                     type="button"
                     className="tool-btn tool-btn-install"
                     onClick={() => setInstallTrigger((n) => n + 1)}
-                    title="홈 화면·바탕화면에 바로가기 설치"
+                    title="홈 화면·바탕화면에 앱 다운로드"
                   >
                     <Download size={12} />
-                    바로가기
+                    다운로드
                   </button>
                 )}
               </div>
@@ -611,6 +658,18 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <BoardModal
+        open={showBoard}
+        onClose={() => setShowBoard(false)}
+        onCountChange={setBoardCount}
+      />
+
+      {shareToast && (
+        <div className="share-toast" role="status">
+          {shareToast}
+        </div>
+      )}
 
       <InstallPrompt
         externalOpenSignal={installTrigger}
