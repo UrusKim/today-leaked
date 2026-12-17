@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>오늘도 털렸어? · UI 진단 및 개선 시안 3종 (v1)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@500;700&display=swap" />
+<style>
+  :root { --ink: #16181b; --ink2: #4b5059; --muted: #80858e; --line: #e3e1dc; --bg: #f6f5f2; --red: #d9261c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Pretendard Variable', Pretendard, sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+  .doc { max-width: 1500px; padding: 40px 40px 80px; }
+  h1 { font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.2; margin: 0; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { color: var(--ink2); margin: 8px 0 0; }
+  h2 { font-size: 22px; margin: 48px 0 14px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .toc a { font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: #fff; padding: 6px 14px; border-radius: 999px; }
+
+  .asis { display: grid; grid-template-columns: 390px minmax(0, 760px); gap: 32px; align-items: start; }
+  .asis img { width: 390px; border: 1px solid var(--line); border-radius: 18px; display: block; }
+  .find { display: flex; flex-direction: column; gap: 10px; }
+  .f { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .f b.n { font-family: 'JetBrains Mono', monospace; color: var(--red); margin-right: 8px; }
+  .f strong { font-size: 16.5px; }
+  .f p { margin: 4px 0 0; color: var(--ink2); font-size: 15.5px; }
+  .f .m { display: inline-block; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #f1efea; border-radius: 6px; padding: 1px 8px; color: var(--ink); }
+
+  .props { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .prop { width: 410px; }
+  .frame { width: 410px; height: 864px; border: 10px solid #1b1c1f; border-radius: 34px; overflow: hidden; background: #000; box-shadow: 0 18px 40px rgba(0,0,0,.12); }
+  .frame iframe { width: 390px; height: 844px; border: 0; display: block; }
+  .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 6px; padding: 1px 8px; margin-top: 18px; }
+  .prop h3 { margin-top: 8px; font-size: 20px; }
+  .prop .one { color: var(--ink2); margin: 0 0 10px; }
+  .prop dl { margin: 0; }
+  .prop dt { font-weight: 800; font-size: 15px; margin-top: 10px; }
+  .prop dd { margin: 2px 0 0; color: var(--ink2); font-size: 15px; }
+  .prop dd ul { margin: 0; padding-left: 18px; }
+  .open { display: inline-block; margin-top: 12px; font-weight: 800; color: var(--red); text-decoration: none; border-bottom: 1.5px solid var(--red); }
+
+  table { border-collapse: collapse; width: 1100px; max-width: 100%; background: #fff; font-size: 15px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; }
+  thead th { background: var(--ink); color: #fff; font-weight: 700; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  .rec { max-width: 1100px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 10px; padding: 16px 20px; }
+  .rec p { margin: 0; }
+  .rec ul { margin: 6px 0 0; padding-left: 20px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  @media (max-width: 900px) { .doc { padding: 24px 16px 60px; } .asis { grid-template-columns: minmax(0, 1fr); } .asis img { width: 100%; max-width: 390px; } }
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>오늘도 털렸어<em>?</em> · UI 진단과 개선 시안 3종</h1>
+  <p class="lead">2026-12-18 실서버(today-leaked.web.app) 390×844 모바일 기준 측정 · 시안은 실제 68건 데이터로 동작합니다.</p>
+  <nav class="toc"><a href="#asis">1. 현재 화면 진단</a><a href="#props">2. 개선 시안 3종</a><a href="#compare">3. 비교·추천</a></nav>
+
+  <h2 id="asis">1. 현재 화면 진단 (AS-IS)</h2>
+  <div class="asis">
+    <img src="capture/asis_mobile_first.png" alt="현재 모바일 첫 화면" />
+    <div class="find">
+      <div class="f"><b class="n">01</b><strong>첫 화면의 41%가 버튼과 필터입니다</strong>
+        <p>전광판·헤더·필터가 345px을 차지해 첫 화면에서 완전히 보이는 사건은 2건입니다.<br/>버튼 4개가 줄바꿈되어 '다운로드'만 혼자 한 줄을 씁니다.</p>
+        <span class="m">첫 카드 시작 387px · 완전 노출 카드 2건</span></div>
+      <div class="f"><b class="n">02</b><strong>방문 목적인 "내 서비스 확인"이 세 번째 순위입니다</strong>
+        <p>검색창은 필터 영역 둘째 줄에 있고, '내 서비스 체크'는 다른 버튼과 같은 크기입니다.<br/>공유받고 들어온 사람이 무엇부터 해야 할지 바로 보이지 않습니다.</p></div>
+      <div class="f"><b class="n">03</b><strong>'전체' 버튼이 3개 동시에 보입니다</strong>
+        <p>중요도(주요·전체·마이너), 연도(전체·26·25), 카테고리(전체·커머스…)가 모두 '전체'를 씁니다.<br/>필터 줄이 3개라 무엇이 걸려 있는지 파악하기 어렵습니다.</p>
+        <span class="m">'전체' 라벨 버튼 3개 · 필터 영역 118px</span></div>
+      <div class="f"><b class="n">04</b><strong>빨강이 너무 많아 경고의 의미가 약해졌습니다</strong>
+        <p>로고·피해 규모·위험 항목·조회 버튼·정렬 선택·다운로드·전광판이 모두 빨강입니다.<br/>"고객·임직원 유출 가능성" 같은 문장도 빨강이라 진짜 큰 사건이 구분되지 않습니다.</p>
+        <span class="m">첫 화면 빨강 요소 12개</span></div>
+      <div class="f"><b class="n">05</b><strong>카드마다 버튼 색과 줄 배치가 다릅니다</strong>
+        <p>링크 종류에 따라 흰색·검정·빨강 버튼이 섞이는데 의미 설명이 없습니다.<br/>서비스명 길이에 따라 날짜와 제목이 한 줄 또는 두 줄로 바뀌어 훑어 읽기 어렵습니다.</p></div>
+      <div class="f"><b class="n">06</b><strong>글자와 터치 영역이 작고, 설치 배너가 카드를 가립니다</strong>
+        <p>첫 화면 글자의 대부분이 13px 미만이고, 모든 버튼이 손가락 권장 크기(44px)보다 작습니다.<br/>첫 방문 시 설치 배너가 하단 카드를 덮습니다.</p>
+        <span class="m">13px 미만 글자 93% · 32px 미만 터치 영역 35/35개</span></div>
+    </div>
+  </div>
+
+  <h2 id="props">2. 개선 시안 3종</h2>
+  <p class="note" style="margin-top:0">각 프레임은 실제로 동작합니다. 스크롤·탭·검색을 직접 눌러 볼 수 있습니다. 전광판과 카톡 공유는 세 시안 모두 유지했습니다.</p>
+  <div class="props">
+    <div class="prop">
+      <div class="frame"><iframe src="a-search-first.html" title="시안 A"></iframe></div>
+      <span class="tag">시안 A</span>
+      <h3>검색 우선형</h3>
+      <p class="one">"내가 쓰는 서비스, 털렸을까?"를 첫 화면 중심에 둡니다.</p>
+      <dl>
+        <dt>바뀌는 점</dt>
+        <dd><ul><li>큰 검색창과 인기 서비스 바로 선택 칩</li><li>버튼 4개를 한 줄 4칸으로 정리, 카톡 공유가 가장 넓음</li><li>필터를 한 줄로: 주요/전체 · 정렬 · 필터</li><li>카드 버튼을 한 종류로 통일, 기사는 보조 버튼</li></ul></dd>
+        <dt>해결하는 진단</dt><dd>01 · 02 · 03 · 05</dd>
+        <dt>주의할 점</dt><dd>현재 구조와 가장 비슷해 전환 부담이 적지만, 첫 카드는 아래로 내려갑니다.</dd>
+      </dl>
+      <a class="open" href="a-search-first.html" target="_blank">시안 A 크게 보기 →</a>
+    </div>
+
+    <div class="prop">
+      <div class="frame"><iframe src="b-newsroom.html" title="시안 B"></iframe></div>
+      <span class="tag">시안 B</span>
+      <h3>속보 뉴스룸형</h3>
+      <p class="one">LED 전광판과 다크 화면으로 '속보'의 긴장감을 살립니다.</p>
+      <dl>
+        <dt>바뀌는 점</dt>
+        <dd><ul><li>이번 달 최대 유출을 헤드라인으로 크게 노출</li><li>사건을 한 줄 목록으로 압축, 누르면 상세 펼침</li><li>공유·게시판·홈 화면 추가를 하단 고정 바로 이동</li><li>'늑장 공지' 탭 신설 (발생 후 14일 이상 지연)</li></ul></dd>
+        <dt>해결하는 진단</dt><dd>01 · 03 · 04 · 06</dd>
+        <dt>주의할 점</dt><dd>목록에서 유출 항목 태그는 펼쳐야 보입니다.<br/>브랜드 인상이 크게 바뀝니다.</dd>
+      </dl>
+      <a class="open" href="b-newsroom.html" target="_blank">시안 B 크게 보기 →</a>
+    </div>
+
+    <div class="prop">
+      <div class="frame"><iframe src="c-dashboard.html" title="시안 C"></iframe></div>
+      <span class="tag">시안 C</span>
+      <h3>위험 대시보드형</h3>
+      <p class="one">숫자로 상황을 먼저 보여주는 리포트형 화면입니다.</p>
+      <dl>
+        <dt>바뀌는 점</dt>
+        <dd><ul><li>12월 발생·누적·피해 합계·평균 공지 지연 4개 지표</li><li>월별 막대가 상시 노출되고, 누르면 그 달로 이동</li><li>위험 유형(결제·신분증·비밀번호…)을 개수 타일로 선택</li><li>카드마다 "발생 N일 뒤 공지" 표시</li></ul></dd>
+        <dt>해결하는 진단</dt><dd>03 · 04 · 05</dd>
+        <dt>주의할 점</dt><dd>모바일 첫 화면에 사건 카드가 1건만 보입니다.<br/>PC 화면에서 가장 효과가 큽니다.</dd>
+      </dl>
+      <a class="open" href="c-dashboard.html" target="_blank">시안 C 크게 보기 →</a>
+    </div>
+  </div>
+
+  <h2 id="compare">3. 비교와 추천</h2>
+  <table>
+    <colgroup><col style="width:220px" /><col /><col /><col /><col /></colgroup>
+    <thead><tr><th>항목 (390×844 기준)</th><th>현재</th><th>A 검색 우선</th><th>B 뉴스룸</th><th>C 대시보드</th></tr></thead>
+    <tbody>
+      <tr><td>첫 화면에 완전히 보이는 사건</td><td>2건</td><td>2건</td><td>5건 + 헤드라인 1건</td><td>1건</td></tr>
+      <tr><td>36px 미만 터치 영역</td><td>35개 중 35개</td><td>22개 중 14개</td><td>16개 중 0개</td><td>37개 중 4개</td></tr>
+      <tr><td>'전체' 버튼 동시 노출</td><td>3개</td><td>1개</td><td>1개</td><td>0개</td></tr>
+      <tr><td>첫 행동 유도</td><td>분산</td><td>검색</td><td>헤드라인 조회 · 공유</td><td>지표 확인</td></tr>
+      <tr><td>카톡 공유 위치</td><td>상단 알약</td><td>상단 4칸 중 가장 넓은 칸</td><td>하단 고정 (엄지 영역)</td><td>상단 우측</td></tr>
+      <tr><td>개발 규모</td><td>—</td><td>작음</td><td>중간</td><td>중간</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rec" style="margin-top:18px">
+    <p><strong>추천: 시안 A를 기본으로 하고 B·C의 장점 2가지를 더하는 조합</strong></p>
+    <ul>
+      <li>A의 검색 우선 구조와 한 줄 필터로 진단 01·02·03을 해결합니다.</li>
+      <li>B의 하단 고정 공유 바를 모바일에만 적용해 공유 버튼을 항상 엄지 영역에 둡니다.</li>
+      <li>C의 "발생 N일 뒤 공지" 표시를 카드에 넣어 늑장 공지를 바로 보이게 합니다.</li>
+    </ul>
+  </div>
+  <p class="note">측정 방법: Playwright로 실서버와 시안을 390×844에서 렌더링한 뒤 요소 위치·글자 크기·버튼 높이를 계산했습니다. 시안은 기획 검토용이며 실제 사이트에는 아직 반영하지 않았습니다.</p>
+</div>
+</body>
+</html>

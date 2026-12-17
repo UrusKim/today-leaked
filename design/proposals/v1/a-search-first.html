@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시안 A · 검색 우선형 — 오늘도 털렸어?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@500;700&display=swap" />
+<style>
+  :root {
+    --bg: #f5f2eb; --surface: #fff; --ink: #141518; --ink2: #4a4f59; --muted: #7a808b;
+    --line: #e4dfd3; --alert: #d9261c; --alert-soft: #fef1f0; --alert-line: #f6b9b4;
+    --warn: #b85a00; --warn-soft: #fff5e8; --kakao: #fee500;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(rgba(20,21,24,.05) 1px, transparent 1px); background-size: 22px 22px;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+  /* 전광판 유지 */
+  .ticker { display: flex; height: 34px; background: var(--ink); color: #eee9de; border-bottom: 2px solid var(--alert); overflow: hidden; font-size: 13px; }
+  .ticker b.label { position: relative; z-index: 2; flex: none; background: var(--alert); color: #fff; padding: 0 12px; display: flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: .03em; }
+  .ticker b.label i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: p 1.5s infinite; }
+  @keyframes p { 50% { opacity: .3; } }
+  .ticker .track { display: flex; gap: 30px; padding-left: 18px; align-items: center; white-space: nowrap; animation: mq 50s linear infinite; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  .ticker .d { font-family: var(--mono); font-size: 11.5px; color: #ff8e88; margin-right: 6px; }
+  .ticker strong { color: #fff; margin-right: 6px; }
+
+  /* 헤더: 브랜드 + 핵심 지표 1줄 */
+  .top { background: linear-gradient(#fff, #fbf9f4); border-bottom: 1.5px solid var(--ink); padding: 16px 0 18px; }
+  .brand-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .brand { font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 34px; line-height: 1; margin: 0; letter-spacing: -.02em; }
+  .brand em { font-style: normal; color: var(--alert); }
+  .live { margin-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--ink2); display: flex; align-items: center; gap: 6px; }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--alert); box-shadow: 0 0 0 3px var(--alert-soft); animation: p 1.5s infinite; }
+  .live b { color: var(--alert); }
+  .counter { flex: none; font-size: 12px; color: var(--muted); border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .counter b { font-family: var(--mono); color: var(--alert); }
+  .counter span { font-family: var(--mono); color: var(--ink); font-weight: 700; }
+
+  /* 핵심: 검색 */
+  .ask { margin: 18px 0 8px; font-size: 16px; font-weight: 800; }
+  .search { position: relative; }
+  .search svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); }
+  .search input {
+    width: 100%; height: 54px; border: 2px solid var(--ink); border-radius: 12px; background: #fff;
+    padding: 0 16px 0 46px; font-size: 16px; font-family: inherit; color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .search input:focus { outline: none; box-shadow: 3px 3px 0 var(--alert); border-color: var(--alert); }
+  .quick { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 12px; padding-bottom: 2px; }
+  .quick::-webkit-scrollbar { display: none; }
+  .quick button {
+    flex: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px;
+    font-size: 13.5px; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .quick button i { width: 6px; height: 6px; border-radius: 50%; background: var(--alert); }
+  .quick button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* 액션: 4칸 한 줄 */
+  .actions { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 6px; margin-top: 14px; }
+  .actions button {
+    height: 46px; border: 1px solid var(--line); background: #fff; border-radius: 10px; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--ink); position: relative;
+  }
+  .actions .kakao { background: var(--kakao); border-color: #e2cc00; font-weight: 800; }
+  .actions .cnt { position: absolute; top: 5px; right: 6px; background: var(--alert); color: #fff; font-size: 10px; border-radius: 999px; padding: 0 5px; font-family: var(--mono); }
+
+  /* 필터: 1줄 */
+  .bar { position: sticky; top: 0; z-index: 5; background: rgba(245,242,235,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .bar .wrap { display: flex; align-items: center; gap: 8px; }
+  .seg { display: inline-flex; background: #ebe6db; border-radius: 9px; padding: 3px; }
+  .seg button { border: 0; background: none; padding: 7px 12px; border-radius: 7px; font-size: 13.5px; font-weight: 700; color: var(--ink2); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .seg small { font-family: var(--mono); font-size: 11.5px; opacity: .75; margin-left: 3px; }
+  .bar .sp { flex: 1; }
+  .ghost { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 8px 11px; font-size: 13px; font-weight: 700; color: var(--ink2); display: inline-flex; align-items: center; gap: 4px; }
+
+  /* 리스트 */
+  .list { padding: 14px 0 40px; }
+  .month { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 10px; }
+  .month b { font-family: var(--mono); font-size: 20px; }
+  .month b.latest { color: var(--alert); }
+  .month span { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; margin-bottom: 10px;
+    border-left: 4px solid #9ca3af;
+  }
+  .card.critical { border-left-color: var(--alert); }
+  .card.high { border-left-color: #e08a2e; }
+  .c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .c-top h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+  .c-top .scale { flex: none; font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .card.critical .scale { color: var(--alert); }
+  .c-meta { margin-top: 5px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+  .c-meta .lag { color: var(--warn); background: var(--warn-soft); border-radius: 5px; padding: 1px 6px; font-weight: 700; }
+  .c-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .c-tags span { font-size: 12.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: #f3f1ec; color: var(--ink2); }
+  .c-tags span.danger { background: var(--alert-soft); color: var(--alert); }
+  .c-act { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .c-act .primary { flex: 1; height: 42px; border-radius: 9px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 800; }
+  .c-act .primary.lookup { background: var(--alert); }
+  .c-act .primary.home { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .c-act .news { flex: none; height: 42px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink2); }
+  .empty { text-align: center; padding: 40px 0; color: var(--muted); }
+
+  @media (min-width: 900px) {
+    .wrap { max-width: 1000px; }
+    .top .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: end; }
+    .ask { margin-top: 0; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { margin: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="ticker"><b class="label"><i></i>BREACH LOG</b><div class="track" id="ticker"></div></div>
+
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <div class="brand-row">
+          <h1 class="brand">오늘도 털렸어<em>?</em></h1>
+          <div class="counter">오늘 <b>131</b> / <span>131</span></div>
+        </div>
+        <div class="live"><i></i><span id="live"></span></div>
+        <div class="actions">
+          <button class="kakao">💬 카톡 공유</button>
+          <button>게시판<span class="cnt">1</span></button>
+          <button>월별 추이</button>
+          <button>앱 설치</button>
+        </div>
+      </div>
+      <div>
+        <div class="ask">내가 쓰는 서비스, 털렸을까?</div>
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" placeholder="쿠팡, 페이코, 롯데온처럼 서비스명 입력" />
+        </label>
+        <div class="quick" id="quick"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="wrap">
+      <div class="seg" id="tier">
+        <button data-t="major" class="on">주요<small id="cMajor"></small></button>
+        <button data-t="all">전체<small id="cAll"></small></button>
+      </div>
+      <span class="sp"></span>
+      <button class="ghost" id="sort">발생일순 ▾</button>
+      <button class="ghost">필터</button>
+    </div>
+  </div>
+
+  <main class="wrap list" id="list"></main>
+
+<script>
+const DANGER = ['공동현관','주민등록번호','카드번호','CVC','계좌','비밀번호','인증키','신분증','여권','통관','CI','소액결제'];
+const isDanger = (t) => DANGER.some((k) => t.includes(k));
+const md = (d) => d.slice(5).replace('-', '.');
+const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+let DATA = [], tier = 'major', sortBy = 'occurredDate', q = '';
+
+function render() {
+  const key = sortBy, sec = key === 'occurredDate' ? 'announcedDate' : 'occurredDate';
+  const s = q.trim().toLowerCase();
+  const rows = DATA.filter((i) => (s ? true : tier === 'all' || i.tier === 'major'))
+    .filter((i) => !s || [i.company, i.service, i.summary, ...i.leakedItems].join(' ').toLowerCase().includes(s))
+    .sort((a, b) => b[key].localeCompare(a[key]) || b[sec].localeCompare(a[sec]));
+  const groups = new Map();
+  rows.forEach((i) => { const ym = i[key].slice(0, 7); groups.set(ym, [...(groups.get(ym) || []), i]); });
+  const el = document.getElementById('list');
+  if (!rows.length) { el.innerHTML = `<div class="empty">'${q}' 관련 유출 기록이 없습니다.<br/>그래도 아래 공식 통합 조회로 한 번 더 확인해 보세요.</div>`; return; }
+  el.innerHTML = [...groups].map(([ym, items], gi) => `
+    <div class="month"><b class="${gi === 0 ? 'latest' : ''}">${ym.replace('-', '.')}</b><span>${items.length}건</span></div>
+    <div class="cards">${items.map(card).join('')}</div>`).join('');
+}
+function card(i) {
+  const lag = days(i.occurredDate, i.announcedDate);
+  const tags = [...i.leakedItems].sort((a, b) => isDanger(b) - isDanger(a)).slice(0, 3);
+  const cta = i.linkType === 'lookup' ? ['lookup', '내 정보 유출 조회'] : i.linkType === 'home' ? ['home', '공식 사이트'] : ['', '공식 공지 보기'];
+  return `<article class="card ${i.severity}">
+    <div class="c-top"><h3>${i.service}</h3><span class="scale">${i.affectedLabel.length > 14 ? i.affectedLabel.slice(0, 13) + '…' : i.affectedLabel}</span></div>
+    <div class="c-meta"><span>${md(i.occurredDate)} 발생</span>${lag > 0 ? `<span>· ${md(i.announcedDate)} 보도</span>` : ''}${lag >= 14 ? `<span class="lag">${lag}일 늦게 공지</span>` : ''}<span>· ${i.category}</span></div>
+    <div class="c-tags">${tags.map((t) => `<span class="${isDanger(t) ? 'danger' : ''}">${t}</span>`).join('')}</div>
+    <div class="c-act"><a class="primary ${cta[0]}" href="${i.officialCheckUrl}" target="_blank">${cta[1]} →</a><a class="news" href="${i.articleUrl}" target="_blank">기사</a></div>
+  </article>`;
+}
+fetch('/src/data/incidents.json').then((r) => r.json()).then((d) => {
+  DATA = d;
+  const major = d.filter((i) => i.tier === 'major');
+  document.getElementById('cMajor').textContent = major.length;
+  document.getElementById('cAll').textContent = d.length;
+  const dec = d.filter((i) => i.occurredDate.startsWith('2026-12')).length;
+  document.getElementById('live').innerHTML = `12월에만 <b>${dec}건</b> 발생 · 마지막 공지 D+1`;
+  const t = major.slice().sort((a, b) => b.occurredDate.localeCompare(a.occurredDate)).slice(0, 10);
+  document.getElementById('ticker').innerHTML = [...t, ...t].map((i) => `<span><span class="d">${i.occurredDate}</span><strong>${i.service.split(' (')[0]}</strong>${i.affectedLabel}</span>`).join('');
+  const pop = ['쿠팡', 'SK텔레콤', '롯데온', '페이코', 'KT', '티빙', '롯데카드', '예스24', 'LF몰', '11번가'];
+  document.getElementById('quick').innerHTML = pop.map((p) => `<button data-q="${p}"><i></i>${p}</button>`).join('');
+  render();
+});
+document.getElementById('q').addEventListener('input', (e) => { q = e.target.value; render(); });
+document.getElementById('quick').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const on = b.classList.toggle('on');
+  document.querySelectorAll('#quick button').forEach((x) => x !== b && x.classList.remove('on'));
+  q = on ? b.dataset.q.replace('SK텔레콤', 'SK텔레콤') : ''; document.getElementById('q').value = q; render();
+});
+document.getElementById('tier').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  tier = b.dataset.t; document.querySelectorAll('#tier button').forEach((x) => x.classList.toggle('on', x === b)); render();
+});
+document.getElementById('sort').addEventListener('click', (e) => {
+  sortBy = sortBy === 'occurredDate' ? 'announcedDate' : 'occurredDate';
+  e.currentTarget.textContent = (sortBy === 'occurredDate' ? '발생일순' : '보도일순') + ' ▾'; render();
+});
+</script>
+</body>
+</html>

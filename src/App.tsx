@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowUpDown,
   BarChart3,
   Download,
   ExternalLink,
-  Filter,
   MessageCircle,
   MessageSquare,
   RotateCcw,
   Search,
   ShieldCheck,
-  Sparkles,
+  SlidersHorizontal,
   Users,
   X,
 } from 'lucide-react';
@@ -34,13 +34,7 @@ const CATEGORIES: Array<'전체' | Category> = [
   '솔루션·공급망',
 ];
 
-const RISK_TAGS: RiskTag[] = [
-  '결제·계좌',
-  '공동현관비번',
-  '주민·신분증',
-  '비밀번호',
-  'CI·인증키',
-];
+const RISK_TAGS: RiskTag[] = ['결제·계좌', '공동현관비번', '주민·신분증', '비밀번호', 'CI·인증키'];
 
 const OFFICIAL_HUBS = [
   {
@@ -75,46 +69,58 @@ const OFFICIAL_HUBS = [
   },
 ];
 
-const STORAGE_MY_SERVICES = 'today-leaked:my-services:v1';
-
-function loadSet(key: string): string[] {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
 function getDaysSince(dateStr: string): number {
   const today = new Date();
   const target = new Date(`${dateStr}T00:00:00`);
   return Math.max(0, Math.floor((today.getTime() - target.getTime()) / (1000 * 60 * 60 * 24)));
 }
 
+const shortName = (service: string) => service.split(' (')[0];
+
+const QUICK_SERVICES: Array<{ label: string; q: string }> = [
+  { label: '쿠팡', q: '쿠팡' },
+  { label: 'SKT', q: 'SK텔레콤' },
+  { label: 'KT', q: 'KT 이동통신' },
+  { label: '롯데카드', q: '롯데카드' },
+  { label: '롯데온', q: '롯데온' },
+  { label: '페이코', q: '페이코' },
+  { label: '티빙', q: '티빙' },
+  { label: '예스24', q: '예스24' },
+  { label: 'GS25', q: 'GS25' },
+  { label: '11번가', q: '11번가' },
+  { label: 'LF몰', q: 'LF몰' },
+  { label: '현대카드', q: '현대카드' },
+  { label: '강남언니', q: '강남언니' },
+  { label: '따릉이', q: '따릉이' },
+];
+
 export default function App() {
   const [search, setSearch] = useState('');
-  const [tierFilter, setTierFilter] = useState<'major' | 'all' | 'minor'>('major');
+  const [tierFilter, setTierFilter] = useState<'major' | 'all'>('major');
   const [sortBy, setSortBy] = useState<'occurred' | 'announced'>('occurred');
   const [year, setYear] = useState<'전체' | '2026' | '2025'>('전체');
   const [category, setCategory] = useState<'전체' | Category>('전체');
   const [selectedRisk, setSelectedRisk] = useState<RiskTag | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const [onlyDirectLink, setOnlyDirectLink] = useState(false);
-  const [onlyMyServices, setOnlyMyServices] = useState(false);
   const [visits, setVisits] = useState<VisitStats | null>(null);
 
-  const [showQuickCheck, setShowQuickCheck] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
   const [showChart, setShowChart] = useState(false);
   const [showBoard, setShowBoard] = useState(false);
   const [boardCount, setBoardCount] = useState(0);
   const [shareToast, setShareToast] = useState<string | null>(null);
   const [installTrigger, setInstallTrigger] = useState(0);
   const [isStandaloneApp, setIsStandaloneApp] = useState(false);
+  const chartRef = useRef<HTMLDivElement>(null);
 
-  const handleKakaoShare = async () => {
+  useEffect(() => {
+    trackAndFetchVisits().then((res) => {
+      if (res) setVisits(res);
+    });
+  }, []);
+
+  const handleKakaoShare = async (placement: 'header' | 'dock') => {
     const shareUrl = 'https://today-leaked.web.app/?utm_source=kakao&utm_medium=share';
     const shareText = `오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 (${INCIDENTS.length}건)\n내가 쓰는 곳 털렸는지 공식 링크로 바로 확인해 보세요.`;
     if (typeof navigator.share === 'function') {
@@ -124,7 +130,7 @@ export default function App() {
           text: shareText,
           url: shareUrl,
         });
-        trackEvent('share_click', { method: 'native_share' });
+        trackEvent('share_click', { method: 'native_share', placement });
         return;
       } catch (err) {
         if ((err as Error)?.name === 'AbortError') return;
@@ -132,7 +138,7 @@ export default function App() {
     }
     try {
       await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
-      trackEvent('share_click', { method: 'clipboard' });
+      trackEvent('share_click', { method: 'clipboard', placement });
       setShareToast('링크가 복사되었습니다! 카톡 채팅방에 붙여넣기 하세요.');
     } catch {
       setShareToast('주소창 링크를 복사해 카톡에 공유해 주세요.');
@@ -140,26 +146,25 @@ export default function App() {
     window.setTimeout(() => setShareToast(null), 2800);
   };
 
-  const [myServiceIds, setMyServiceIds] = useState<string[]>(() => loadSet(STORAGE_MY_SERVICES));
+  const openBoard = (placement: 'header' | 'dock') => {
+    setShowBoard(true);
+    trackEvent('board_open', { placement });
+  };
 
-  useEffect(() => {
-    trackAndFetchVisits().then((res) => {
-      if (res) setVisits(res);
-    });
-  }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_MY_SERVICES, JSON.stringify(myServiceIds));
-    } catch {
-      // ignore
+  const toggleChart = (placement: 'header' | 'dock') => {
+    const next = !showChart;
+    setShowChart(next);
+    trackEvent('chart_toggle', { open: next, placement });
+    if (next) {
+      window.setTimeout(() => {
+        chartRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
     }
-  }, [myServiceIds]);
+  };
 
-  const toggleMyService = (id: string) => {
-    setMyServiceIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const openInstall = (placement: 'header' | 'dock') => {
+    setInstallTrigger((n) => n + 1);
+    trackEvent('pwa_download_click', { placement });
   };
 
   const dateField: 'occurredDate' | 'announcedDate' =
@@ -170,8 +175,7 @@ export default function App() {
       dateField === 'occurredDate' ? 'announcedDate' : 'occurredDate';
     return [...INCIDENTS].sort(
       (a, b) =>
-        b[dateField].localeCompare(a[dateField]) ||
-        b[secondary].localeCompare(a[secondary])
+        b[dateField].localeCompare(a[dateField]) || b[secondary].localeCompare(a[secondary])
     );
   }, [dateField]);
 
@@ -179,40 +183,16 @@ export default function App() {
     () => sortedIncidents.filter((i) => i.tier === 'major'),
     [sortedIncidents]
   );
-  const minorCount = sortedIncidents.length - majorIncidents.length;
-
-  const popularServices = useMemo(
-    () => sortedIncidents.filter((inc) => inc.popular),
-    [sortedIncidents]
-  );
-
-  const myMatchedIncidents = useMemo(
-    () => sortedIncidents.filter((inc) => myServiceIds.includes(inc.id)),
-    [sortedIncidents, myServiceIds]
-  );
-
-  const myRiskSummary = useMemo(() => {
-    const tagSet = new Set<RiskTag>();
-    for (const inc of myMatchedIncidents) {
-      inc.riskTags.forEach((t) => tagSet.add(t));
-    }
-    return Array.from(tagSet);
-  }, [myMatchedIncidents]);
 
   const filteredIncidents = useMemo(() => {
     const q = search.trim().toLowerCase();
     return sortedIncidents.filter((inc) => {
-      // When searching explicitly or viewing my services, search across all tiers
-      if (!q && !onlyMyServices) {
-        if (tierFilter === 'major' && inc.tier !== 'major') return false;
-        if (tierFilter === 'minor' && inc.tier !== 'minor') return false;
-      }
+      if (!q && tierFilter === 'major' && inc.tier !== 'major') return false;
       if (year !== '전체' && !inc[dateField].startsWith(year)) return false;
       if (category !== '전체' && inc.category !== category) return false;
       if (selectedRisk && !inc.riskTags.includes(selectedRisk)) return false;
       if (selectedMonth && !inc[dateField].startsWith(selectedMonth)) return false;
       if (onlyDirectLink && inc.linkType === 'home') return false;
-      if (onlyMyServices && !myServiceIds.includes(inc.id)) return false;
       if (q) {
         const haystack = [
           inc.company,
@@ -230,19 +210,7 @@ export default function App() {
       }
       return true;
     });
-  }, [
-    sortedIncidents,
-    dateField,
-    search,
-    tierFilter,
-    year,
-    category,
-    selectedRisk,
-    selectedMonth,
-    onlyDirectLink,
-    onlyMyServices,
-    myServiceIds,
-  ]);
+  }, [sortedIncidents, dateField, search, tierFilter, year, category, selectedRisk, selectedMonth, onlyDirectLink]);
 
   const groupedByMonth = useMemo(() => {
     const map = new Map<string, BreachIncident[]>();
@@ -255,29 +223,20 @@ export default function App() {
     return Array.from(map.entries());
   }, [filteredIncidents, dateField]);
 
-  const latestMajor = majorIncidents[0] ?? sortedIncidents[0];
-  const latestAnnouncedMajor = useMemo(
-    () =>
-      [...INCIDENTS]
-        .filter((i) => i.tier === 'major')
-        .sort((a, b) => b.announcedDate.localeCompare(a.announcedDate))[0] ??
-      latestMajor,
-    [latestMajor]
+  const latestAnnounced = useMemo(
+    () => [...INCIDENTS].sort((a, b) => b.announcedDate.localeCompare(a.announcedDate))[0],
+    []
   );
-  const daysSinceMajor = getDaysSince(latestAnnouncedMajor.announcedDate);
-  const dec2026MajorCount = majorIncidents.filter((i) =>
-    i[dateField].startsWith('2026-12')
-  ).length;
+  const daysSinceLatest = getDaysSince(latestAnnounced.announcedDate);
+  const decCount = INCIDENTS.filter((i) => i[dateField].startsWith('2026-12')).length;
   const tickerItems = majorIncidents.slice(0, 10);
 
-  const hasAnyFilter =
-    Boolean(search) ||
-    year !== '전체' ||
-    category !== '전체' ||
-    Boolean(selectedRisk) ||
-    Boolean(selectedMonth) ||
-    onlyDirectLink ||
-    onlyMyServices;
+  const activeFilterCount =
+    (year !== '전체' ? 1 : 0) +
+    (category !== '전체' ? 1 : 0) +
+    (selectedRisk ? 1 : 0) +
+    (selectedMonth ? 1 : 0) +
+    (onlyDirectLink ? 1 : 0);
 
   const resetAllFilters = () => {
     setSearch('');
@@ -286,12 +245,17 @@ export default function App() {
     setSelectedRisk(null);
     setSelectedMonth(null);
     setOnlyDirectLink(false);
-    setOnlyMyServices(false);
+  };
+
+  const applyQuick = (q: string, label: string) => {
+    const next = search === q ? '' : q;
+    setSearch(next);
+    if (next) trackEvent('quick_service_click', { service: label });
   };
 
   return (
-    <div>
-      {/* Restored Breaking News Ticker (Major Incidents) */}
+    <div className="app-shell">
+      {/* Breaking News Ticker */}
       <div className="ticker-bar" aria-label="최신 주요 개인정보 유출 속보">
         <span className="ticker-label">
           <span className="pulse-dot" />
@@ -302,7 +266,7 @@ export default function App() {
             {[...tickerItems, ...tickerItems].map((item, idx) => (
               <span key={`${item.id}-${idx}`} className="ticker-item">
                 <span className="ticker-date">{item[dateField]}</span>
-                <strong>{item.service.split(' (')[0]}</strong>
+                <strong>{shortName(item.service)}</strong>
                 <span>{item.affectedLabel}</span>
               </span>
             ))}
@@ -310,185 +274,116 @@ export default function App() {
         </div>
       </div>
 
-      {/* Balanced Hero Header */}
+      {/* Header: brand + actions | search-first */}
       <header className="hero-header">
-        <div className="container">
-          <div className="hero-row">
-            <div className="hero-left">
-              <div className="brand-line">
-                <h1 className="brand-title">
-                  오늘도 털렸어<span className="qmark">?</span>
-                </h1>
-                <span className="dday-pill">
-                  {daysSinceMajor === 0 ? 'D-DAY' : `D+${daysSinceMajor}`} · 12월 {sortBy === 'occurred' ? '발생' : '보도'} {dec2026MajorCount}건
-                </span>
-              </div>
-              <p className="hero-tagline">
-                2025~2026 국내 개인정보 유출 타임라인 · 공식 조회 링크 & 원문 기사 바로가기
-              </p>
+        <div className="container hero-grid">
+          <div className="hero-brand-col">
+            <div className="brand-row">
+              <h1 className="brand-title">
+                오늘도 털렸어<span className="qmark">?</span>
+              </h1>
+              {visits && (
+                <div className="visit-counter" title="오늘 순방문자 / 누적 방문자">
+                  <Users size={12} />
+                  <span className="visit-label">오늘</span>
+                  <span className="visit-today">{visits.today.toLocaleString()}</span>
+                  <span className="visit-sep">/</span>
+                  <span className="visit-total">{visits.total.toLocaleString()}</span>
+                </div>
+              )}
             </div>
+            <p className="live-line">
+              <span className="live-dot" />
+              12월에만 <strong>{decCount}건</strong> {sortBy === 'occurred' ? '발생' : '보도'} · 마지막 공지{' '}
+              {daysSinceLatest === 0 ? '오늘' : `D+${daysSinceLatest}`}
+            </p>
 
-            <div className="hero-right">
-              <div className="hero-badges">
-                {visits && (
-                  <div className="visit-counter" title="오늘 순방문자 / 누적 방문자">
-                    <Users size={12} />
-                    <span className="visit-label">오늘</span>
-                    <span className="visit-today">{visits.today.toLocaleString()}</span>
-                    <span className="visit-sep">/</span>
-                    <span className="visit-total">{visits.total.toLocaleString()}</span>
-                  </div>
-                )}
+            <div className={`action-grid ${isStandaloneApp ? 'no-install' : ''}`}>
+              <button type="button" className="action-btn is-kakao" onClick={() => handleKakaoShare('header')}>
+                <MessageCircle size={15} fill="currentColor" />
+                카톡 공유
+              </button>
+              <button type="button" className="action-btn" onClick={() => openBoard('header')}>
+                <MessageSquare size={15} />
+                게시판
+                {boardCount > 0 && <span className="action-cnt">{boardCount}</span>}
+              </button>
+              <button
+                type="button"
+                className={`action-btn ${showChart ? 'active' : ''}`}
+                onClick={() => toggleChart('header')}
+              >
+                <BarChart3 size={15} />
+                월별 추이
+              </button>
+              {!isStandaloneApp && (
+                <button type="button" className="action-btn" onClick={() => openInstall('header')}>
+                  <Download size={15} />
+                  앱 설치
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="hero-search-col">
+            <label className="ask-label" htmlFor="service-search">
+              내가 쓰는 서비스, 털렸을까?
+            </label>
+            <div className="hero-search">
+              <Search size={18} className="hero-search-icon" />
+              <input
+                id="service-search"
+                type="search"
+                className="hero-search-input"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="쿠팡, 페이코처럼 서비스명 입력"
+                autoComplete="off"
+              />
+              {search && (
                 <button
                   type="button"
-                  className="kakao-share-btn"
-                  onClick={handleKakaoShare}
+                  className="hero-search-clear"
+                  onClick={() => setSearch('')}
+                  aria-label="검색어 지우기"
                 >
-                  <MessageCircle size={13} fill="currentColor" />
-                  카톡 공유
+                  <X size={16} />
                 </button>
-              </div>
-              <div className="tool-toggles">
+              )}
+            </div>
+            <div className="quick-chips" aria-label="자주 찾는 서비스">
+              {QUICK_SERVICES.map(({ label, q }) => (
                 <button
+                  key={label}
                   type="button"
-                  className={`tool-btn ${showQuickCheck ? 'active' : ''}`}
-                  onClick={() => {
-                    setShowQuickCheck((v) => !v);
-                    setShowChart(false);
-                  }}
+                  className={`quick-chip ${search === q ? 'on' : ''}`}
+                  onClick={() => applyQuick(q, label)}
                 >
-                  <Sparkles size={12} />
-                  내 서비스 체크
-                  {myServiceIds.length > 0 && ` (${myServiceIds.length})`}
+                  <span className="quick-dot" />
+                  {label}
                 </button>
-                <button
-                  type="button"
-                  className={`tool-btn ${showChart ? 'active' : ''}`}
-                  onClick={() => {
-                    setShowChart((v) => !v);
-                    setShowQuickCheck(false);
-                  }}
-                >
-                  <BarChart3 size={12} />
-                  월별 추이
-                </button>
-                <button
-                  type="button"
-                  className={`tool-btn ${showBoard ? 'active' : ''}`}
-                  onClick={() => {
-                    setShowBoard(true);
-                    trackEvent('board_open');
-                  }}
-                >
-                  <MessageSquare size={12} />
-                  게시판
-                  {boardCount > 0 && <span className="tool-cnt">{boardCount}</span>}
-                </button>
-                {!isStandaloneApp && (
-                  <button
-                    type="button"
-                    className="tool-btn tool-btn-install"
-                    onClick={() => {
-                      setInstallTrigger((n) => n + 1);
-                      trackEvent('pwa_download_click');
-                    }}
-                    title="홈 화면·바탕화면에 앱 다운로드"
-                  >
-                    <Download size={12} />
-                    다운로드
-                  </button>
-                )}
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </header>
 
       <main>
-        {/* Collapsible Secondary Drawers */}
-        {(showQuickCheck || showChart) && (
-          <div className="container">
-            {showQuickCheck && (
-              <section className="panel compact-panel" aria-label="내가 쓰는 서비스 빠른 체크">
-                <div className="panel-head">
-                  <h2 className="panel-title">
-                    <Sparkles size={15} color="#d9261c" />
-                    내가 쓰는 서비스 체크 (브라우저 저장)
-                  </h2>
-                  {myServiceIds.length > 0 && (
-                    <button
-                      type="button"
-                      className="btn-ghost-sm"
-                      onClick={() => {
-                        setMyServiceIds([]);
-                        setOnlyMyServices(false);
-                      }}
-                    >
-                      초기화
-                    </button>
-                  )}
-                </div>
-
-                <div className="service-chips">
-                  {popularServices.map((inc) => {
-                    const selected = myServiceIds.includes(inc.id);
-                    return (
-                      <button
-                        key={inc.id}
-                        type="button"
-                        className={`service-chip ${selected ? 'selected' : ''}`}
-                        onClick={() => toggleMyService(inc.id)}
-                      >
-                        <span className="chip-dot" />
-                        {inc.service.split(' (')[0]}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {myMatchedIncidents.length > 0 && (
-                  <div className="diagnosis-box">
-                    <div className="diagnosis-top">
-                      <div className="diagnosis-headline">
-                        선택한 {myMatchedIncidents.length}곳 유출 이력 있음
-                      </div>
-                      <button
-                        type="button"
-                        className="btn-dark"
-                        onClick={() => setOnlyMyServices((prev) => !prev)}
-                      >
-                        <Filter size={13} />
-                        {onlyMyServices ? '전체 보기' : '선택한 곳만 보기'}
-                      </button>
-                    </div>
-                    <div className="diagnosis-tags">
-                      {myRiskSummary.map((tag) => (
-                        <span key={tag} className="diagnosis-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </section>
-            )}
-
-            {showChart && (
-              <MonthlyChart
-                incidents={tierFilter === 'major' ? majorIncidents : sortedIncidents}
-                dateField={dateField}
-                selectedMonth={selectedMonth}
-                onSelectMonth={(ym) => setSelectedMonth(ym)}
-              />
-            )}
+        {showChart && (
+          <div className="container" ref={chartRef}>
+            <MonthlyChart
+              incidents={tierFilter === 'major' ? majorIncidents : sortedIncidents}
+              dateField={dateField}
+              selectedMonth={selectedMonth}
+              onSelectMonth={(ym) => setSelectedMonth(ym)}
+            />
           </div>
         )}
 
-        {/* Filter Bar with Major / All(Minor) Tier Tabs */}
+        {/* One-line filter bar */}
         <div className="filter-shell">
           <div className="container">
             <div className="filter-row">
-              {/* Major vs Minor Tier Selector */}
               <div className="tier-tabs" role="tablist" aria-label="사건 중요도 구분">
                 <button
                   type="button"
@@ -508,134 +403,124 @@ export default function App() {
                 >
                   전체 <span className="tier-cnt">{INCIDENTS.length}</span>
                 </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={tierFilter === 'minor'}
-                  className={`tier-tab ${tierFilter === 'minor' ? 'active' : ''}`}
-                  onClick={() => setTierFilter('minor')}
-                >
-                  마이너 <span className="tier-cnt">{minorCount}</span>
-                </button>
               </div>
 
-              <div className="search-wrap">
-                <Search size={14} className="search-icon" />
-                <input
-                  type="text"
-                  className="search-input"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="기업·항목 검색 (페이코, 롯데온, 공동현관...)"
-                  aria-label="사건 검색"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    className="search-clear"
-                    onClick={() => setSearch('')}
-                    aria-label="검색어 지우기"
-                  >
-                    <X size={14} />
-                  </button>
-                )}
-              </div>
-
-              <div className="seg-group" role="group" aria-label="연도 필터">
-                {(['전체', '2026', '2025'] as const).map((y) => (
-                  <button
-                    key={y}
-                    type="button"
-                    className={`seg-btn ${year === y ? 'active' : ''}`}
-                    onClick={() => {
-                      setYear(y);
-                      setSelectedMonth(null);
-                    }}
-                  >
-                    {y === '전체' ? '전체' : `${y.slice(2)}년`}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="filter-subrow">
-              <div className="sort-seg" role="group" aria-label="정렬 기준">
-                <button
-                  type="button"
-                  className={`sort-seg-btn ${sortBy === 'occurred' ? 'active' : ''}`}
-                  onClick={() => {
-                    setSortBy('occurred');
-                    setSelectedMonth(null);
-                    trackEvent('sort_change', { sort_by: 'occurred' });
-                  }}
-                >
-                  발생일순
-                </button>
-                <button
-                  type="button"
-                  className={`sort-seg-btn ${sortBy === 'announced' ? 'active' : ''}`}
-                  onClick={() => {
-                    setSortBy('announced');
-                    setSelectedMonth(null);
-                    trackEvent('sort_change', { sort_by: 'announced' });
-                  }}
-                >
-                  보도일순
-                </button>
-              </div>
+              <span className="filter-spacer" />
 
               <button
                 type="button"
-                className={`pill-btn ${onlyDirectLink ? 'active-alert' : ''}`}
-                onClick={() => setOnlyDirectLink((p) => !p)}
+                className="bar-btn"
+                onClick={() => {
+                  const next = sortBy === 'occurred' ? 'announced' : 'occurred';
+                  setSortBy(next);
+                  setSelectedMonth(null);
+                  trackEvent('sort_change', { sort_by: next });
+                }}
+                title="발생일·보도일 정렬 전환"
               >
-                조회·공지 직행만
+                <ArrowUpDown size={14} />
+                {sortBy === 'occurred' ? '발생일순' : '보도일순'}
               </button>
-
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`pill-btn ${category === cat ? 'active' : ''}`}
-                  onClick={() => setCategory(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
-
-              {RISK_TAGS.map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  className={`pill-btn ${selectedRisk === tag ? 'active-alert' : ''}`}
-                  onClick={() =>
-                    setSelectedRisk((prev) => (prev === tag ? null : tag))
-                  }
-                >
-                  #{tag}
-                </button>
-              ))}
-
-              {hasAnyFilter && (
-                <button
-                  type="button"
-                  className="btn-ghost-sm"
-                  onClick={resetAllFilters}
-                >
-                  <RotateCcw size={11} style={{ marginRight: 3, verticalAlign: -1 }} />
-                  초기화
-                </button>
-              )}
+              <button
+                type="button"
+                className={`bar-btn ${showFilters || activeFilterCount > 0 ? 'active' : ''}`}
+                onClick={() => setShowFilters((v) => !v)}
+                aria-expanded={showFilters}
+              >
+                <SlidersHorizontal size={14} />
+                필터
+                {activeFilterCount > 0 && <span className="bar-cnt">{activeFilterCount}</span>}
+              </button>
             </div>
+
+            {showFilters && (
+              <div className="filter-panel">
+                <div className="fp-row">
+                  <span className="fp-label">연도</span>
+                  <div className="fp-chips">
+                    {(['전체', '2026', '2025'] as const).map((y) => (
+                      <button
+                        key={y}
+                        type="button"
+                        className={`pill-btn ${year === y ? 'active' : ''}`}
+                        onClick={() => {
+                          setYear(y);
+                          setSelectedMonth(null);
+                        }}
+                      >
+                        {y === '전체' ? '모든 연도' : `${y}년`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="fp-row">
+                  <span className="fp-label">분야</span>
+                  <div className="fp-chips">
+                    {CATEGORIES.map((cat) => (
+                      <button
+                        key={cat}
+                        type="button"
+                        className={`pill-btn ${category === cat ? 'active' : ''}`}
+                        onClick={() => setCategory(cat)}
+                      >
+                        {cat === '전체' ? '모든 분야' : cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="fp-row">
+                  <span className="fp-label">유출 항목</span>
+                  <div className="fp-chips">
+                    {RISK_TAGS.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        className={`pill-btn ${selectedRisk === tag ? 'active' : ''}`}
+                        onClick={() => setSelectedRisk((prev) => (prev === tag ? null : tag))}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="fp-row">
+                  <span className="fp-label">링크</span>
+                  <div className="fp-chips">
+                    <button
+                      type="button"
+                      className={`pill-btn ${onlyDirectLink ? 'active' : ''}`}
+                      onClick={() => setOnlyDirectLink((p) => !p)}
+                    >
+                      조회·공지 페이지 있는 사건만
+                    </button>
+                  </div>
+                </div>
+                {activeFilterCount > 0 && (
+                  <button type="button" className="btn-ghost-sm fp-reset" onClick={resetAllFilters}>
+                    <RotateCcw size={11} style={{ marginRight: 3, verticalAlign: -1 }} />
+                    필터 초기화
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Main Compact Timeline */}
+        {/* Timeline */}
         <section className="timeline-section container" aria-label="개인정보 유출 타임라인">
+          {search && (
+            <p className="search-result-line">
+              ‘{search}’ 검색 결과 <strong>{filteredIncidents.length}건</strong>
+              {filteredIncidents.length > 0 ? ' · 주요·전체 구분 없이 모두 표시' : ''}
+            </p>
+          )}
           {groupedByMonth.length === 0 ? (
             <div className="empty-state">
-              <p style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px' }}>
-                조건에 맞는 유출 사건이 없습니다.
+              <p style={{ fontSize: 16, fontWeight: 800, margin: '0 0 6px' }}>
+                {search ? `‘${search}’ 관련 유출 기록이 없습니다.` : '조건에 맞는 유출 사건이 없습니다.'}
+              </p>
+              <p style={{ fontSize: 14, margin: '0 0 12px' }}>
+                아래 ‘털린 내 정보 찾기’에서 내 계정 유출 여부를 한 번 더 확인해 보세요.
               </p>
               <button type="button" className="btn-dark" onClick={resetAllFilters}>
                 전체 타임라인 보기
@@ -648,26 +533,15 @@ export default function App() {
                 <div key={ym} className="month-group">
                   <aside className="month-rail">
                     <div className="month-sticky">
-                      <div
-                        className={`month-badge ${
-                          idx === 0 && ym === '2026-12' ? 'is-latest' : ''
-                        }`}
-                      >
+                      <div className={`month-badge ${idx === 0 && ym === '2026-12' ? 'is-latest' : ''}`}>
                         {y}.{m}
                       </div>
-                      <div className="month-count">
-                        {items.length}건{ym === '2026-12' ? ' · 최신' : ''}
-                      </div>
+                      <div className="month-count">{items.length}건</div>
                     </div>
                   </aside>
-
                   <div className="month-cards">
                     {items.map((incident) => (
-                      <IncidentCard
-                        key={incident.id}
-                        incident={incident}
-                        sortBy={sortBy}
-                      />
+                      <IncidentCard key={incident.id} incident={incident} sortBy={sortBy} />
                     ))}
                   </div>
                 </div>
@@ -677,23 +551,16 @@ export default function App() {
         </section>
       </main>
 
-      {/* Government Official Verification Hub & Footer */}
+      {/* Official Hubs & Footer */}
       <footer className="hub-section">
         <div className="container">
           <h2 className="hub-title">정부·공공 공식 통합 점검 바로가기</h2>
           <p className="hub-sub">
             개별 기업 확인 외에도 아래 공식 서비스에서 다크웹 유출·명의도용을 무료로 점검할 수 있습니다.
           </p>
-
           <div className="hub-grid">
             {OFFICIAL_HUBS.map((hub) => (
-              <a
-                key={hub.name}
-                href={hub.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hub-card"
-              >
+              <a key={hub.name} href={hub.url} target="_blank" rel="noopener noreferrer" className="hub-card">
                 <div className="hub-card-top">
                   <span>{hub.name}</span>
                   <ExternalLink size={15} />
@@ -703,28 +570,45 @@ export default function App() {
               </a>
             ))}
           </div>
-
           <div className="smishing-banner">
             <ShieldCheck size={20} style={{ flexShrink: 0, marginTop: 2, color: '#fca5a5' }} />
             <div>
               <strong>스미싱 주의:</strong> 문자 속 유출 조회·보상금 단축 URL은 누르지 말고 공식 앱이나 도메인으로 직접 접속하세요.
             </div>
           </div>
-
           <div className="footer-note">
             <span>
               <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0%
             </span>
-            <span>기준일 2026.12.17 · 언론 보도·기업 공지·개보위 발표 기반</span>
+            <span>기준일 2026.12.18 · 언론 보도·기업 공지·개보위 발표 기반</span>
           </div>
         </div>
       </footer>
 
-      <BoardModal
-        open={showBoard}
-        onClose={() => setShowBoard(false)}
-        onCountChange={setBoardCount}
-      />
+      {/* Mobile bottom dock (thumb zone) */}
+      <nav className={`mobile-dock ${isStandaloneApp ? 'no-install' : ''}`} aria-label="빠른 실행">
+        <button type="button" className="dock-btn is-kakao" onClick={() => handleKakaoShare('dock')}>
+          <MessageCircle size={17} fill="currentColor" />
+          카톡으로 공유
+        </button>
+        <button type="button" className="dock-btn" onClick={() => openBoard('dock')}>
+          <MessageSquare size={17} />
+          <span>게시판</span>
+          {boardCount > 0 && <span className="dock-cnt">{boardCount}</span>}
+        </button>
+        <button type="button" className={`dock-btn ${showChart ? 'active' : ''}`} onClick={() => toggleChart('dock')}>
+          <BarChart3 size={17} />
+          <span>월별</span>
+        </button>
+        {!isStandaloneApp && (
+          <button type="button" className="dock-btn" onClick={() => openInstall('dock')}>
+            <Download size={17} />
+            <span>앱 설치</span>
+          </button>
+        )}
+      </nav>
+
+      <BoardModal open={showBoard} onClose={() => setShowBoard(false)} onCountChange={setBoardCount} />
 
       {shareToast && (
         <div className="share-toast" role="status">
@@ -732,10 +616,7 @@ export default function App() {
         </div>
       )}
 
-      <InstallPrompt
-        externalOpenSignal={installTrigger}
-        onStandaloneDetected={setIsStandaloneApp}
-      />
+      <InstallPrompt externalOpenSignal={installTrigger} onStandaloneDetected={setIsStandaloneApp} />
     </div>
   );
 }

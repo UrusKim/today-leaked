@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시안 C · 위험 대시보드형 — 오늘도 털렸어?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@500;700&display=swap" />
+<style>
+  :root {
+    --bg: #f3f4f1; --surface: #fff; --ink: #15171a; --ink2: #50555e; --muted: #858a93; --line: #e2e4df;
+    --red: #d9261c; --red-soft: #fdeeed; --amber: #c06a00; --amber-soft: #fff3e2; --kakao: #fee500;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Pretendard Variable', Pretendard, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  .ticker { display: flex; height: 34px; background: var(--ink); color: #e8e6e0; border-bottom: 2px solid var(--red); overflow: hidden; font-size: 13px; }
+  .ticker .label { position: relative; z-index: 2; flex: none; background: var(--red); color: #fff; padding: 0 12px; display: flex; align-items: center; font-weight: 800; letter-spacing: .03em; }
+  .ticker .track { display: flex; gap: 30px; padding-left: 18px; align-items: center; white-space: nowrap; animation: mq 50s linear infinite; }
+  .ticker .d { font-family: var(--mono); font-size: 11.5px; color: #ff8e88; margin-right: 6px; }
+  .ticker strong { color: #fff; margin-right: 6px; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  header { background: var(--surface); border-bottom: 1px solid var(--line); padding: 16px 0 14px; }
+  .h-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand { margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 30px; letter-spacing: -.02em; line-height: 1; }
+  .brand em { font-style: normal; color: var(--red); }
+  .h-act { display: flex; gap: 6px; }
+  .kakao { height: 38px; border: 0; border-radius: 999px; background: var(--kakao); padding: 0 14px; font-size: 14px; font-weight: 800; color: #191919; }
+  .ib { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; position: relative; color: var(--ink2); }
+  .ib .cnt { position: absolute; top: -3px; right: -3px; background: var(--red); color: #fff; font-size: 10px; font-family: var(--mono); border-radius: 999px; padding: 0 4px; }
+  .sub { margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+  /* KPI */
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0 0; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .kpi small { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .kpi b { display: block; margin-top: 4px; font-family: var(--mono); font-size: 24px; letter-spacing: -.02em; }
+  .kpi b span { font-family: 'Pretendard Variable'; font-size: 14px; font-weight: 700; margin-left: 2px; color: var(--ink2); }
+  .kpi.hot b { color: var(--red); }
+  .kpi em { display: block; font-style: normal; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* 월별 네비게이터 */
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 10px; }
+  .p-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .p-head h2 { margin: 0; font-size: 15px; font-weight: 800; }
+  .toggle { display: inline-flex; background: var(--bg); border-radius: 8px; padding: 3px; }
+  .toggle button { border: 0; background: none; padding: 6px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink2); }
+  .toggle button.on { background: var(--ink); color: #fff; }
+  .bars { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 84px; margin-top: 14px; }
+  .bars button { border: 0; background: none; padding: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+  .bars i { display: block; width: 100%; border-radius: 3px 3px 0 0; background: #c9ccc5; min-height: 3px; }
+  .bars button.has i { background: #5b616b; }
+  .bars button.peak i { background: var(--red); }
+  .bars button.sel i { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .bars span { font-family: var(--mono); font-size: 10px; color: var(--ink2); min-height: 12px; }
+  .bars-x { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  /* 위험 유형 타일 */
+  .risks { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 10px; padding-bottom: 2px; }
+  .risks::-webkit-scrollbar { display: none; }
+  .risk { flex: none; min-width: 112px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+  .risk .ic { font-size: 18px; }
+  .risk b { display: block; font-size: 14px; font-weight: 800; margin-top: 4px; }
+  .risk small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .risk.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .risk.on small { color: #bbb; }
+
+  /* 카드 */
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 10px; }
+  .sec-h h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .sec-h span { font-size: 13px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding-bottom: 40px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; grid-template-columns: 62px 1fr; gap: 12px; }
+  .when { text-align: center; border-right: 1px dashed var(--line); padding-right: 10px; }
+  .when b { display: block; font-family: var(--mono); font-size: 16px; line-height: 1.1; white-space: nowrap; }
+  .when small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .sev { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: #eceee9; color: var(--ink2); }
+  .card.critical .sev { background: var(--red-soft); color: var(--red); }
+  .card.high .sev { background: var(--amber-soft); color: var(--amber); }
+  .body h4 { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+  .body .meta { margin-top: 4px; font-size: 13px; color: var(--muted); }
+  .body .meta b { color: var(--ink); }
+  .body .lag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--amber); background: var(--amber-soft); border-radius: 5px; padding: 2px 7px; }
+  .body .risk-ic { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .body .risk-ic span { font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink2); }
+  .body .risk-ic span.d { border-color: #f3c0bc; color: var(--red); background: var(--red-soft); }
+  .body .links { display: flex; gap: 14px; margin-top: 10px; font-size: 13.5px; font-weight: 800; }
+  .body .links a:first-child { color: var(--red); }
+  .body .links a { border-bottom: 1.5px solid currentColor; padding-bottom: 1px; }
+  .body .links a.muted { color: var(--ink2); border-bottom-color: var(--line); }
+
+  @media (min-width: 900px) {
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .top-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; align-items: start; }
+    .risks { flex-wrap: wrap; overflow: visible; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="ticker"><span class="label">BREACH LOG</span><div class="track" id="ticker"></div></div>
+
+  <header>
+    <div class="wrap">
+      <div class="h-row">
+        <h1 class="brand">오늘도 털렸어<em>?</em></h1>
+        <div class="h-act">
+          <button class="kakao">카톡 공유</button>
+          <button class="ib" aria-label="게시판"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="cnt">1</span></button>
+          <button class="ib" aria-label="앱 설치"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg></button>
+        </div>
+      </div>
+      <div class="sub">2025~2026 국내 개인정보 유출 리포트 · 오늘 방문 131</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" id="kpis"></section>
+
+    <div class="top-grid">
+      <section class="panel">
+        <div class="p-head">
+          <h2>월별 유출 건수</h2>
+          <div class="toggle" id="toggle"><button class="on" data-k="occurredDate">발생일</button><button data-k="announcedDate">보도일</button></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="bars-x"><span>25.01</span><span>25.07</span><span>26.01</span><span>26.07</span><span>26.12</span></div>
+      </section>
+      <section>
+        <div class="risks" id="risks"></div>
+      </section>
+    </div>
+
+    <div class="sec-h"><h3 id="secTitle"></h3><span id="secCnt"></span></div>
+    <section class="grid" id="grid"></section>
+  </main>
+
+<script>
+const DANGER = ['공동현관','주민등록번호','카드번호','CVC','계좌','비밀번호','인증키','신분증','여권','통관','CI','소액결제'];
+const isDanger = (t) => DANGER.some((k) => t.includes(k));
+const md = (d) => d.slice(5).replace('-', '.');
+const lagOf = (i) => Math.round((new Date(i.announcedDate) - new Date(i.occurredDate)) / 864e5);
+const MONTHS = []; for (const y of ['2025', '2026']) for (let m = 1; m <= 12; m++) MONTHS.push(`${y}-${String(m).padStart(2, '0')}`);
+const RISKS = [['결제·계좌', '💳'], ['주민·신분증', '🪪'], ['비밀번호', '🔑'], ['공동현관비번', '🚪'], ['CI·인증키', '🧬'], ['연락처·주소', '📱']];
+const SEV = { critical: '고위험', high: '주의', medium: '관찰' };
+let DATA = [], key = 'occurredDate', month = '2026-12', risk = null;
+
+function renderBars() {
+  const c = {}; DATA.forEach((i) => { const k = i[key].slice(0, 7); c[k] = (c[k] || 0) + 1; });
+  const max = Math.max(...Object.values(c));
+  document.getElementById('bars').innerHTML = MONTHS.map((m) => { const n = c[m] || 0; return `<button data-m="${m}" class="${n ? 'has' : ''} ${n >= 8 ? 'peak' : ''} ${m === month ? 'sel' : ''}" title="${m} ${n}건"><span>${n || ''}</span><i style="height:${n ? Math.max(8, n / max * 100) : 4}%"></i></button>`; }).join('');
+}
+function renderGrid() {
+  const rows = DATA.filter((i) => (!month || i[key].startsWith(month)) && (!risk || i.riskTags.includes(risk)))
+    .sort((a, b) => b[key].localeCompare(a[key]));
+  document.getElementById('secTitle').textContent = `${month ? month.replace('-', '년 ') + '월' : '전체 기간'}${risk ? ' · ' + risk : ''}`;
+  document.getElementById('secCnt').textContent = `${rows.length}건 · ${key === 'occurredDate' ? '발생일' : '보도일'} 기준`;
+  document.getElementById('grid').innerHTML = rows.map((i) => { const lag = lagOf(i); return `
+    <article class="card ${i.severity}">
+      <div class="when"><b>${md(i[key])}</b><small>${key === 'occurredDate' ? '발생' : '보도'}</small><span class="sev">${SEV[i.severity]}</span></div>
+      <div class="body">
+        <h4>${i.service}</h4>
+        <div class="meta"><b>${i.affectedLabel}</b> · ${i.category}</div>
+        ${lag >= 7 ? `<span class="lag">⏱ 발생 ${lag}일 뒤 공지 (${md(i.announcedDate)})</span>` : ''}
+        <div class="risk-ic">${[...i.leakedItems].sort((a, b) => isDanger(b) - isDanger(a)).slice(0, 4).map((t) => `<span class="${isDanger(t) ? 'd' : ''}">${t}</span>`).join('')}</div>
+        <div class="links"><a href="${i.officialCheckUrl}" target="_blank">${i.linkType === 'lookup' ? '유출 조회하기' : i.linkType === 'home' ? '공식 사이트' : '공식 공지'} →</a><a class="muted" href="${i.articleUrl}" target="_blank">${i.articleSource}</a></div>
+      </div>
+    </article>`; }).join('');
+}
+fetch('/src/data/incidents.json').then((r) => r.json()).then((d) => {
+  DATA = d;
+  const y26 = d.filter((i) => i.occurredDate.startsWith('2026'));
+  const sum = d.reduce((s, i) => s + (i.affectedCount || 0), 0);
+  const dec = d.filter((i) => i.occurredDate.startsWith('2026-12')).length;
+  const lags = d.map(lagOf).filter((x) => x > 0); const avgLag = Math.round(lags.reduce((a, b) => a + b, 0) / lags.length);
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi hot"><small>12월 발생</small><b>${dec}<span>건</span></b><em>연중 최다</em></div>
+    <div class="kpi"><small>2026년 누적</small><b>${y26.length}<span>건</span></b><em>2025년 ${d.length - y26.length}건</em></div>
+    <div class="kpi"><small>공개된 피해 합계</small><b>${(sum / 1e8).toFixed(1)}<span>억 명분</span></b><em>중복 포함·공개 수치만</em></div>
+    <div class="kpi"><small>평균 공지 지연</small><b>${avgLag}<span>일</span></b><em>발생 → 공지·보도</em></div>`;
+  document.getElementById('risks').innerHTML = RISKS.map(([r, ic]) => `<button class="risk" data-r="${r}"><span class="ic">${ic}</span><b>${r}</b><small>${d.filter((i) => i.riskTags.includes(r)).length}건</small></button>`).join('');
+  const t = d.filter((i) => i.tier === 'major').sort((a, b) => b.occurredDate.localeCompare(a.occurredDate)).slice(0, 10);
+  document.getElementById('ticker').innerHTML = [...t, ...t].map((i) => `<span><span class="d">${i.occurredDate}</span><strong>${i.service.split(' (')[0]}</strong>${i.affectedLabel}</span>`).join('');
+  renderBars(); renderGrid();
+});
+document.getElementById('bars').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; month = month === b.dataset.m ? null : b.dataset.m; renderBars(); renderGrid(); });
+document.getElementById('toggle').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; key = b.dataset.k; document.querySelectorAll('#toggle button').forEach((x) => x.classList.toggle('on', x === b)); renderBars(); renderGrid(); });
+document.getElementById('risks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; risk = risk === b.dataset.r ? null : b.dataset.r; document.querySelectorAll('.risk').forEach((x) => x.classList.toggle('on', x.dataset.r === risk)); renderGrid(); });
+</script>
+</body>
+</html>

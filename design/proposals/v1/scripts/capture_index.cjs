@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+const path = require('path');
+const OUT = String.raw`C:\gravity\today-leaked\design\proposals\v1\capture`;
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 1500, height: 1000 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('http://localhost:4330/design/proposals/v1/index.html', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2500);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  await page.screenshot({ path: path.join(OUT, 'index_top.png') });
+  await page.locator('#props').scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollTo(0, document.querySelector('#props').offsetTop - 10));
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: path.join(OUT, 'index_props.png') });
+  await page.evaluate(() => scrollTo(0, document.querySelector('#compare').offsetTop - 10));
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(OUT, 'index_compare.png') });
+  console.log(JSON.stringify({ overflow, errors }));
+  await browser.close();
+})();
