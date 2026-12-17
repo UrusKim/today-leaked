@@ -35,6 +35,7 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  overflow-x: clip;
 }
 
 body {
@@ -46,6 +47,7 @@ body {
   background-size: 22px 22px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a {
@@ -786,7 +788,7 @@ button {
 
 .month-group {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 24px;
   margin-bottom: 34px;
   position: relative;
@@ -794,6 +796,7 @@ button {
 
 .month-rail {
   position: relative;
+  min-width: 0;
 }
 
 .month-sticky {
@@ -827,6 +830,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .month-cards::before {
@@ -848,6 +853,9 @@ button {
   padding: 20px 22px;
   box-shadow: var(--shadow-card);
   transition: border-color 0.15s ease, transform 0.15s ease;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .incident-card:hover {
@@ -1073,6 +1081,8 @@ button {
   font-size: 13px;
   color: var(--ink);
   transition: border-color 0.15s ease, background 0.15s ease;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .article-link-row:hover {
@@ -1095,6 +1105,7 @@ button {
 
 .article-title {
   flex: 1;
+  min-width: 0;
   font-weight: 600;
   color: var(--ink);
   overflow: hidden;
@@ -1133,6 +1144,7 @@ button {
   align-items: flex-start;
   gap: 6px;
   flex: 1;
+  min-width: 0;
 }
 
 .status-pill {
@@ -1379,7 +1391,7 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
   .month-group {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
   .month-sticky {
@@ -1396,42 +1408,147 @@ button {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .container {
     padding: 0 14px;
   }
   .masthead {
-    padding: 24px 0 20px;
+    padding: 22px 0 18px;
+  }
+  .masthead-top {
+    font-size: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
   }
   .kpi-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+  .kpi-card {
+    padding: 13px 14px;
+  }
   .kpi-value {
-    font-size: 20px;
+    font-size: 18px;
   }
   .panel {
-    padding: 16px;
+    padding: 15px 14px;
+  }
+  .dday-card {
+    padding: 16px 18px;
+    box-shadow: 4px 4px 0 var(--alert);
+  }
+  .dday-num {
+    font-size: 34px;
   }
   .chart-bars {
     gap: 2px;
+    height: 96px;
   }
-  .chart-label {
+  .chart-count {
     font-size: 9px;
   }
+  .chart-label {
+    font-size: 8.5px;
+  }
+  /* Mobile filter: unstick so it doesn't cover half the screen */
+  .filter-shell {
+    position: static;
+    padding: 12px 0;
+  }
+  .filter-row {
+    gap: 8px;
+  }
+  .search-wrap {
+    flex: 1 1 100%;
+  }
+  .search-input {
+    font-size: 14px;
+    padding: 9px 32px 9px 36px;
+  }
+  .seg-group {
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+  .seg-btn {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .filter-subrow {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .filter-subrow::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-subrow .pill-btn {
+    flex-shrink: 0;
+  }
+  .filter-meta {
+    flex-shrink: 0;
+    padding-left: 6px;
+  }
+  /* Full-width timeline cards on mobile */
+  .timeline-section {
+    padding: 20px 0 36px;
+  }
+  .month-cards {
+    padding-left: 0;
+    gap: 12px;
+  }
+  .month-cards::before,
+  .incident-card::before {
+    display: none;
+  }
   .incident-card {
-    padding: 16px;
+    padding: 15px 14px;
+  }
+  .card-header {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-title-wrap h3 {
+    font-size: 18px;
   }
   .scale-box {
     text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
   }
+  .scale-val {
+    font-size: 16px;
+  }
+  .article-link-row {
+    align-items: flex-start;
+    padding: 9px 10px;
+  }
+  .article-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.45;
+  }
+  .check-box {
+    padding: 11px 12px;
+  }
+  .check-guide-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .btn-official,
   .btn-check-done {
     margin-left: 0;
     width: 100%;
     justify-content: center;
   }
-  .btn-official {
-    width: 100%;
+  .card-actions .btn-outline,
+  .card-actions .hotline-link {
+    flex: 1;
     justify-content: center;
   }
 }
