@@ -304,8 +304,9 @@ export function InstallPrompt({
                 <li>
                   <span className="pwa-step-num">1</span>
                   <span>
-                    하단 주소창 오른쪽(새로고침 ↻ 왼쪽)에 떠 있는{' '}
-                    <strong>초록 방패(앱 설치) 아이콘</strong>을 탭하면 홈 화면에 아이콘이 설치됩니다.
+                    하단 주소창 오른쪽의 <strong>다운로드(↓) 아이콘</strong>을 탭하면 앱이 설치됩니다.
+                    <br />
+                    <small>(이미 앱 아이콘이 보이면 앱스(앱 서랍)에 이미 설치된 상태입니다)</small>
                   </span>
                 </li>
                 <li>
