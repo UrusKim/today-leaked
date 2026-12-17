@@ -9,6 +9,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { BreachIncident } from '../types';
+import { trackEvent } from '../utils/analytics';
 
 interface IncidentCardProps {
   incident: BreachIncident;
@@ -108,6 +109,13 @@ export function IncidentCard({ incident }: IncidentCardProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="icard-article"
+          onClick={() =>
+            trackEvent('click_article', {
+              incident_id: incident.id,
+              service: incident.service,
+              source: incident.articleSource,
+            })
+          }
         >
           <span className="icard-src">
             <Newspaper size={11} />
@@ -126,6 +134,13 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             className={ctaClass}
+            onClick={() =>
+              trackEvent('click_official_check', {
+                incident_id: incident.id,
+                service: incident.service,
+                link_type: incident.linkType,
+              })
+            }
           >
             <span>{incident.officialCheckLabel}</span>
             <ExternalLink size={12} />

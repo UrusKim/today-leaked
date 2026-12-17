@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Heart, MessageSquare, Send, Trash2, X } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 const BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
@@ -148,6 +149,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         localStorage.setItem(TOKENS_KEY, JSON.stringify(nextTokens));
       }
       setText('');
+      trackEvent('board_post', { has_nickname: Boolean(nickname.trim()) });
       await fetchPosts();
     } catch {
       alert('글 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');

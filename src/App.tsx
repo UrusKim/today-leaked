@@ -20,6 +20,7 @@ import { IncidentCard } from './components/IncidentCard';
 import { InstallPrompt } from './components/InstallPrompt';
 import { BoardModal } from './components/BoardModal';
 import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
+import { trackEvent } from './utils/analytics';
 
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])].sort(
   (a, b) => b.announcedDate.localeCompare(a.announcedDate)
@@ -115,7 +116,7 @@ export default function App() {
   const [isStandaloneApp, setIsStandaloneApp] = useState(false);
 
   const handleKakaoShare = async () => {
-    const shareUrl = 'https://today-leaked.web.app';
+    const shareUrl = 'https://today-leaked.web.app/?utm_source=kakao&utm_medium=share';
     const shareText = `오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 (${INCIDENTS.length}건)\n내가 쓰는 곳 털렸는지 공식 링크로 바로 확인해 보세요.`;
     if (typeof navigator.share === 'function') {
       try {
@@ -124,6 +125,7 @@ export default function App() {
           text: shareText,
           url: shareUrl,
         });
+        trackEvent('share_click', { method: 'native_share' });
         return;
       } catch (err) {
         if ((err as Error)?.name === 'AbortError') return;
@@ -131,6 +133,7 @@ export default function App() {
     }
     try {
       await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+      trackEvent('share_click', { method: 'clipboard' });
       setShareToast('링크가 복사되었습니다! 카톡 채팅방에 붙여넣기 하세요.');
     } catch {
       setShareToast('주소창 링크를 복사해 카톡에 공유해 주세요.');
@@ -350,7 +353,10 @@ export default function App() {
                 <button
                   type="button"
                   className={`tool-btn ${showBoard ? 'active' : ''}`}
-                  onClick={() => setShowBoard(true)}
+                  onClick={() => {
+                    setShowBoard(true);
+                    trackEvent('board_open');
+                  }}
                 >
                   <MessageSquare size={12} />
                   게시판
@@ -360,7 +366,10 @@ export default function App() {
                   <button
                     type="button"
                     className="tool-btn tool-btn-install"
-                    onClick={() => setInstallTrigger((n) => n + 1)}
+                    onClick={() => {
+                      setInstallTrigger((n) => n + 1);
+                      trackEvent('pwa_download_click');
+                    }}
                     title="홈 화면·바탕화면에 앱 다운로드"
                   >
                     <Download size={12} />
