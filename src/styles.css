@@ -749,12 +749,6 @@ button {
   border-left-color: var(--warn);
 }
 
-.icard.is-checked {
-  background: #f8fcfb;
-  border-color: var(--safe-border);
-  border-left-color: var(--safe);
-}
-
 .icard::before {
   content: '';
   position: absolute;
@@ -770,11 +764,6 @@ button {
 .icard.sev-critical::before {
   border-color: var(--alert);
   background: var(--alert);
-}
-
-.icard.is-checked::before {
-  border-color: var(--safe);
-  background: var(--safe);
 }
 
 /* Row 1 */
@@ -848,32 +837,6 @@ button {
 
 .icard.sev-medium .icard-scale {
   color: var(--ink-secondary);
-}
-
-.icard-chk {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  background: #fff;
-  color: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  flex-shrink: 0;
-  transition: all 0.14s;
-}
-
-.icard-chk:hover {
-  border-color: var(--safe);
-  color: var(--safe);
-}
-
-.icard-chk.done {
-  background: var(--safe);
-  border-color: var(--safe);
-  color: #fff;
 }
 
 /* Row 2: Compact leaked tags */

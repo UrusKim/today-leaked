@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Check,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -13,8 +12,6 @@ import { BreachIncident } from '../types';
 
 interface IncidentCardProps {
   incident: BreachIncident;
-  isChecked: boolean;
-  onToggleChecked: (id: string) => void;
 }
 
 const DANGER_KEYWORDS = [
@@ -43,11 +40,7 @@ function getLinkBadge(linkType: BreachIncident['linkType']) {
   return { label: '공식 홈', cls: 'lb-home' };
 }
 
-export function IncidentCard({
-  incident,
-  isChecked,
-  onToggleChecked,
-}: IncidentCardProps) {
+export function IncidentCard({ incident }: IncidentCardProps) {
   const [expanded, setExpanded] = useState(false);
   const linkBadge = getLinkBadge(incident.linkType);
   const shortDate = incident.announcedDate.slice(5).replace('-', '.');
@@ -67,10 +60,8 @@ export function IncidentCard({
       : 'card-cta is-home';
 
   return (
-    <article
-      className={`icard sev-${incident.severity} ${isChecked ? 'is-checked' : ''}`}
-    >
-      {/* Row 1: Date + Service + Scale + Check Toggle */}
+    <article className={`icard sev-${incident.severity}`}>
+      {/* Row 1: Date + Service + Scale */}
       <div className="icard-head">
         <div className="icard-left">
           <span className="icard-date">{shortDate}</span>
@@ -80,15 +71,6 @@ export function IncidentCard({
         </div>
         <div className="icard-right">
           <span className="icard-scale">{incident.affectedLabel}</span>
-          <button
-            type="button"
-            className={`icard-chk ${isChecked ? 'done' : ''}`}
-            onClick={() => onToggleChecked(incident.id)}
-            title={isChecked ? '확인 완료 해제' : '내 확인 완료 표시'}
-            aria-label={isChecked ? '확인 완료' : '확인 체크'}
-          >
-            <Check size={13} strokeWidth={3} />
-          </button>
         </div>
       </div>
 

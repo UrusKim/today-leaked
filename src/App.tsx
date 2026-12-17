@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
-  CheckCircle2,
   ExternalLink,
   Filter,
   RotateCcw,
@@ -72,7 +71,6 @@ const OFFICIAL_HUBS = [
   },
 ];
 
-const STORAGE_CHECKED = 'today-leaked:checked:v1';
 const STORAGE_MY_SERVICES = 'today-leaked:my-services:v1';
 
 function loadSet(key: string): string[] {
@@ -100,14 +98,12 @@ export default function App() {
   const [selectedRisk, setSelectedRisk] = useState<RiskTag | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const [onlyDirectLink, setOnlyDirectLink] = useState(false);
-  const [onlyUnchecked, setOnlyUnchecked] = useState(false);
   const [onlyMyServices, setOnlyMyServices] = useState(false);
   const [visits, setVisits] = useState<VisitStats | null>(null);
 
   const [showQuickCheck, setShowQuickCheck] = useState(false);
   const [showChart, setShowChart] = useState(false);
 
-  const [checkedIds, setCheckedIds] = useState<string[]>(() => loadSet(STORAGE_CHECKED));
   const [myServiceIds, setMyServiceIds] = useState<string[]>(() => loadSet(STORAGE_MY_SERVICES));
 
   useEffect(() => {
@@ -118,25 +114,11 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_CHECKED, JSON.stringify(checkedIds));
-    } catch {
-      // ignore
-    }
-  }, [checkedIds]);
-
-  useEffect(() => {
-    try {
       localStorage.setItem(STORAGE_MY_SERVICES, JSON.stringify(myServiceIds));
     } catch {
       // ignore
     }
   }, [myServiceIds]);
-
-  const toggleChecked = (id: string) => {
-    setCheckedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
 
   const toggleMyService = (id: string) => {
     setMyServiceIds((prev) =>
@@ -181,7 +163,6 @@ export default function App() {
       if (selectedRisk && !inc.riskTags.includes(selectedRisk)) return false;
       if (selectedMonth && !inc.announcedDate.startsWith(selectedMonth)) return false;
       if (onlyDirectLink && inc.linkType === 'home') return false;
-      if (onlyUnchecked && checkedIds.includes(inc.id)) return false;
       if (onlyMyServices && !myServiceIds.includes(inc.id)) return false;
       if (q) {
         const haystack = [
@@ -208,9 +189,7 @@ export default function App() {
     selectedRisk,
     selectedMonth,
     onlyDirectLink,
-    onlyUnchecked,
     onlyMyServices,
-    checkedIds,
     myServiceIds,
   ]);
 
@@ -239,7 +218,6 @@ export default function App() {
     Boolean(selectedRisk) ||
     Boolean(selectedMonth) ||
     onlyDirectLink ||
-    onlyUnchecked ||
     onlyMyServices;
 
   const resetAllFilters = () => {
@@ -249,7 +227,6 @@ export default function App() {
     setSelectedRisk(null);
     setSelectedMonth(null);
     setOnlyDirectLink(false);
-    setOnlyUnchecked(false);
     setOnlyMyServices(false);
   };
 
@@ -496,15 +473,6 @@ export default function App() {
                 조회·공지 직행만
               </button>
 
-              <button
-                type="button"
-                className={`pill-btn ${onlyUnchecked ? 'active' : ''}`}
-                onClick={() => setOnlyUnchecked((p) => !p)}
-              >
-                <CheckCircle2 size={12} />
-                미확인 ({INCIDENTS.length - checkedIds.length})
-              </button>
-
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -576,12 +544,7 @@ export default function App() {
 
                   <div className="month-cards">
                     {items.map((incident) => (
-                      <IncidentCard
-                        key={incident.id}
-                        incident={incident}
-                        isChecked={checkedIds.includes(incident.id)}
-                        onToggleChecked={toggleChecked}
-                      />
+                      <IncidentCard key={incident.id} incident={incident} />
                     ))}
                   </div>
                 </div>
