@@ -9,12 +9,14 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Users,
   X,
 } from 'lucide-react';
 import rawIncidents from './data/incidents.json';
 import { BreachIncident, Category, RiskTag } from './types';
 import { MonthlyChart } from './components/MonthlyChart';
 import { IncidentCard } from './components/IncidentCard';
+import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])].sort(
   (a, b) => b.announcedDate.localeCompare(a.announcedDate)
@@ -107,18 +109,25 @@ export default function App() {
   const [category, setCategory] = useState<'전체' | Category>('전체');
   const [selectedRisk, setSelectedRisk] = useState<RiskTag | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
-  const [onlyActiveCheck, setOnlyActiveCheck] = useState(false);
+  const [onlyDirectLink, setOnlyDirectLink] = useState(false);
   const [onlyUnchecked, setOnlyUnchecked] = useState(false);
   const [onlyMyServices, setOnlyMyServices] = useState(false);
+  const [visits, setVisits] = useState<VisitStats | null>(null);
 
   const [checkedIds, setCheckedIds] = useState<string[]>(() => loadSet(STORAGE_CHECKED));
   const [myServiceIds, setMyServiceIds] = useState<string[]>(() => loadSet(STORAGE_MY_SERVICES));
 
   useEffect(() => {
+    trackAndFetchVisits().then((res) => {
+      if (res) setVisits(res);
+    });
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem(STORAGE_CHECKED, JSON.stringify(checkedIds));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [checkedIds]);
 
@@ -126,7 +135,7 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_MY_SERVICES, JSON.stringify(myServiceIds));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [myServiceIds]);
 
@@ -172,7 +181,7 @@ export default function App() {
       if (category !== '전체' && inc.category !== category) return false;
       if (selectedRisk && !inc.riskTags.includes(selectedRisk)) return false;
       if (selectedMonth && !inc.announcedDate.startsWith(selectedMonth)) return false;
-      if (onlyActiveCheck && inc.checkStatus !== 'active') return false;
+      if (onlyDirectLink && inc.linkType === 'home') return false;
       if (onlyUnchecked && checkedIds.includes(inc.id)) return false;
       if (onlyMyServices && !myServiceIds.includes(inc.id)) return false;
       if (q) {
@@ -182,6 +191,7 @@ export default function App() {
           inc.summary,
           inc.cause,
           inc.category,
+          inc.articleTitle,
           ...inc.leakedItems,
           ...inc.riskTags,
         ]
@@ -197,7 +207,7 @@ export default function App() {
     category,
     selectedRisk,
     selectedMonth,
-    onlyActiveCheck,
+    onlyDirectLink,
     onlyUnchecked,
     onlyMyServices,
     checkedIds,
@@ -218,7 +228,7 @@ export default function App() {
   const latestIncident = INCIDENTS[0];
   const daysSinceLatest = getDaysSince(latestIncident.announcedDate);
   const dec2026Count = INCIDENTS.filter((i) => i.announcedDate.startsWith('2026-12')).length;
-  const activeCheckCount = INCIDENTS.filter((i) => i.checkStatus === 'active').length;
+  const directLinkCount = INCIDENTS.filter((i) => i.linkType !== 'home').length;
   const checkedPct = Math.round((checkedIds.length / INCIDENTS.length) * 100);
 
   const hasAnyFilter =
@@ -227,7 +237,7 @@ export default function App() {
     category !== '전체' ||
     Boolean(selectedRisk) ||
     Boolean(selectedMonth) ||
-    onlyActiveCheck ||
+    onlyDirectLink ||
     onlyUnchecked ||
     onlyMyServices;
 
@@ -237,7 +247,7 @@ export default function App() {
     setCategory('전체');
     setSelectedRisk(null);
     setSelectedMonth(null);
-    setOnlyActiveCheck(false);
+    setOnlyDirectLink(false);
     setOnlyUnchecked(false);
     setOnlyMyServices(false);
   };
@@ -272,10 +282,22 @@ export default function App() {
             <span className="masthead-edition">
               KR DATA BREACH ARCHIVE · 2025–2026 (기준일 2026.12.17)
             </span>
-            <span className="privacy-badge">
-              <Lock size={13} />
-              개인정보 입력·수집 0% · 공식 사이트 안전 연결
-            </span>
+            <div className="masthead-right-badges">
+              {visits && (
+                <div className="visit-counter" title="오늘 순방문자 / 누적 방문자">
+                  <Users size={13} />
+                  <span className="visit-label">오늘</span>
+                  <span className="visit-today">{visits.today.toLocaleString()}</span>
+                  <span className="visit-sep">/</span>
+                  <span className="visit-label">누적</span>
+                  <span className="visit-total">{visits.total.toLocaleString()}</span>
+                </div>
+              )}
+              <span className="privacy-badge">
+                <Lock size={13} />
+                개인정보 수집 0%
+              </span>
+            </div>
           </div>
 
           <div className="masthead-grid">
@@ -290,7 +312,7 @@ export default function App() {
               <p className="hero-desc">
                 페이코·롯데온·메이크샵부터 쿠팡·SKT·티빙까지. 2025년 이후 터진 국내 주요
                 개인정보 유출 사건을 <strong>최신순 타임라인</strong>으로 한눈에 파악하고,
-                각 기업의 <strong>공식 확인 페이지</strong>로 바로 이동해 점검하세요.
+                <strong>실제 유출 조회·공지 원문</strong>과 <strong>보도 기사</strong>로 바로 이동하세요.
               </p>
             </div>
 
@@ -317,7 +339,7 @@ export default function App() {
             <div className="kpi-card">
               <div className="kpi-title">추적 중인 주요 사건</div>
               <div className="kpi-value">{INCIDENTS.length}건</div>
-              <div className="kpi-sub">2025.01 ~ 2026.12 최신순</div>
+              <div className="kpi-sub">원문 기사 47건 직접 연결</div>
             </div>
             <div className="kpi-card is-alert">
               <div className="kpi-title">공개된 누적 유출 규모</div>
@@ -325,9 +347,9 @@ export default function App() {
               <div className="kpi-sub">중복 가입자 포함 · 미확정 건 제외</div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-title">공식 조회·안내 운영</div>
-              <div className="kpi-value">{activeCheckCount}곳</div>
-              <div className="kpi-sub">기업 공식 도메인 바로가기 제공</div>
+              <div className="kpi-title">조회·공지 직행 링크</div>
+              <div className="kpi-value">{directLinkCount}곳</div>
+              <div className="kpi-sub">조회페이지·공지원문·게시판 직행</div>
             </div>
             <div className="kpi-card">
               <div className="kpi-title">
@@ -449,7 +471,7 @@ export default function App() {
                   className="search-input"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="기업명, 서비스명, 유출항목 검색 (예: 페이코, 공동현관, 계좌)"
+                  placeholder="기업명, 서비스명, 유출항목, 기사 제목 검색 (예: 페이코, 공동현관)"
                   aria-label="사건 검색"
                 />
                 {search && (
@@ -482,10 +504,10 @@ export default function App() {
 
               <button
                 type="button"
-                className={`pill-btn ${onlyActiveCheck ? 'active-alert' : ''}`}
-                onClick={() => setOnlyActiveCheck((p) => !p)}
+                className={`pill-btn ${onlyDirectLink ? 'active-alert' : ''}`}
+                onClick={() => setOnlyDirectLink((p) => !p)}
               >
-                공식 조회 운영만
+                조회·공지 직행만
               </button>
 
               <button

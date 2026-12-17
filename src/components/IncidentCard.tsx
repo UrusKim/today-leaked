@@ -43,10 +43,11 @@ function getSeverityMeta(sev: BreachIncident['severity']) {
   return { label: '일반 유출', cls: 'sev-medium' };
 }
 
-function getStatusMeta(status: BreachIncident['checkStatus']) {
-  if (status === 'active') return { label: '공식 조회/안내 운영', cls: 'status-active' };
-  if (status === 'notice') return { label: '개별 통지·공지 확인', cls: 'status-notice' };
-  return { label: '온라인 조회 종료', cls: 'status-ended' };
+function getLinkTypeMeta(linkType: BreachIncident['linkType']) {
+  if (linkType === 'lookup') return { label: '유출 조회 직행', cls: 'status-lookup' };
+  if (linkType === 'notice') return { label: '유출 공지 원문', cls: 'status-active' };
+  if (linkType === 'board') return { label: '공지 게시판', cls: 'status-notice' };
+  return { label: '공식 홈 (개별통지)', cls: 'status-ended' };
 }
 
 export function IncidentCard({
@@ -56,10 +57,14 @@ export function IncidentCard({
 }: IncidentCardProps) {
   const [tipsOpen, setTipsOpen] = useState(false);
   const sev = getSeverityMeta(incident.severity);
-  const status = getStatusMeta(incident.checkStatus);
-  const naverNewsUrl = `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(
-    incident.newsQuery
-  )}`;
+  const linkMeta = getLinkTypeMeta(incident.linkType);
+
+  const officialBtnClass =
+    incident.linkType === 'lookup'
+      ? 'btn-official'
+      : incident.linkType === 'notice' || incident.linkType === 'board'
+      ? 'btn-official is-notice'
+      : 'btn-official is-home';
 
   return (
     <article
@@ -114,13 +119,30 @@ export function IncidentCard({
         ))}
       </div>
 
+      {/* Exact representative news article */}
+      {incident.articleUrl && (
+        <a
+          href={incident.articleUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="article-link-row"
+        >
+          <span className="article-badge">
+            <Newspaper size={12} />
+            {incident.articleSource || '보도 기사'}
+          </span>
+          <span className="article-title">{incident.articleTitle}</span>
+          <ExternalLink size={13} className="article-ext" />
+        </a>
+      )}
+
       <div className="check-box">
         <div className="check-guide-row">
           <span className="check-guide-text">
             <ShieldAlert size={15} style={{ flexShrink: 0, marginTop: 2 }} />
             <span>{incident.checkGuide}</span>
           </span>
-          <span className={`status-pill ${status.cls}`}>{status.label}</span>
+          <span className={`status-pill ${linkMeta.cls}`}>{linkMeta.label}</span>
         </div>
 
         <div className="card-actions">
@@ -128,22 +150,10 @@ export function IncidentCard({
             href={incident.officialCheckUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`btn-official ${
-              incident.checkStatus === 'ended' ? 'is-ended' : ''
-            }`}
+            className={officialBtnClass}
           >
             {incident.officialCheckLabel}
             <ExternalLink size={14} />
-          </a>
-
-          <a
-            href={naverNewsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline"
-          >
-            <Newspaper size={14} />
-            관련 기사
           </a>
 
           {incident.hotline && (
