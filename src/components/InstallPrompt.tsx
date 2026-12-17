@@ -304,13 +304,14 @@ export function InstallPrompt({
                 <li>
                   <span className="pwa-step-num">1</span>
                   <span>
-                    삼성 인터넷 주소창 오른쪽의 <strong>다운로드(↓) 아이콘</strong>을 누르면 바로 설치됩니다.
+                    하단 주소창 오른쪽(새로고침 ↻ 왼쪽)에 떠 있는{' '}
+                    <strong>빨간 방패(앱 설치) 아이콘</strong>을 탭하면 바로 홈 화면에 아이콘이 설치됩니다.
                   </span>
                 </li>
                 <li>
                   <span className="pwa-step-num">2</span>
                   <span>
-                    아이콘이 안 보이면 하단 <strong>메뉴(≡) → 현재 페이지 추가 → 홈 화면</strong>을 선택하세요.
+                    방패 아이콘이 안 보이면 우측 하단 <strong>메뉴(⋮) → 현재 페이지 추가 → 홈 화면</strong>을 선택하세요.
                   </span>
                 </li>
               </ol>
