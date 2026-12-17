@@ -22,9 +22,7 @@ import { BoardModal } from './components/BoardModal';
 import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 import { trackEvent } from './utils/analytics';
 
-const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])].sort(
-  (a, b) => b.announcedDate.localeCompare(a.announcedDate)
-);
+const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])];
 
 const CATEGORIES: Array<'전체' | Category> = [
   '전체',
@@ -99,6 +97,7 @@ function getDaysSince(dateStr: string): number {
 export default function App() {
   const [search, setSearch] = useState('');
   const [tierFilter, setTierFilter] = useState<'major' | 'all' | 'minor'>('major');
+  const [sortBy, setSortBy] = useState<'occurred' | 'announced'>('occurred');
   const [year, setYear] = useState<'전체' | '2026' | '2025'>('전체');
   const [category, setCategory] = useState<'전체' | Category>('전체');
   const [selectedRisk, setSelectedRisk] = useState<RiskTag | null>(null);
@@ -163,20 +162,33 @@ export default function App() {
     );
   };
 
+  const dateField: 'occurredDate' | 'announcedDate' =
+    sortBy === 'occurred' ? 'occurredDate' : 'announcedDate';
+
+  const sortedIncidents = useMemo(() => {
+    const secondary: 'occurredDate' | 'announcedDate' =
+      dateField === 'occurredDate' ? 'announcedDate' : 'occurredDate';
+    return [...INCIDENTS].sort(
+      (a, b) =>
+        b[dateField].localeCompare(a[dateField]) ||
+        b[secondary].localeCompare(a[secondary])
+    );
+  }, [dateField]);
+
   const majorIncidents = useMemo(
-    () => INCIDENTS.filter((i) => i.tier === 'major'),
-    []
+    () => sortedIncidents.filter((i) => i.tier === 'major'),
+    [sortedIncidents]
   );
-  const minorCount = INCIDENTS.length - majorIncidents.length;
+  const minorCount = sortedIncidents.length - majorIncidents.length;
 
   const popularServices = useMemo(
-    () => INCIDENTS.filter((inc) => inc.popular),
-    []
+    () => sortedIncidents.filter((inc) => inc.popular),
+    [sortedIncidents]
   );
 
   const myMatchedIncidents = useMemo(
-    () => INCIDENTS.filter((inc) => myServiceIds.includes(inc.id)),
-    [myServiceIds]
+    () => sortedIncidents.filter((inc) => myServiceIds.includes(inc.id)),
+    [sortedIncidents, myServiceIds]
   );
 
   const myRiskSummary = useMemo(() => {
@@ -189,16 +201,16 @@ export default function App() {
 
   const filteredIncidents = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return INCIDENTS.filter((inc) => {
+    return sortedIncidents.filter((inc) => {
       // When searching explicitly or viewing my services, search across all tiers
       if (!q && !onlyMyServices) {
         if (tierFilter === 'major' && inc.tier !== 'major') return false;
         if (tierFilter === 'minor' && inc.tier !== 'minor') return false;
       }
-      if (year !== '전체' && !inc.announcedDate.startsWith(year)) return false;
+      if (year !== '전체' && !inc[dateField].startsWith(year)) return false;
       if (category !== '전체' && inc.category !== category) return false;
       if (selectedRisk && !inc.riskTags.includes(selectedRisk)) return false;
-      if (selectedMonth && !inc.announcedDate.startsWith(selectedMonth)) return false;
+      if (selectedMonth && !inc[dateField].startsWith(selectedMonth)) return false;
       if (onlyDirectLink && inc.linkType === 'home') return false;
       if (onlyMyServices && !myServiceIds.includes(inc.id)) return false;
       if (q) {
@@ -219,6 +231,8 @@ export default function App() {
       return true;
     });
   }, [
+    sortedIncidents,
+    dateField,
     search,
     tierFilter,
     year,
@@ -233,18 +247,26 @@ export default function App() {
   const groupedByMonth = useMemo(() => {
     const map = new Map<string, BreachIncident[]>();
     for (const inc of filteredIncidents) {
-      const ym = inc.announcedDate.slice(0, 7);
+      const ym = inc[dateField].slice(0, 7);
       const list = map.get(ym) ?? [];
       list.push(inc);
       map.set(ym, list);
     }
     return Array.from(map.entries());
-  }, [filteredIncidents]);
+  }, [filteredIncidents, dateField]);
 
-  const latestMajor = majorIncidents[0] ?? INCIDENTS[0];
-  const daysSinceMajor = getDaysSince(latestMajor.announcedDate);
+  const latestMajor = majorIncidents[0] ?? sortedIncidents[0];
+  const latestAnnouncedMajor = useMemo(
+    () =>
+      [...INCIDENTS]
+        .filter((i) => i.tier === 'major')
+        .sort((a, b) => b.announcedDate.localeCompare(a.announcedDate))[0] ??
+      latestMajor,
+    [latestMajor]
+  );
+  const daysSinceMajor = getDaysSince(latestAnnouncedMajor.announcedDate);
   const dec2026MajorCount = majorIncidents.filter((i) =>
-    i.announcedDate.startsWith('2026-12')
+    i[dateField].startsWith('2026-12')
   ).length;
   const tickerItems = majorIncidents.slice(0, 10);
 
@@ -279,7 +301,7 @@ export default function App() {
           <div className="ticker-track">
             {[...tickerItems, ...tickerItems].map((item, idx) => (
               <span key={`${item.id}-${idx}`} className="ticker-item">
-                <span className="ticker-date">{item.announcedDate}</span>
+                <span className="ticker-date">{item[dateField]}</span>
                 <strong>{item.service.split(' (')[0]}</strong>
                 <span>{item.affectedLabel}</span>
               </span>
@@ -298,7 +320,7 @@ export default function App() {
                   오늘도 털렸어<span className="qmark">?</span>
                 </h1>
                 <span className="dday-pill">
-                  {daysSinceMajor === 0 ? 'D-DAY' : `D+${daysSinceMajor}`} · 12월 주요 {dec2026MajorCount}건
+                  {daysSinceMajor === 0 ? 'D-DAY' : `D+${daysSinceMajor}`} · 12월 {sortBy === 'occurred' ? '발생' : '보도'} {dec2026MajorCount}건
                 </span>
               </div>
               <p className="hero-tagline">
@@ -453,7 +475,8 @@ export default function App() {
 
             {showChart && (
               <MonthlyChart
-                incidents={tierFilter === 'major' ? majorIncidents : INCIDENTS}
+                incidents={tierFilter === 'major' ? majorIncidents : sortedIncidents}
+                dateField={dateField}
                 selectedMonth={selectedMonth}
                 onSelectMonth={(ym) => setSelectedMonth(ym)}
               />
@@ -536,6 +559,31 @@ export default function App() {
             </div>
 
             <div className="filter-subrow">
+              <div className="sort-seg" role="group" aria-label="정렬 기준">
+                <button
+                  type="button"
+                  className={`sort-seg-btn ${sortBy === 'occurred' ? 'active' : ''}`}
+                  onClick={() => {
+                    setSortBy('occurred');
+                    setSelectedMonth(null);
+                    trackEvent('sort_change', { sort_by: 'occurred' });
+                  }}
+                >
+                  발생일순
+                </button>
+                <button
+                  type="button"
+                  className={`sort-seg-btn ${sortBy === 'announced' ? 'active' : ''}`}
+                  onClick={() => {
+                    setSortBy('announced');
+                    setSelectedMonth(null);
+                    trackEvent('sort_change', { sort_by: 'announced' });
+                  }}
+                >
+                  보도일순
+                </button>
+              </div>
+
               <button
                 type="button"
                 className={`pill-btn ${onlyDirectLink ? 'active-alert' : ''}`}
@@ -615,7 +663,11 @@ export default function App() {
 
                   <div className="month-cards">
                     {items.map((incident) => (
-                      <IncidentCard key={incident.id} incident={incident} />
+                      <IncidentCard
+                        key={incident.id}
+                        incident={incident}
+                        sortBy={sortBy}
+                      />
                     ))}
                   </div>
                 </div>

@@ -13,6 +13,7 @@ import { trackEvent } from '../utils/analytics';
 
 interface IncidentCardProps {
   incident: BreachIncident;
+  sortBy: 'occurred' | 'announced';
 }
 
 const DANGER_KEYWORDS = [
@@ -41,10 +42,22 @@ function getLinkBadge(linkType: BreachIncident['linkType']) {
   return { label: '공식 홈', cls: 'lb-home' };
 }
 
-export function IncidentCard({ incident }: IncidentCardProps) {
+export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
   const [expanded, setExpanded] = useState(false);
   const linkBadge = getLinkBadge(incident.linkType);
-  const shortDate = incident.announcedDate.slice(5).replace('-', '.');
+  const occShort = incident.occurredDate.slice(5).replace('-', '.');
+  const annShort = incident.announcedDate.slice(5).replace('-', '.');
+  const hasDateDiff = incident.occurredDate !== incident.announcedDate;
+  const isCrossMonth =
+    incident.occurredDate.slice(0, 7) !== incident.announcedDate.slice(0, 7);
+  const occYearDiff =
+    incident.occurredDate.slice(0, 4) !== incident.announcedDate.slice(0, 4);
+  const occDisplay = occYearDiff
+    ? incident.occurredDate.slice(2).replace(/-/g, '.')
+    : occShort;
+  const annDisplay = occYearDiff
+    ? incident.announcedDate.slice(2).replace(/-/g, '.')
+    : annShort;
 
   // Put danger items first, show top 4 in collapsed state
   const sortedItems = [...incident.leakedItems].sort(
@@ -65,7 +78,39 @@ export function IncidentCard({ incident }: IncidentCardProps) {
       {/* Row 1: Date + Service + Scale */}
       <div className="icard-head">
         <div className="icard-left">
-          <span className="icard-date">{shortDate}</span>
+          <span className="icard-dates">
+            {hasDateDiff ? (
+              sortBy === 'occurred' ? (
+                <>
+                  <span className="icard-date" title={`유출 발생·인지일 ${incident.occurredDate}`}>
+                    발생 {occDisplay}
+                  </span>
+                  <span
+                    className={`icard-date-sub ${isCrossMonth ? 'is-lag' : ''}`}
+                    title={`공지·보도일 ${incident.announcedDate}`}
+                  >
+                    보도 {annDisplay}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="icard-date" title={`공지·보도일 ${incident.announcedDate}`}>
+                    보도 {annDisplay}
+                  </span>
+                  <span
+                    className={`icard-date-sub ${isCrossMonth ? 'is-lag' : ''}`}
+                    title={`유출 발생·인지일 ${incident.occurredDate}`}
+                  >
+                    발생 {occDisplay}
+                  </span>
+                </>
+              )
+            ) : (
+              <span className="icard-date" title={`발생·보도일 ${incident.occurredDate}`}>
+                {occShort}
+              </span>
+            )}
+          </span>
           <h3 className="icard-title">{incident.service}</h3>
           <span className="icard-cat">{incident.category}</span>
           {incident.tier === 'minor' && <span className="icard-minor">마이너</span>}
@@ -163,6 +208,13 @@ export function IncidentCard({ incident }: IncidentCardProps) {
       {expanded && (
         <div className="icard-drawer">
           <p className="icard-summary">{incident.summary}</p>
+          <div className="icard-meta-line">
+            <strong>일시</strong>
+            <span>
+              발생·인지 {incident.occurredDate} · 공지·보도 {incident.announcedDate}
+              {incident.incidentPeriod ? ` (${incident.incidentPeriod})` : ''}
+            </span>
+          </div>
           <div className="icard-meta-line">
             <strong>경위</strong> {incident.cause}
           </div>

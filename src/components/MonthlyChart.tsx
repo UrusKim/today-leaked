@@ -2,6 +2,7 @@ import { BreachIncident } from '../types';
 
 interface MonthlyChartProps {
   incidents: BreachIncident[];
+  dateField: 'occurredDate' | 'announcedDate';
   selectedMonth: string | null;
   onSelectMonth: (ym: string | null) => void;
 }
@@ -15,24 +16,26 @@ const MONTHS_24: string[] = [
 
 export function MonthlyChart({
   incidents,
+  dateField,
   selectedMonth,
   onSelectMonth,
 }: MonthlyChartProps) {
   const counts: Record<string, number> = {};
   for (const inc of incidents) {
-    const ym = inc.announcedDate.slice(0, 7);
+    const ym = inc[dateField].slice(0, 7);
     counts[ym] = (counts[ym] || 0) + 1;
   }
 
   const maxCount = Math.max(1, ...MONTHS_24.map((ym) => counts[ym] || 0));
+  const basisLabel = dateField === 'occurredDate' ? '유출 발생일 기준' : '공지·보도일 기준';
 
   return (
     <section className="panel" aria-label="월별 유출 사건 추이">
       <div className="panel-head">
         <div>
-          <h2 className="panel-title">월별 유출 사건 추이 (2025.01 ~ 2026.12)</h2>
+          <h2 className="panel-title">월별 유출 사건 추이 ({basisLabel})</h2>
           <p className="panel-sub">
-            막대를 클릭하면 해당 월 사건만 모아볼 수 있습니다. 2026년 12월 연쇄 유출이 두드러집니다.
+            막대를 클릭하면 해당 월 사건만 모아볼 수 있습니다. 발생일과 보도일이 다른 사건은 정렬 기준에 맞춰 집계됩니다.
           </p>
         </div>
         {selectedMonth && (

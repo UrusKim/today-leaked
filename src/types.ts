@@ -27,7 +27,8 @@ export interface BreachIncident {
   id: string;
   company: string;
   service: string;
-  announcedDate: string; // YYYY-MM-DD (정렬 기준: 최신순)
+  occurredDate: string; // YYYY-MM-DD (실제 유출 발생·인지일)
+  announcedDate: string; // YYYY-MM-DD (공지·보도일)
   incidentPeriod?: string;
   category: Category;
   severity: Severity;
