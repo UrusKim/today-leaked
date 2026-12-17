@@ -12,6 +12,8 @@ export type CheckStatus = 'active' | 'notice' | 'ended';
 
 export type LinkType = 'lookup' | 'notice' | 'board' | 'home';
 
+export type IncidentTier = 'major' | 'minor';
+
 export type RiskTag =
   | '결제·계좌'
   | '주민·신분증'
@@ -29,6 +31,7 @@ export interface BreachIncident {
   incidentPeriod?: string;
   category: Category;
   severity: Severity;
+  tier: IncidentTier;
   affectedCount: number | null;
   affectedLabel: string;
   leakedItems: string[];
