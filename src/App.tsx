@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
+  Download,
   ExternalLink,
   Filter,
   RotateCcw,
@@ -14,6 +15,7 @@ import rawIncidents from './data/incidents.json';
 import { BreachIncident, Category, RiskTag } from './types';
 import { MonthlyChart } from './components/MonthlyChart';
 import { IncidentCard } from './components/IncidentCard';
+import { InstallPrompt } from './components/InstallPrompt';
 import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])].sort(
@@ -103,6 +105,8 @@ export default function App() {
 
   const [showQuickCheck, setShowQuickCheck] = useState(false);
   const [showChart, setShowChart] = useState(false);
+  const [installTrigger, setInstallTrigger] = useState(0);
+  const [isStandaloneApp, setIsStandaloneApp] = useState(false);
 
   const [myServiceIds, setMyServiceIds] = useState<string[]>(() => loadSet(STORAGE_MY_SERVICES));
 
@@ -305,6 +309,17 @@ export default function App() {
                   <BarChart3 size={12} />
                   월별 추이
                 </button>
+                {!isStandaloneApp && (
+                  <button
+                    type="button"
+                    className="tool-btn tool-btn-install"
+                    onClick={() => setInstallTrigger((n) => n + 1)}
+                    title="홈 화면·바탕화면에 바로가기 설치"
+                  >
+                    <Download size={12} />
+                    바로가기
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -596,6 +611,11 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <InstallPrompt
+        externalOpenSignal={installTrigger}
+        onStandaloneDetected={setIsStandaloneApp}
+      />
     </div>
   );
 }

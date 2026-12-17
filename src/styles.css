@@ -293,6 +293,18 @@ button {
   border-color: var(--ink);
 }
 
+.tool-btn-install {
+  border-color: var(--alert-border);
+  background: var(--alert-soft);
+  color: var(--alert);
+}
+
+.tool-btn-install:hover {
+  border-color: var(--alert);
+  background: var(--alert);
+  color: #fff;
+}
+
 /* Panels (Quick check + Monthly chart drawers) */
 .panel {
   background: var(--surface);
@@ -1175,6 +1187,232 @@ button {
   border: 1.5px dashed var(--border);
   border-radius: 12px;
   color: var(--ink-secondary);
+}
+
+/* PWA First-Visit Banner & Guide Modal */
+.pwa-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  animation: pwaSlideUp 0.3s ease-out;
+}
+
+@keyframes pwaSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pwa-banner-inner {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 540px;
+  background: var(--ink);
+  color: #fff;
+  border: 1.5px solid #2f343d;
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 30px rgba(20, 21, 24, 0.32), 0 0 0 1px rgba(217, 38, 28, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pwa-app-icon {
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.pwa-banner-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pwa-banner-text strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.pwa-banner-text span {
+  font-size: 11.5px;
+  color: #c8c4ba;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pwa-install-btn {
+  background: var(--alert);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.pwa-install-btn:hover {
+  background: #b91c1c;
+}
+
+.pwa-close-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pwa-close-btn:hover {
+  color: #fff;
+}
+
+.pwa-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 21, 24, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pwa-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.pwa-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  padding: 4px;
+  display: flex;
+}
+
+.pwa-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-right: 24px;
+}
+
+.pwa-modal-icon {
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.pwa-modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.pwa-modal-head p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.pwa-steps {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pwa-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  line-height: 1.45;
+}
+
+.pwa-steps strong {
+  color: var(--ink);
+}
+
+.pwa-steps small {
+  color: var(--ink-muted);
+  font-size: 11.5px;
+}
+
+.pwa-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pwa-modal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pwa-device-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
 }
 
 /* Responsive */
