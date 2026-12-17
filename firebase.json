@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "today-leaked",
     "public": "dist",
     "ignore": [
       "firebase.json",
