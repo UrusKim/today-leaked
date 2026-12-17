@@ -157,7 +157,7 @@ export function InstallPrompt({
         <aside className="pwa-banner" role="dialog" aria-label="바로가기 추가 안내">
           <div className="pwa-banner-inner">
             <img
-              src="/icons/icon-192.png"
+              src="/icons/app-icon-192.png"
               alt=""
               className="pwa-app-icon"
               width={36}
@@ -231,7 +231,7 @@ export function InstallPrompt({
 
             <div className="pwa-modal-head">
               <img
-                src="/icons/icon-192.png"
+                src="/icons/app-icon-192.png"
                 alt=""
                 className="pwa-modal-icon"
                 width={42}

@@ -1,6 +1,6 @@
 // Today Leaked PWA Service Worker (Network-first with offline shell fallback)
-const CACHE_NAME = 'today-leaked-shell-v2';
-const SHELL_ASSETS = ['/', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE_NAME = 'today-leaked-shell-v3';
+const SHELL_ASSETS = ['/', '/manifest.json', '/icons/app-icon-192.png', '/icons/app-icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
