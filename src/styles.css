@@ -2769,3 +2769,14 @@ select {
     font-size: 17px;
   }
 }
+
+/* 월별 추이: PC는 헤더 버튼, 모바일은 필터 안에서 접근 */
+@media (min-width: 641px) {
+  .fp-mobile-only {
+    display: none;
+  }
+}
+
+.filter-panel .pill-btn .bi {
+  margin-right: 4px;
+}

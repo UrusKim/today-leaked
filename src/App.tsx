@@ -138,7 +138,7 @@ export default function App() {
     trackEvent('board_open', { placement });
   };
 
-  const toggleChart = (placement: 'header' | 'dock') => {
+  const toggleChart = (placement: 'header' | 'dock' | 'filter') => {
     const next = !showChart;
     setShowChart(next);
     trackEvent('chart_toggle', { open: next, placement });
@@ -147,6 +147,14 @@ export default function App() {
         chartRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 60);
     }
+  };
+
+  const focusSearch = () => {
+    trackEvent('dock_search_click');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.setTimeout(() => {
+      document.getElementById('service-search')?.focus({ preventScroll: true });
+    }, 350);
   };
 
   const openInstall = (placement: 'header' | 'dock') => {
@@ -481,6 +489,18 @@ export default function App() {
                     </button>
                   </div>
                 </div>
+                <div className="fp-row fp-mobile-only">
+                  <span className="fp-label">추이</span>
+                  <div className="fp-chips">
+                    <button
+                      type="button"
+                      className={`pill-btn ${showChart ? 'active' : ''}`}
+                      onClick={() => toggleChart('filter')}
+                    >
+                      <Icon name="bar-chart-line" size={13} /> 월별 추이 차트 {showChart ? '닫기' : '보기'}
+                    </button>
+                  </div>
+                </div>
                 {activeFilterCount > 0 && (
                   <button type="button" className="btn-ghost-sm fp-reset" onClick={resetAllFilters}>
                     <Icon name="arrow-counterclockwise" size={11} style={{ marginRight: 3, verticalAlign: -1 }} />
@@ -582,9 +602,9 @@ export default function App() {
           <span>게시판</span>
           {boardCount > 0 && <span className="dock-cnt">{boardCount}</span>}
         </button>
-        <button type="button" className={`dock-btn ${showChart ? 'active' : ''}`} onClick={() => toggleChart('dock')}>
-          <Icon name="bar-chart-line" size={17} />
-          <span>월별</span>
+        <button type="button" className="dock-btn" onClick={focusSearch}>
+          <Icon name="search" size={17} />
+          <span>검색</span>
         </button>
         {!isStandaloneApp && (
           <button type="button" className="dock-btn" onClick={() => openInstall('dock')}>
