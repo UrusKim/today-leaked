@@ -1,0 +1,24 @@
+{
+  "name": "today-leaked",
+  "version": "1.0.0",
+  "private": true,
+  "description": "오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 및 공식 유출 여부 확인 허브",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.3"
+  }
+}

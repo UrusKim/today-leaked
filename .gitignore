@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.firebase/
+.env
+.env.local
+__pycache__/
+*.pyc
+.DS_Store
+
+scripts/news_candidates.json
