@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   ExternalLink,
   Filter,
-  Lock,
   RotateCcw,
   Search,
   ShieldCheck,
@@ -304,10 +303,6 @@ export default function App() {
                     <span className="visit-total">{visits.total.toLocaleString()}</span>
                   </div>
                 )}
-                <span className="safe-pill">
-                  <Lock size={11} />
-                  정보수집 0%
-                </span>
               </div>
               <div className="tool-toggles">
                 <button
