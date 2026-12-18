@@ -25,6 +25,62 @@ function getOrCreateVisitorId(): string {
   return id;
 }
 
+function sanitizeSourceSegment(raw: string, maxLen = 40): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/\./g, '_')
+    .replace(/[^a-z0-9_-]/g, '')
+    .slice(0, maxLen);
+}
+
+function detectTrafficSourceKey(): string {
+  try {
+    if (typeof window === 'undefined') return 'direct';
+
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = sanitizeSourceSegment(params.get('utm_source') || '', 28);
+    if (utmSource) {
+      const utmMedium = sanitizeSourceSegment(params.get('utm_medium') || '', 24);
+      return utmMedium ? `utm:${utmSource}:${utmMedium}` : `utm:${utmSource}`;
+    }
+
+    const ref = document.referrer;
+    if (ref) {
+      try {
+        const refHost = new URL(ref).hostname.toLowerCase();
+        const selfHost = window.location.hostname.toLowerCase();
+        const isSelf =
+          refHost === selfHost ||
+          refHost === 'today-leaked.web.app' ||
+          refHost === 'today-leaked.firebaseapp.com';
+        if (refHost && !isSelf) {
+          const cleanHost = sanitizeSourceSegment(refHost, 56);
+          if (cleanHost) return `ref:${cleanHost}`;
+        }
+      } catch {
+        // ignore malformed referrer
+      }
+    }
+
+    const ua = navigator.userAgent || '';
+    if (/KAKAOTALK/i.test(ua)) return 'app:kakaotalk';
+    if (/NAVER\(|NAVER\//i.test(ua)) return 'app:naver';
+    if (/DaumApps/i.test(ua)) return 'app:daum';
+    if (/Instagram/i.test(ua)) return 'app:instagram';
+    if (/Barcelona|Threads/i.test(ua)) return 'app:threads';
+    if (/FBAN|FBAV/i.test(ua)) return 'app:facebook';
+    if (/Line\//i.test(ua)) return 'app:line';
+    if (/everytimeApp/i.test(ua)) return 'app:everytime';
+    if (/Blind/i.test(ua)) return 'app:blind';
+    if (/BAND/i.test(ua)) return 'app:band';
+
+    return 'direct';
+  } catch {
+    return 'direct';
+  }
+}
+
 export async function trackAndFetchVisits(): Promise<VisitStats | null> {
   try {
     const todayStr = getKstDateString();
@@ -42,11 +98,19 @@ export async function trackAndFetchVisits(): Promise<VisitStats | null> {
       );
 
       if (putRes.ok) {
-        await fetch(`${RTDB_BASE}/totals.json`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ count: { '.sv': { increment: 1 } } }),
-        });
+        const sourceKey = detectTrafficSourceKey();
+        await Promise.all([
+          fetch(`${RTDB_BASE}/totals.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ count: { '.sv': { increment: 1 } } }),
+          }),
+          fetch(`${RTDB_BASE}/sources/${todayStr}.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ [sourceKey]: { '.sv': { increment: 1 } } }),
+          }),
+        ]);
         localStorage.setItem(visitedMarkKey, '1');
       } else {
         // Already counted for this visitorId today (rule rejects overwrite)

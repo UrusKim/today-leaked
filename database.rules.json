@@ -17,6 +17,14 @@
           "count": {
             ".write": "newData.isNumber() && (!data.exists() ? newData.val() === 1 : newData.val() === data.val() + 1)"
           }
+        },
+        "sources": {
+          "$date": {
+            ".read": true,
+            "$sourceKey": {
+              ".write": "newData.isNumber() && $date.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $sourceKey.matches(/^[a-z0-9:_-]{1,64}$/) && (!data.exists() ? newData.val() === 1 : newData.val() === data.val() + 1)"
+            }
+          }
         }
       },
       "board": {
