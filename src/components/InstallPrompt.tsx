@@ -58,9 +58,6 @@ export function InstallPrompt({
     const syncPrompt = () => {
       if (window.__pwaDeferredPrompt) {
         setDeferredPrompt(window.__pwaDeferredPrompt);
-        if (!localStorage.getItem(DISMISS_KEY)) {
-          setShowBanner(true);
-        }
       }
     };
 
@@ -84,15 +81,7 @@ export function InstallPrompt({
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
     window.addEventListener('appinstalled', onInstalled);
 
-    let timer: number | undefined;
-    if (!localStorage.getItem(DISMISS_KEY)) {
-      timer = window.setTimeout(() => {
-        setShowBanner(true);
-      }, 1500);
-    }
-
     return () => {
-      if (timer) window.clearTimeout(timer);
       window.removeEventListener('pwa-prompt-ready', syncPrompt);
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
       window.removeEventListener('appinstalled', onInstalled);

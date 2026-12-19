@@ -2,91 +2,95 @@ import { BreachIncident } from '../types';
 
 interface MonthlyChartProps {
   incidents: BreachIncident[];
-  dateField: 'occurredDate' | 'announcedDate';
+  sortBy: 'occurred' | 'announced';
+  onChangeSortBy: (next: 'occurred' | 'announced') => void;
   selectedMonth: string | null;
   onSelectMonth: (ym: string | null) => void;
 }
 
-const MONTHS_24: string[] = [
-  '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06',
-  '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12',
+const MONTHS_12: string[] = [
   '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06',
   '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12',
 ];
 
 export function MonthlyChart({
   incidents,
-  dateField,
+  sortBy,
+  onChangeSortBy,
   selectedMonth,
   onSelectMonth,
 }: MonthlyChartProps) {
+  const dateField: 'occurredDate' | 'announcedDate' =
+    sortBy === 'occurred' ? 'occurredDate' : 'announcedDate';
+
   const counts: Record<string, number> = {};
   for (const inc of incidents) {
     const ym = inc[dateField].slice(0, 7);
     counts[ym] = (counts[ym] || 0) + 1;
   }
 
-  const maxCount = Math.max(1, ...MONTHS_24.map((ym) => counts[ym] || 0));
-  const basisLabel = dateField === 'occurredDate' ? '유출 발생일 기준' : '공지·보도일 기준';
+  const maxCount = Math.max(1, ...MONTHS_12.map((ym) => counts[ym] || 0));
 
   return (
-    <section className="panel" aria-label="월별 유출 사건 추이">
-      <div className="panel-head">
-        <div>
-          <h2 className="panel-title">월별 유출 사건 추이 ({basisLabel})</h2>
-          <p className="panel-sub">
-            막대를 클릭하면 해당 월 사건만 모아볼 수 있습니다. 발생일과 보도일이 다른 사건은 정렬 기준에 맞춰 집계됩니다.
-          </p>
+    <section className="bc-chart" aria-label="2026년 월별 유출 건수 추이">
+      <div className="bc-ch-head">
+        <div className="bc-ch-title">
+          월별 유출 건수 <span className="bc-ch-spike">11–12월 급증</span>
         </div>
-        {selectedMonth && (
+        <div className="bc-ch-seg" role="group" aria-label="집계 기준">
           <button
             type="button"
-            className="btn-ghost-sm"
-            onClick={() => onSelectMonth(null)}
+            className={sortBy === 'occurred' ? 'on' : ''}
+            onClick={() => onChangeSortBy('occurred')}
           >
-            {selectedMonth} 필터 해제
+            발생일
           </button>
-        )}
+          <button
+            type="button"
+            className={sortBy === 'announced' ? 'on' : ''}
+            onClick={() => onChangeSortBy('announced')}
+          >
+            보도일
+          </button>
+        </div>
       </div>
 
-      <div className="chart-bars" role="list">
-        {MONTHS_24.map((ym) => {
+      <div className="bc-bars" role="list">
+        {MONTHS_12.map((ym) => {
           const count = counts[ym] || 0;
-          const heightPct = count > 0 ? Math.max(14, Math.round((count / maxCount) * 100)) : 5;
-          const isPeak = count >= 4;
+          const pct = count > 0 ? Math.max(8, Math.round((count / maxCount) * 100)) : 4;
+          const isHot = count >= maxCount * 0.85 && count >= 10;
+          const isWarm = !isHot && count >= 10;
           const isSelected = selectedMonth === ym;
+          const mm = ym.slice(5);
 
           return (
             <button
               key={ym}
               type="button"
               role="listitem"
-              className={`chart-col ${count > 0 ? 'has-data' : ''} ${
-                isPeak ? 'is-peak' : ''
-              } ${isSelected ? 'is-selected' : ''}`}
-              title={`${ym}: ${count}건`}
+              className={`bc-bcol ${isSelected ? 'is-selected' : ''} ${
+                selectedMonth && !isSelected ? 'is-dim' : ''
+              }`}
+              title={`${ym}: ${count}건 (클릭해 필터)`}
+              aria-pressed={isSelected}
               onClick={() => onSelectMonth(isSelected ? null : ym)}
             >
-              <span className="chart-count">{count > 0 ? count : ''}</span>
-              <span className="chart-bar" style={{ height: `${heightPct}%` }} />
+              <span className={`bc-bnum mono ${isHot || isWarm ? 'hot' : ''}`}>
+                {count}
+              </span>
+              <span className="bc-btrack">
+                <span
+                  className={`bc-bbar ${count === 0 ? 'zero' : ''} ${
+                    isHot ? 'hot' : isWarm ? 'warm' : ''
+                  }`}
+                  style={{ height: `${pct}%` }}
+                />
+              </span>
+              <span className={`bc-blbl mono ${isHot || isWarm ? 'hot' : ''}`}>
+                {mm}
+              </span>
             </button>
-          );
-        })}
-      </div>
-
-      <div className="chart-labels" aria-hidden="true">
-        {MONTHS_24.map((ym) => {
-          const [year, month] = ym.split('-');
-          const showLabel =
-            month === '01' || month === '04' || month === '07' || month === '10' || ym === '2026-12';
-          const isYearStart = month === '01';
-          return (
-            <span
-              key={ym}
-              className={`chart-label ${isYearStart ? 'is-year' : ''}`}
-            >
-              {showLabel ? (isYearStart ? `${year.slice(2)}.01` : `${Number(month)}월`) : ''}
-            </span>
           );
         })}
       </div>
