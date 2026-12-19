@@ -82,8 +82,14 @@ const QUICK_SERVICES: Array<{ label: string; q: string }> = [
 ];
 
 export default function App() {
-  const [search, setSearch] = useState('');
-  const [tierFilter, setTierFilter] = useState<'major' | 'all'>('major');
+  const [search, setSearch] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('q')?.trim() || '';
+  });
+  const [tierFilter, setTierFilter] = useState<'major' | 'all'>(() => {
+    if (typeof window === 'undefined') return 'major';
+    return new URLSearchParams(window.location.search).get('q')?.trim() ? 'all' : 'major';
+  });
   const [sortBy, setSortBy] = useState<'occurred' | 'announced'>('occurred');
   const [year, setYear] = useState<'전체' | '2026' | '2025'>('전체');
   const [category, setCategory] = useState<'전체' | Category>('전체');
