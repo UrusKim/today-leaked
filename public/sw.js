@@ -1,6 +1,6 @@
-// Today Leaked PWA Service Worker (Network-first with offline shell fallback)
-const CACHE_NAME = 'today-leaked-shell-v3';
-const SHELL_ASSETS = ['/', '/manifest.json', '/icons/app-icon-192.png', '/icons/app-icon-512.png'];
+// Today Leaked PWA Service Worker (Network-first, always bypass HTTP cache on navigation)
+const CACHE_NAME = 'today-leaked-shell-v4';
+const SHELL_ASSETS = ['/manifest.json', '/icons/app-icon-192.png', '/icons/app-icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -23,10 +23,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const isNav = event.request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html';
   event.respondWith(
-    fetch(event.request)
+    fetch(isNav ? new Request(event.request, { cache: 'no-store' }) : event.request)
       .then((res) => {
-        if (res.ok && event.request.mode === 'navigate') {
+        if (res.ok && isNav) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put('/', clone)).catch(() => {});
         }
