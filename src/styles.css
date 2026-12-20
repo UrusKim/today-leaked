@@ -86,12 +86,12 @@ button {
 .ticker-label {
   flex-shrink: 0;
   height: 100%;
-  padding: 0 13px;
-  background: var(--red);
+  padding: 0 12px;
+  background: #d9261c;
   color: #fff;
   font-weight: 800;
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  letter-spacing: 0.03em;
   display: inline-flex;
   align-items: center;
   gap: 6px;
