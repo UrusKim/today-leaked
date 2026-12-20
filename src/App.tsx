@@ -118,6 +118,7 @@ export default function App() {
   const [shareToast, setShareToast] = useState<string | null>(null);
   const [installTrigger, setInstallTrigger] = useState(0);
   const [isStandaloneApp, setIsStandaloneApp] = useState(false);
+  const [openHeroId, setOpenHeroId] = useState<string | null>(null);
   const controlsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -416,41 +417,128 @@ export default function App() {
                     : typeof item.affectedCount === 'number'
                     ? `${item.affectedCount.toLocaleString()}명`
                     : item.riskTags[0] || '유출 확인';
+                const isOpen = openHeroId === item.id;
+                const ctaLabel =
+                  item.linkType === 'lookup'
+                    ? '내 정보 유출 조회'
+                    : item.linkType === 'notice' || item.linkType === 'board'
+                    ? '공식 공지 확인'
+                    : '공식 사이트 이동';
 
                 return (
-                  <a
+                  <div
                     key={item.id}
-                    href={item.officialCheckUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}
-                    onClick={() => {
-                      trackEvent('click_official_check', {
-                        incident_id: item.id,
-                        service: item.service,
-                        link_type: item.linkType,
-                        placement: `hero_${idx + 1}`,
-                      });
-                      trackRtdbEvents(['official:click', 'official:hero']);
-                    }}
+                    className={`bslot-wrap ${idx === 0 ? 'is-first' : ''} ${isOpen ? 'is-open' : ''}`}
                   >
-                    <span className="bslot-rank mono">{idx + 1}</span>
-                    <div className="bslot-main">
-                      <div className="bslot-co-row">
-                        <h2 className="bslot-co">{displayName}</h2>
-                        <span className="bslot-scale">{compactScale}</span>
+                    <button
+                      type="button"
+                      className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}
+                      aria-expanded={isOpen}
+                      onClick={() => {
+                        const next = isOpen ? null : item.id;
+                        setOpenHeroId(next);
+                        if (next) {
+                          trackEvent('card_expand', { incident_id: item.id, placement: `hero_${idx + 1}` });
+                          trackRtdbEvents(['card:expand']);
+                        }
+                      }}
+                    >
+                      <span className="bslot-rank mono">{idx + 1}</span>
+                      <div className="bslot-main">
+                        <div className="bslot-co-row">
+                          <h2 className="bslot-co">{displayName}</h2>
+                          <span className="bslot-scale">{compactScale}</span>
+                        </div>
+                        <div className="bslot-meta">
+                          <span className="mono">{item.announcedDate.slice(5).replace('-', '.')}</span>
+                          <span>·</span>
+                          <span className="bslot-items">{compactItems}</span>
+                        </div>
                       </div>
-                      <div className="bslot-meta">
-                        <span className="mono">{item.announcedDate.slice(5).replace('-', '.')}</span>
-                        <span>·</span>
-                        <span className="bslot-items">{compactItems}</span>
+                      <span className={`bslot-go ${idx === 0 && !isOpen ? 'is-hot' : ''}`}>
+                        {isOpen ? '접기' : '상세'}
+                        <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={11} />
+                      </span>
+                    </button>
+
+                    {isOpen && (
+                      <div className="bslot-drawer">
+                        <div className="nr-pills">
+                          {item.leakedItems.map((lItem) => (
+                            <span key={lItem} className="nr-pill">
+                              {lItem}
+                            </span>
+                          ))}
+                        </div>
+                        <p className="nr-summary">{item.summary}</p>
+                        <div className="nr-details">
+                          <div className="nr-detail-line">
+                            <strong>일시</strong>
+                            <span>
+                              발생·인지 {item.occurredDate} · 공지·보도 {item.announcedDate}
+                              {item.incidentPeriod ? ` (${item.incidentPeriod})` : ''}
+                            </span>
+                          </div>
+                          <div className="nr-detail-line">
+                            <strong>경위</strong>
+                            <span>{item.cause}</span>
+                          </div>
+                          <div className="nr-detail-line">
+                            <strong>확인</strong>
+                            <span>{item.checkGuide}</span>
+                          </div>
+                        </div>
+                        <div className="nr-cta-row">
+                          <a
+                            href={item.officialCheckUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="nr-cta is-primary"
+                            title={item.officialCheckLabel}
+                            onClick={() => {
+                              trackEvent('click_official_check', {
+                                incident_id: item.id,
+                                service: item.service,
+                                link_type: item.linkType,
+                                placement: `hero_${idx + 1}`,
+                              });
+                              trackRtdbEvents(['official:click', 'official:hero']);
+                            }}
+                          >
+                            {ctaLabel}
+                            <Icon name="arrow-right" size={13} />
+                          </a>
+                          {item.articleUrl && (
+                            <a
+                              href={item.articleUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="nr-cta is-ghost"
+                              title={`${item.articleSource} · ${item.articleTitle}`}
+                              onClick={() => {
+                                trackEvent('click_article', {
+                                  incident_id: item.id,
+                                  service: item.service,
+                                  source: item.articleSource,
+                                  placement: `hero_${idx + 1}`,
+                                });
+                                trackRtdbEvents(['article:click']);
+                              }}
+                            >
+                              <Icon name="newspaper" size={12} />
+                              {item.articleSource || '기사 원문'}
+                            </a>
+                          )}
+                          {item.hotline && (
+                            <a href={`tel:${item.hotline}`} className="nr-cta is-ghost">
+                              <Icon name="telephone" size={12} />
+                              {item.hotline}
+                            </a>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <span className={`bslot-go ${idx === 0 ? 'is-hot' : ''}`}>
-                      확인
-                      <Icon name="arrow-right" size={12} />
-                    </span>
-                  </a>
+                    )}
+                  </div>
                 );
               })}
             </div>

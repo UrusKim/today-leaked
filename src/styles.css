@@ -347,24 +347,59 @@ button {
   justify-content: space-between;
 }
 
+.bslot-wrap {
+  border-top: 1px solid rgba(239, 68, 68, 0.18);
+  border-radius: 9px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.bslot-wrap.is-first {
+  border-top: none;
+}
+
+.bslot-wrap.is-open {
+  background: rgba(11, 12, 15, 0.62);
+  border: 1px solid rgba(239, 68, 68, 0.34);
+  margin: 4px 0;
+}
+
 .breaking-slot {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
   gap: 11px;
   padding: 11px 6px;
-  border-top: 1px solid rgba(239, 68, 68, 0.18);
   border-radius: 8px;
   transition: background 0.15s;
 }
 
-.breaking-slot:hover {
+.bslot-wrap.is-open .breaking-slot {
+  padding: 11px 12px 9px;
+}
+
+.bslot-wrap:not(.is-open) .breaking-slot:hover {
   background: rgba(239, 68, 68, 0.08);
 }
 
 .breaking-slot.is-first {
-  border-top: none;
   padding-top: 4px;
+}
+
+.bslot-wrap.is-open .breaking-slot.is-first {
+  padding-top: 11px;
+}
+
+.bslot-drawer {
+  padding: 10px 12px 13px;
+  border-top: 1px solid rgba(239, 68, 68, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .bslot-rank {
