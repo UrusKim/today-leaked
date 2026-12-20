@@ -1,7 +1,10 @@
+const crypto = require('node:crypto');
 const { onRequest } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 
 const discordWebhook = defineSecret('TODAY_LEAKED_DISCORD_WEBHOOK');
+const t3WebhookUrl = defineSecret('TODAY_LEAKED_T3_WEBHOOK_URL');
+const t3WebhookSecret = defineSecret('TODAY_LEAKED_T3_WEBHOOK_SECRET');
 const RTDB_BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
 const SITE_URL = 'https://today-leaked.web.app';
@@ -52,12 +55,41 @@ async function postDiscordEmbed(webhookUrl, embed) {
   }
 }
 
+const REPORT_TRIGGER_RE =
+  /(https?:\/\/[^\s]+|유출|해킹|랜섬웨어|침해|개인정보|털렸|누락|추가해|반영해|제보|사과문|공지|신용정보)/i;
+
+function looksLikeBreachReport(text, parentText = '') {
+  const combined = `${String(text || '')}\n${String(parentText || '')}`.trim();
+  if (combined.length < 4) return false;
+  return REPORT_TRIGGER_RE.test(combined);
+}
+
+async function postT3ReportWebhook(url, secret, payload) {
+  const target = String(url || '').trim();
+  const key = String(secret || '').trim();
+  if (!target || !key) return;
+  const rawBody = JSON.stringify(payload);
+  const sig = crypto.createHmac('sha256', key).update(rawBody, 'utf8').digest('hex');
+  const res = await fetch(target, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'x-t3-signature': `sha256=${sig}`,
+    },
+    body: rawBody,
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(`T3 webhook HTTP ${res.status}: ${body.slice(0, 200)}`);
+  }
+}
+
 exports.todayLeakedNotify = onRequest(
   {
     region: 'asia-northeast3',
     cors: ALLOWED_ORIGINS,
     maxInstances: 5,
-    secrets: [discordWebhook],
+    secrets: [discordWebhook, t3WebhookUrl, t3WebhookSecret],
   },
   async (req, res) => {
     if (req.method !== 'POST') {
@@ -111,6 +143,24 @@ exports.todayLeakedNotify = onRequest(
           ],
           timestamp: new Date(createdAt).toISOString(),
         });
+        if (
+          post.nickname !== '오늘도 털렸어 운영팀' &&
+          looksLikeBreachReport(post.text)
+        ) {
+          try {
+            await postT3ReportWebhook(t3WebhookUrl.value(), t3WebhookSecret.value(), {
+              dedupeKey,
+              coalesceKey: 'today-leaked-report',
+              type: 'post',
+              postId,
+              nickname: clip(post.nickname || '익명', 30),
+              text: clip(post.text, 600),
+              createdAt,
+            });
+          } catch (whErr) {
+            console.error('T3 webhook dispatch failed (post):', whErr);
+          }
+        }
         res.status(200).json({ ok: true });
         return;
       }
@@ -139,6 +189,26 @@ exports.todayLeakedNotify = onRequest(
         ],
         timestamp: new Date(createdAt).toISOString(),
       });
+      if (
+        reply.nickname !== '오늘도 털렸어 운영팀' &&
+        looksLikeBreachReport(reply.text, post.text)
+      ) {
+        try {
+          await postT3ReportWebhook(t3WebhookUrl.value(), t3WebhookSecret.value(), {
+            dedupeKey,
+            coalesceKey: 'today-leaked-report',
+            type: 'reply',
+            postId,
+            replyId,
+            nickname: clip(reply.nickname || '익명', 30),
+            text: clip(reply.text, 600),
+            parentText: clip(post.text, 300),
+            createdAt,
+          });
+        } catch (whErr) {
+          console.error('T3 webhook dispatch failed (reply):', whErr);
+        }
+      }
       res.status(200).json({ ok: true });
     } catch (err) {
       console.error('todayLeakedNotify failed:', err);
