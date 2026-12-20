@@ -1,4 +1,4 @@
-"""Generate 68 static SEO landing pages (/breach/<id>/), sitemap.xml, rss.xml, robots.txt, IndexNow key, and index.html JSON-LD."""
+"""Generate static SEO landing pages (/breach/<id>/), sitemap.xml, rss.xml, robots.txt, IndexNow key, and index.html JSON-LD."""
 
 from __future__ import annotations
 
@@ -104,9 +104,25 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
                 "datePublished": f"{ann}T09:00:00+09:00",
                 "dateModified": f"{ann}T09:00:00+09:00",
                 "inLanguage": "ko-KR",
-                "mainEntityOfPage": page_url,
-                "image": f"{SITE_URL}/og-image.png",
-                "publisher": {"@type": "Organization", "name": "오늘도 털렸어?"},
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": page_url,
+                },
+                "image": [f"{SITE_URL}/og-image.png"],
+                "author": {
+                    "@type": "Organization",
+                    "name": "오늘도 털렸어?",
+                    "url": f"{SITE_URL}/",
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "오늘도 털렸어?",
+                    "url": f"{SITE_URL}/",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": f"{SITE_URL}/icons/app-icon-512.png",
+                    },
+                },
             },
             {
                 "@type": "FAQPage",
@@ -157,8 +173,11 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="naver-site-verification" content="73e4e7d7618ac99ca876aec3123660967b0440bf" />
     <title>{html.escape(page_title)}</title>
     <link rel="canonical" href="{html.escape(page_url)}" />
+    <link rel="alternate" type="application/rss+xml" title="오늘도 털렸어? 개인정보 유출 타임라인 RSS" href="{SITE_URL}/rss.xml" />
     <meta name="description" content="{html.escape(meta_desc)}" />
     <meta name="keywords" content="{html.escape(keywords)}" />
     <meta name="theme-color" content="#0b0c0f" />
@@ -169,6 +188,8 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     <meta property="og:title" content="{html.escape(page_title)}" />
     <meta property="og:description" content="{html.escape(meta_desc)}" />
     <meta property="og:image" content="{SITE_URL}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{html.escape(page_title)}" />
     <meta name="twitter:description" content="{html.escape(meta_desc)}" />
@@ -277,14 +298,42 @@ def main() -> None:
     # 2. IndexNow key file
     (PUBLIC_DIR / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8", newline="\n")
 
-    # 3. 68 Static SEO landing pages (/breach/<id>/index.html)
+    # 3. Static SEO landing pages (/breach/<id>/index.html) with category + adjacent internal link mesh
     BREACH_DIR.mkdir(parents=True, exist_ok=True)
+    total_inc = len(incidents_sorted)
     for idx, inc in enumerate(incidents_sorted):
-        related = [x for j, x in enumerate(incidents_sorted) if j != idx][:6]
+        seen_ids = {inc["id"]}
+        related: list[dict] = []
+
+        # Prev & next in timeline so crawlers can traverse all 116 pages in a chain
+        for neighbor_idx in (idx - 1, idx + 1):
+            if 0 <= neighbor_idx < total_inc:
+                cand = incidents_sorted[neighbor_idx]
+                if cand["id"] not in seen_ids:
+                    related.append(cand)
+                    seen_ids.add(cand["id"])
+
+        # Same-category incidents for topical relevance
+        same_cat = [
+            x for x in incidents_sorted
+            if x["id"] not in seen_ids and x.get("category") == inc.get("category")
+        ]
+        for cand in same_cat[:3]:
+            related.append(cand)
+            seen_ids.add(cand["id"])
+
+        # Fill up to 6 with latest major incidents
+        for cand in incidents_sorted:
+            if len(related) >= 6:
+                break
+            if cand["id"] not in seen_ids:
+                related.append(cand)
+                seen_ids.add(cand["id"])
+
         out_dir = BREACH_DIR / inc["id"]
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(
-            render_breach_page(inc, related, len(incidents_sorted)),
+            render_breach_page(inc, related, total_inc),
             encoding="utf-8",
             newline="\n",
         )
@@ -370,7 +419,7 @@ def main() -> None:
             "name": f"{inc.get('company', '')} ({inc.get('service', '')}) 개인정보 유출 — {inc.get('affectedLabel', '')}",
             "url": f"{SITE_URL}/breach/{inc['id']}/",
         }
-        for idx, inc in enumerate(incidents_sorted[:30], start=1)
+        for idx, inc in enumerate(incidents_sorted[:60], start=1)
     ]
 
     json_ld = {

@@ -1309,6 +1309,56 @@ button {
   color: var(--red-pale);
 }
 
+.seo-index {
+  margin-bottom: 16px;
+  border: 1px solid #1b1f2a;
+  border-radius: 10px;
+  background: rgba(19, 22, 29, 0.55);
+}
+
+.seo-index summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.seo-index summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-index summary:hover {
+  color: var(--ink-2);
+}
+
+.seo-index-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 12px;
+}
+
+.seo-index-links a {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.seo-index-links a:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
 .footer-note {
   display: flex;
   justify-content: space-between;

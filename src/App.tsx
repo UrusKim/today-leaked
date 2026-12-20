@@ -535,6 +535,10 @@ export default function App() {
                               {item.hotline}
                             </a>
                           )}
+                          <a href={`/breach/${item.id}/`} className="nr-cta is-ghost">
+                            <Icon name="link-45deg" size={13} />
+                            요약 페이지
+                          </a>
                         </div>
                       </div>
                     )}
@@ -771,6 +775,19 @@ export default function App() {
               <strong>스미싱 주의:</strong> 문자 속 유출 조회·보상금 단축 URL은 누르지 말고 공식 앱이나 도메인으로 직접 접속하세요.
             </div>
           </div>
+          <details className="seo-index">
+            <summary>
+              <span>전체 {INCIDENTS.length}건 기업·서비스별 개인정보 유출 상세 안내 페이지</span>
+              <Icon name="chevron-down" size={12} />
+            </summary>
+            <nav className="seo-index-links" aria-label="기업별 개인정보 유출 상세 페이지 목록">
+              {sortedIncidents.map((inc) => (
+                <a key={inc.id} href={`/breach/${inc.id}/`}>
+                  {shortName(inc.service)} 유출 확인
+                </a>
+              ))}
+            </nav>
+          </details>
           <div className="footer-note">
             <span>
               <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0%

@@ -187,6 +187,10 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
                 {incident.hotline}
               </a>
             )}
+            <a href={`/breach/${incident.id}/`} className="nr-cta is-ghost">
+              <Icon name="link-45deg" size={13} />
+              요약 페이지
+            </a>
           </div>
 
           <div className="nr-details">
