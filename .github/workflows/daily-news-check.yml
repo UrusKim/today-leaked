@@ -2,7 +2,7 @@ name: Daily Breach News & Link Check
 
 on:
   schedule:
-    - cron: '0 0,9 * * *' # 매일 오전 9시·오후 6시 (KST) 하루 2회
+    - cron: '0 0,4,9,13 * * *' # 매일 09:00, 13:00, 18:00, 22:00 (KST) 하루 4회
   workflow_dispatch:
 
 jobs:
