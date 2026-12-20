@@ -1520,7 +1520,8 @@ button {
 }
 
 .board-like-btn,
-.board-del-btn {
+.board-del-btn,
+.board-reply-toggle {
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--muted);
@@ -1530,6 +1531,13 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+.board-reply-toggle:hover,
+.board-reply-toggle.active {
+  color: #fff;
+  border-color: #4b5563;
+  background: var(--surface-hover);
 }
 
 .board-like-btn.liked {
@@ -1545,6 +1553,100 @@ button {
   color: var(--ink-2);
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.board-replies {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.board-reply-item {
+  padding: 8px 10px;
+  background: rgba(11, 12, 15, 0.55);
+  border: 1px solid #1f2431;
+  border-radius: 8px;
+}
+
+.board-reply-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.board-reply-ico {
+  color: var(--muted-2);
+  flex-shrink: 0;
+}
+
+.board-reply-author {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.board-reply-del {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--muted-2);
+  padding: 2px 4px;
+}
+
+.board-reply-del:hover {
+  color: var(--red-soft);
+}
+
+.board-reply-text {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.board-reply-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.board-reply-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+
+.board-reply-input:focus {
+  border-color: var(--red-soft);
+}
+
+.board-reply-submit {
+  flex-shrink: 0;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.board-reply-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* ==========================================================================
@@ -1897,7 +1999,7 @@ button {
     border-top: 1px solid #1e222d;
     padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
     display: grid;
-    grid-template-columns: 1.25fr 1fr 0.85fr 1fr;
+    grid-template-columns: 1.15fr 1.15fr 0.78fr 0.95fr;
     gap: 6px;
   }
 
@@ -2533,15 +2635,40 @@ button {
   gap: 8px;
 }
 
+.adm-board-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
 .adm-board-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
   padding: 11px 13px;
+}
+
+.adm-board-replies {
+  border-top: 1px dashed var(--border);
+  background: rgba(11, 12, 15, 0.45);
+  padding: 8px 12px 10px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-board-reply-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.adm-del-btn.is-sm {
+  padding: 4px 8px;
+  font-size: 11px;
 }
 
 .adm-board-main {

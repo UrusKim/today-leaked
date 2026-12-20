@@ -362,8 +362,8 @@ export default function App() {
               className="nr-hbtn hide-sm"
               onClick={() => openBoard('header')}
             >
-              <Icon name="chat-square-text" size={14} />
-              게시판
+              <Icon name="megaphone" size={14} />
+              유출 제보
               {boardCount > 0 && <span className="nr-hcnt">{boardCount}</span>}
             </button>
             {!isStandaloneApp && (
@@ -702,8 +702,8 @@ export default function App() {
           카톡 공유
         </button>
         <button type="button" className="dock-btn" onClick={() => openBoard('dock')}>
-          <Icon name="chat-square-text" size={15} />
-          <span>게시판</span>
+          <Icon name="megaphone" size={14} />
+          <span>유출 제보</span>
           {boardCount > 0 && <span className="dock-cnt">{boardCount}</span>}
         </button>
         <button type="button" className="dock-btn" onClick={focusSearch}>

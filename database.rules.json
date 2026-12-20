@@ -42,6 +42,16 @@
             ".write": "(!data.exists() && newData.hasChildren(['text', 'nickname', 'createdAt', 'tokenHash']) && newData.child('text').isString() && newData.child('text').val().length >= 1 && newData.child('text').val().length <= 400 && newData.child('nickname').isString() && newData.child('nickname').val().length >= 1 && newData.child('nickname').val().length <= 24) || (data.exists() && !newData.exists())",
             "likes": {
               ".write": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
+            },
+            "replies": {
+              "$replyId": {
+                ".write": "(data.parent().parent().exists() && !data.exists() && newData.hasChildren(['text', 'nickname', 'createdAt', 'tokenHash']) && newData.child('text').isString() && newData.child('text').val().length >= 1 && newData.child('text').val().length <= 300 && newData.child('nickname').isString() && newData.child('nickname').val().length >= 1 && newData.child('nickname').val().length <= 24 && !newData.hasChild('replies')) || (data.exists() && !newData.exists())",
+                "nickname": { ".validate": "newData.isString()" },
+                "text": { ".validate": "newData.isString()" },
+                "createdAt": { ".validate": "newData.isNumber()" },
+                "tokenHash": { ".validate": "newData.isString()" },
+                "$other": { ".validate": false }
+              }
             }
           }
         }

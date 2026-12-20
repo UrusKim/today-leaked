@@ -7,5 +7,7 @@ __pycache__/
 *.pyc
 .DS_Store
 firebase-debug.log
+firebase-debug.*.log
+functions/node_modules/
 tsconfig.tsbuildinfo
 scripts/news_candidates.json

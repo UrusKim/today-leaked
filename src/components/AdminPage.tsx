@@ -19,12 +19,20 @@ interface DayStat {
   events: Record<string, number>;
 }
 
+interface BoardReply {
+  id: string;
+  nickname: string;
+  text: string;
+  createdAt: number;
+}
+
 interface BoardPost {
   id: string;
   nickname: string;
   text: string;
   createdAt: number;
   likes: number;
+  replies: BoardReply[];
 }
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -217,13 +225,28 @@ export default function AdminPage() {
           const list: BoardPost[] = Object.entries(bData)
             .filter(([, v]) => v && typeof v === 'object')
             .map(([id, v]) => {
-              const row = v as Partial<BoardPost>;
+              const row = v as Partial<BoardPost> & { replies?: Record<string, Partial<BoardReply>> };
+              const rawReplies: Record<string, Partial<BoardReply>> =
+                row.replies && typeof row.replies === 'object' ? row.replies : {};
+              const replies: BoardReply[] = Object.entries(rawReplies)
+                .filter(([, rv]) => rv && typeof rv === 'object')
+                .map(([rid, rv]) => {
+                  const r = rv as Partial<BoardReply>;
+                  return {
+                    id: rid,
+                    nickname: r.nickname || '익명',
+                    text: r.text || '',
+                    createdAt: typeof r.createdAt === 'number' ? r.createdAt : 0,
+                  };
+                })
+                .sort((a, b) => a.createdAt - b.createdAt);
               return {
                 id,
                 nickname: row.nickname || '익명',
                 text: row.text || '',
                 createdAt: typeof row.createdAt === 'number' ? row.createdAt : 0,
                 likes: typeof row.likes === 'number' ? row.likes : 0,
+                replies,
               };
             })
             .sort((a, b) => b.createdAt - a.createdAt);
@@ -285,7 +308,7 @@ export default function AdminPage() {
   };
 
   const handleDeletePost = async (postId: string) => {
-    if (!window.confirm('이 게시글을 삭제하시겠습니까?')) return;
+    if (!window.confirm('이 유출 제보 글(댓글 포함)을 삭제하시겠습니까?')) return;
     setDeletingPostId(postId);
     try {
       const res = await fetch(`${RTDB_BASE}/board/posts/${encodeURIComponent(postId)}.json`, {
@@ -293,6 +316,29 @@ export default function AdminPage() {
       });
       if (res.ok) {
         setPosts((prev) => prev.filter((p) => p.id !== postId));
+      }
+    } finally {
+      setDeletingPostId(null);
+    }
+  };
+
+  const handleDeleteReply = async (postId: string, replyId: string) => {
+    if (!window.confirm('이 댓글을 삭제하시겠습니까?')) return;
+    const key = `${postId}/${replyId}`;
+    setDeletingPostId(key);
+    try {
+      const res = await fetch(
+        `${RTDB_BASE}/board/posts/${encodeURIComponent(postId)}/replies/${encodeURIComponent(replyId)}.json`,
+        { method: 'DELETE' }
+      );
+      if (res.ok) {
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.id === postId
+              ? { ...p, replies: p.replies.filter((r) => r.id !== replyId) }
+              : p
+          )
+        );
       }
     } finally {
       setDeletingPostId(null);
@@ -481,12 +527,14 @@ export default function AdminPage() {
           </div>
 
           <div className="adm-kpi">
-            <div className="adm-kpi-l">등록 사건 / 게시판</div>
+            <div className="adm-kpi-l">등록 사건 / 유출 제보</div>
             <div className="adm-kpi-v mono">
               {rawIncidents.length}
               <small>건</small>
             </div>
-            <div className="adm-kpi-s">자유게시판 글 {posts.length}건</div>
+            <div className="adm-kpi-s">
+              유출 제보 {posts.length}건 · 댓글 {posts.reduce((s, p) => s + p.replies.length, 0)}개
+            </div>
           </div>
         </section>
 
@@ -652,14 +700,16 @@ export default function AdminPage() {
 
             <div className="adm-ev-card">
               <div className="adm-ev-top">
-                <span className="adm-ev-l">자유게시판 열기</span>
-                <Icon name="chat-square-text" size={14} />
+                <span className="adm-ev-l">유출 제보 열기</span>
+                <Icon name="megaphone" size={14} />
               </div>
               <div className="adm-ev-v mono">
                 {(activeEvents['board:open'] ?? 0).toLocaleString()}
                 <small>회</small>
               </div>
-              <div className="adm-ev-s">누적 등록 글 {posts.length}건</div>
+              <div className="adm-ev-s">
+                제보 {activeEvents['board:post'] ?? 0}건 · 댓글 {activeEvents['board:reply'] ?? 0}건 (기간 내)
+              </div>
             </div>
           </div>
         </section>
@@ -714,32 +764,62 @@ export default function AdminPage() {
         {/* Board Moderation */}
         <section className="adm-panel">
           <div className="adm-panel-head">
-            <h2>자유게시판 최근 글 관리 ({posts.length})</h2>
-            <span>스팸·부적절 글 즉시 삭제 가능</span>
+            <h2>
+              유출 제보 글·댓글 관리 ({posts.length}건 · 댓글{' '}
+              {posts.reduce((s, p) => s + p.replies.length, 0)})
+            </h2>
+            <span>스팸·부적절 글 및 댓글 즉시 삭제 가능</span>
           </div>
           {posts.length === 0 ? (
-            <div className="adm-empty">등록된 게시글이 없습니다.</div>
+            <div className="adm-empty">등록된 유출 제보가 없습니다.</div>
           ) : (
             <div className="adm-board-list">
               {posts.map((p) => (
-                <div key={p.id} className="adm-board-row">
-                  <div className="adm-board-main">
-                    <div className="adm-board-meta">
-                      <strong>{p.nickname}</strong>
-                      <span className="mono">{formatKstTime(p.createdAt)}</span>
-                      <span>♥ {p.likes}</span>
+                <div key={p.id} className="adm-board-item">
+                  <div className="adm-board-row">
+                    <div className="adm-board-main">
+                      <div className="adm-board-meta">
+                        <strong>{p.nickname}</strong>
+                        <span className="mono">{formatKstTime(p.createdAt)}</span>
+                        <span>♥ {p.likes}</span>
+                        <span>댓글 {p.replies.length}</span>
+                      </div>
+                      <p>{p.text}</p>
                     </div>
-                    <p>{p.text}</p>
+                    <button
+                      type="button"
+                      className="adm-del-btn"
+                      disabled={deletingPostId === p.id}
+                      onClick={() => handleDeletePost(p.id)}
+                    >
+                      <Icon name="trash3" size={13} />
+                      삭제
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="adm-del-btn"
-                    disabled={deletingPostId === p.id}
-                    onClick={() => handleDeletePost(p.id)}
-                  >
-                    <Icon name="trash3" size={13} />
-                    삭제
-                  </button>
+                  {p.replies.length > 0 && (
+                    <div className="adm-board-replies">
+                      {p.replies.map((r) => (
+                        <div key={r.id} className="adm-board-reply-row">
+                          <div className="adm-board-main">
+                            <div className="adm-board-meta">
+                              <Icon name="arrow-return-right" size={11} />
+                              <strong>{r.nickname}</strong>
+                              <span className="mono">{formatKstTime(r.createdAt)}</span>
+                            </div>
+                            <p>{r.text}</p>
+                          </div>
+                          <button
+                            type="button"
+                            className="adm-del-btn is-sm"
+                            disabled={deletingPostId === `${p.id}/${r.id}`}
+                            onClick={() => handleDeleteReply(p.id, r.id)}
+                          >
+                            삭제
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

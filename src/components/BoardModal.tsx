@@ -1,15 +1,36 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Icon } from './Icon';
-import { trackEvent } from '../utils/analytics';
+import { trackEvent, trackRtdbEvents } from '../utils/analytics';
 
 const BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
+const NOTIFY_URL =
+  'https://asia-northeast3-gen-lang-client-0000786340.cloudfunctions.net/todayLeakedNotify';
+
+function notifyDiscord(payload: { type: 'post' | 'reply'; postId: string; replyId?: string }) {
+  fetch(NOTIFY_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    keepalive: true,
+  }).catch(() => {
+    // ignore notification network errors
+  });
+}
 
 const NICK_KEY = 'today-leaked:board:nickname';
 const TOKENS_KEY = 'today-leaked:board:tokens';
 const LIKES_KEY = 'today-leaked:board:likes';
 const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
 const AVATAR_COLORS = ['#d9261c', '#0b7a6c', '#2563eb', '#c25e00', '#7c3aed', '#334155'];
+
+export interface BoardReply {
+  id: string;
+  nickname: string;
+  text: string;
+  createdAt: number;
+  tokenHash: string;
+}
 
 export interface BoardPost {
   id: string;
@@ -18,6 +39,7 @@ export interface BoardPost {
   createdAt: number;
   likes: number;
   tokenHash: string;
+  replies: BoardReply[];
 }
 
 interface BoardModalProps {
@@ -61,6 +83,12 @@ function loadArr(key: string): string[] {
   }
 }
 
+function makeToken(): string {
+  return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID().slice(0, 16)
+    : `t${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   const [posts, setPosts] = useState<BoardPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,6 +97,11 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   const [submitting, setSubmitting] = useState(false);
   const [myTokens, setMyTokens] = useState<Record<string, string>>(() => loadMap(TOKENS_KEY));
   const [likedIds, setLikedIds] = useState<string[]>(() => loadArr(LIKES_KEY));
+
+  // 1-depth reply state (only top-level posts can receive replies)
+  const [openReplyPostId, setOpenReplyPostId] = useState<string | null>(null);
+  const [replyTextMap, setReplyTextMap] = useState<Record<string, string>>({});
+  const [submittingReplyId, setSubmittingReplyId] = useState<string | null>(null);
 
   const fetchPosts = useCallback(async () => {
     try {
@@ -83,7 +116,23 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       const list: BoardPost[] = Object.entries(data)
         .filter(([, v]) => v && typeof v === 'object')
         .map(([id, v]) => {
-          const row = v as Partial<BoardPost>;
+          const row = v as Partial<BoardPost> & { replies?: Record<string, Partial<BoardReply>> };
+          const rawReplies: Record<string, Partial<BoardReply>> =
+            row.replies && typeof row.replies === 'object' ? row.replies : {};
+          const replies: BoardReply[] = Object.entries(rawReplies)
+            .filter(([, rv]) => rv && typeof rv === 'object')
+            .map(([rid, rv]) => {
+              const r = rv as Partial<BoardReply>;
+              return {
+                id: rid,
+                nickname: r.nickname || '익명',
+                text: r.text || '',
+                createdAt: typeof r.createdAt === 'number' ? r.createdAt : 0,
+                tokenHash: r.tokenHash || '',
+              };
+            })
+            .sort((a, b) => a.createdAt - b.createdAt);
+
           return {
             id,
             nickname: row.nickname || '익명',
@@ -91,6 +140,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             createdAt: typeof row.createdAt === 'number' ? row.createdAt : 0,
             likes: typeof row.likes === 'number' ? row.likes : 0,
             tokenHash: row.tokenHash || '',
+            replies,
           };
         })
         .sort((a, b) => b.createdAt - a.createdAt);
@@ -123,10 +173,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       localStorage.setItem(NICK_KEY, nickname.trim().slice(0, 24));
     }
 
-    const token =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID().slice(0, 16)
-        : `t${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
+    const token = makeToken();
 
     setSubmitting(true);
     try {
@@ -147,14 +194,59 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         const nextTokens = { ...myTokens, [created.name]: token };
         setMyTokens(nextTokens);
         localStorage.setItem(TOKENS_KEY, JSON.stringify(nextTokens));
+        notifyDiscord({ type: 'post', postId: created.name });
       }
       setText('');
       trackEvent('board_post', { has_nickname: Boolean(nickname.trim()) });
+      trackRtdbEvents(['board:post']);
       await fetchPosts();
     } catch {
-      alert('글 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      alert('제보 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleSubmitReply = async (e: React.FormEvent, postId: string) => {
+    e.preventDefault();
+    const trimmed = (replyTextMap[postId] || '').trim();
+    if (!trimmed || submittingReplyId) return;
+
+    const finalNick = nickname.trim().slice(0, 24) || '익명';
+    if (nickname.trim()) {
+      localStorage.setItem(NICK_KEY, nickname.trim().slice(0, 24));
+    }
+
+    const token = makeToken();
+    setSubmittingReplyId(postId);
+    try {
+      const res = await fetch(`${BOARD_BASE}/${encodeURIComponent(postId)}/replies.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nickname: finalNick,
+          text: trimmed.slice(0, 300),
+          createdAt: Date.now(),
+          tokenHash: token,
+        }),
+      });
+      if (!res.ok) throw new Error('reply failed');
+      const created = await res.json();
+      if (created?.name) {
+        const tokenKey = `${postId}/${created.name}`;
+        const nextTokens = { ...myTokens, [tokenKey]: token };
+        setMyTokens(nextTokens);
+        localStorage.setItem(TOKENS_KEY, JSON.stringify(nextTokens));
+        notifyDiscord({ type: 'reply', postId, replyId: created.name });
+      }
+      setReplyTextMap((prev) => ({ ...prev, [postId]: '' }));
+      trackEvent('board_reply', { post_id: postId });
+      trackRtdbEvents(['board:reply']);
+      await fetchPosts();
+    } catch {
+      alert('댓글 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      setSubmittingReplyId(null);
     }
   };
 
@@ -181,7 +273,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   };
 
   const handleDelete = async (post: BoardPost) => {
-    if (!window.confirm('작성한 글을 삭제하시겠습니까?')) return;
+    if (!window.confirm('작성한 제보를 삭제하시겠습니까?')) return;
     try {
       const res = await fetch(`${BOARD_BASE}/${encodeURIComponent(post.id)}.json`, {
         method: 'DELETE',
@@ -201,6 +293,30 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     }
   };
 
+  const handleDeleteReply = async (postId: string, reply: BoardReply) => {
+    if (!window.confirm('작성한 댓글을 삭제하시겠습니까?')) return;
+    try {
+      const res = await fetch(
+        `${BOARD_BASE}/${encodeURIComponent(postId)}/replies/${encodeURIComponent(reply.id)}.json`,
+        { method: 'DELETE' }
+      );
+      if (!res.ok) throw new Error('delete reply failed');
+      const nextTokens = { ...myTokens };
+      delete nextTokens[`${postId}/${reply.id}`];
+      setMyTokens(nextTokens);
+      localStorage.setItem(TOKENS_KEY, JSON.stringify(nextTokens));
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === postId
+            ? { ...p, replies: p.replies.filter((r) => r.id !== reply.id) }
+            : p
+        )
+      );
+    } catch {
+      alert('댓글 삭제에 실패했습니다.');
+    }
+  };
+
   if (!open) return null;
 
   return (
@@ -209,14 +325,14 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="유출 제보·자유 게시판"
+      aria-label="유출 제보"
     >
       <div className="board-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="board-header">
           <div className="board-title-group">
-            <Icon name="chat-square-text" size={18} style={{ color: '#d9261c' }} />
+            <Icon name="megaphone" size={18} style={{ color: '#ef4444' }} />
             <div>
-              <h2>유출 제보 · 자유 게시판</h2>
+              <h2>유출 제보</h2>
               <p>빠진 유출 사건 제보나 피해 경험, 대응 팁을 자유롭게 남겨주세요.</p>
             </div>
           </div>
@@ -224,7 +340,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             type="button"
             className="board-close"
             onClick={onClose}
-            aria-label="게시판 닫기"
+            aria-label="유출 제보 닫기"
           >
             <Icon name="x-lg" size={20} />
           </button>
@@ -259,17 +375,17 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
               disabled={submitting || !text.trim()}
             >
               <Icon name="send" size={14} />
-              {submitting ? '등록 중' : '등록'}
+              {submitting ? '등록 중' : '제보'}
             </button>
           </div>
         </form>
 
         <div className="board-list">
           {loading ? (
-            <div className="board-empty">게시글을 불러오는 중...</div>
+            <div className="board-empty">제보를 불러오는 중...</div>
           ) : posts.length === 0 ? (
             <div className="board-empty">
-              아직 글이 없습니다. 첫 번째 제보나 소감을 남겨보세요!
+              아직 등록된 제보가 없습니다. 첫 번째 유출 제보를 남겨보세요!
             </div>
           ) : (
             posts.map((post) => {
@@ -277,6 +393,8 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                 Boolean(myTokens[post.id]) && myTokens[post.id] === post.tokenHash;
               const isLiked = likedIds.includes(post.id);
               const initial = post.nickname.slice(0, 1);
+              const isReplyOpen = openReplyPostId === post.id;
+              const replyDraft = replyTextMap[post.id] || '';
 
               return (
                 <article key={post.id} className="board-item">
@@ -292,6 +410,18 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                     <div className="board-item-actions">
                       <button
                         type="button"
+                        className={`board-reply-toggle ${isReplyOpen ? 'active' : ''}`}
+                        onClick={() =>
+                          setOpenReplyPostId(isReplyOpen ? null : post.id)
+                        }
+                        aria-expanded={isReplyOpen}
+                        aria-label="댓글 달기"
+                      >
+                        <Icon name="chat-dots" size={12} />
+                        <span>{post.replies.length > 0 ? post.replies.length : '댓글'}</span>
+                      </button>
+                      <button
+                        type="button"
                         className={`board-like-btn ${isLiked ? 'liked' : ''}`}
                         onClick={() => handleLike(post)}
                         aria-label="공감"
@@ -305,7 +435,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                           className="board-del-btn"
                           onClick={() => handleDelete(post)}
                           aria-label="삭제"
-                          title="내 글 삭제"
+                          title="내 제보 삭제"
                         >
                           <Icon name="trash3" size={13} />
                         </button>
@@ -313,6 +443,67 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                     </div>
                   </div>
                   <p className="board-item-text">{post.text}</p>
+
+                  {/* 1-depth replies list (no nested replies) */}
+                  {(post.replies.length > 0 || isReplyOpen) && (
+                    <div className="board-replies">
+                      {post.replies.map((reply) => {
+                        const isMyReply =
+                          Boolean(myTokens[`${post.id}/${reply.id}`]) &&
+                          myTokens[`${post.id}/${reply.id}`] === reply.tokenHash;
+                        return (
+                          <div key={reply.id} className="board-reply-item">
+                            <div className="board-reply-head">
+                              <Icon name="arrow-return-right" size={11} className="board-reply-ico" />
+                              <strong className="board-reply-author">{reply.nickname}</strong>
+                              <span className="board-time">{formatKoreanTime(reply.createdAt)}</span>
+                              {isMyReply && (
+                                <button
+                                  type="button"
+                                  className="board-reply-del"
+                                  onClick={() => handleDeleteReply(post.id, reply)}
+                                  aria-label="댓글 삭제"
+                                  title="내 댓글 삭제"
+                                >
+                                  <Icon name="trash3" size={11} />
+                                </button>
+                              )}
+                            </div>
+                            <p className="board-reply-text">{reply.text}</p>
+                          </div>
+                        );
+                      })}
+
+                      {isReplyOpen && (
+                        <form
+                          className="board-reply-form"
+                          onSubmit={(e) => handleSubmitReply(e, post.id)}
+                        >
+                          <input
+                            type="text"
+                            className="board-reply-input"
+                            value={replyDraft}
+                            onChange={(e) =>
+                              setReplyTextMap((prev) => ({
+                                ...prev,
+                                [post.id]: e.target.value,
+                              }))
+                            }
+                            placeholder={`${nickname.trim() || '익명'}(으)로 댓글 남기기 (최대 300자)`}
+                            maxLength={300}
+                            autoFocus
+                          />
+                          <button
+                            type="submit"
+                            className="board-reply-submit"
+                            disabled={submittingReplyId === post.id || !replyDraft.trim()}
+                          >
+                            {submittingReplyId === post.id ? '...' : '등록'}
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  )}
                 </article>
               );
             })
