@@ -206,26 +206,28 @@ export default function App() {
   }, []);
 
   const { heroIncidents, heroWindowLabel } = useMemo(() => {
-    const pickTop2 = (list: BreachIncident[]) =>
-      [...list].sort(
-        (a, b) =>
-          scoreHeroIncident(b) - scoreHeroIncident(a) ||
-          b.announcedDate.localeCompare(a.announcedDate)
-      ).slice(0, 2);
+    const pickTop3 = (list: BreachIncident[]) =>
+      [...list]
+        .sort(
+          (a, b) =>
+            scoreHeroIncident(b) - scoreHeroIncident(a) ||
+            b.announcedDate.localeCompare(a.announcedDate)
+        )
+        .slice(0, 3);
 
     const last3d = INCIDENTS.filter((i) => getDaysSince(i.announcedDate) <= 3);
-    if (last3d.length >= 2) {
-      return { heroIncidents: pickTop2(last3d), heroWindowLabel: '최근 3일 주요 속보 TOP 2' };
+    if (last3d.length >= 3) {
+      return { heroIncidents: pickTop3(last3d), heroWindowLabel: '최근 3일 주요 속보 TOP 3' };
     }
     const last7d = INCIDENTS.filter((i) => getDaysSince(i.announcedDate) <= 7);
-    if (last7d.length >= 2) {
-      return { heroIncidents: pickTop2(last7d), heroWindowLabel: '최근 7일 주요 속보 TOP 2' };
+    if (last7d.length >= 3) {
+      return { heroIncidents: pickTop3(last7d), heroWindowLabel: '최근 7일 주요 속보 TOP 3' };
     }
     return {
-      heroIncidents: pickTop2(
-        [...INCIDENTS].sort((a, b) => b.announcedDate.localeCompare(a.announcedDate)).slice(0, 10)
+      heroIncidents: pickTop3(
+        [...INCIDENTS].sort((a, b) => b.announcedDate.localeCompare(a.announcedDate)).slice(0, 12)
       ),
-      heroWindowLabel: '최신 주요 속보 TOP 2',
+      heroWindowLabel: '최신 주요 속보 TOP 3',
     };
   }, []);
 
@@ -329,18 +331,23 @@ export default function App() {
         {/* Clean 1-line Header */}
         <header className="nr-header">
           <div className="nr-brand">
-            <h1 className="nr-brand-title">
-              오늘도 털렸어<span className="qmark">?</span>
-            </h1>
+            <div className="nr-brand-row">
+              <h1 className="nr-brand-title">
+                오늘도 털렸어<span className="qmark">?</span>
+              </h1>
+              {visits && (
+                <div className="visit-counter" title="오늘 순방문자 / 누적 방문자">
+                  <Icon name="people" size={12} />
+                  <span className="visit-label">오늘</span>
+                  <span className="visit-today mono">{visits.today.toLocaleString()}</span>
+                  <span className="visit-sep">/</span>
+                  <span className="visit-total mono">{visits.total.toLocaleString()}</span>
+                </div>
+              )}
+            </div>
             <p className="nr-brand-sub">
               <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
               마지막 공지 <strong className="mono">{daysSinceLatest === 0 ? '오늘' : `D+${daysSinceLatest}`}</strong>
-              {visits && (
-                <>
-                  {' · '}방문 <span className="mono">{visits.total.toLocaleString()}</span>
-                  <span className="hide-sm"> (오늘 {visits.today.toLocaleString()})</span>
-                </>
-              )}
             </p>
           </div>
 
@@ -384,7 +391,7 @@ export default function App() {
           </div>
         </header>
 
-        {/* Hero Bento: Left = Recent 3d Top 2 BREAKING | Right = 3 KPIs + Spike Chart */}
+        {/* Hero Bento: Left = Recent 3d Top 3 BREAKING | Right = 3 KPIs + Spike Chart */}
         <section className="hero-bento" aria-label="최근 3일 주요 유출 속보 및 통계 요약">
           <div className="breaking-card">
             <span className="breaking-wm" aria-hidden="true">
@@ -395,58 +402,51 @@ export default function App() {
               {heroWindowLabel}
             </div>
             <div className="breaking-slots">
-              {heroIncidents.map((item, idx) => (
-                <div key={item.id} className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}>
-                  <div className="bslot-top">
-                    <div className="bslot-title-wrap">
-                      <span className="bslot-rank mono">0{idx + 1}</span>
-                      <h2 className="bslot-co">{item.service}</h2>
-                      <span className="bslot-date mono">
-                        {item.announcedDate.slice(5).replace('-', '.')}
-                      </span>
+              {heroIncidents.map((item, idx) => {
+                const displayName = shortName(item.service).split(' · ')[0];
+                const compactItems = item.leakedItems.slice(0, 2).join(' · ');
+                const compactScale =
+                  typeof item.affectedCount === 'number' && item.affectedCount >= 10000
+                    ? `${(item.affectedCount / 10000).toFixed(1).replace(/\.0$/, '')}만 명`
+                    : typeof item.affectedCount === 'number'
+                    ? `${item.affectedCount.toLocaleString()}명`
+                    : item.riskTags[0] || '유출 확인';
+
+                return (
+                  <a
+                    key={item.id}
+                    href={item.officialCheckUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}
+                    onClick={() =>
+                      trackEvent('click_official_check', {
+                        incident_id: item.id,
+                        service: item.service,
+                        link_type: item.linkType,
+                        placement: `hero_${idx + 1}`,
+                      })
+                    }
+                  >
+                    <span className="bslot-rank mono">{idx + 1}</span>
+                    <div className="bslot-main">
+                      <div className="bslot-co-row">
+                        <h2 className="bslot-co">{displayName}</h2>
+                        <span className="bslot-scale">{compactScale}</span>
+                      </div>
+                      <div className="bslot-meta">
+                        <span className="mono">{item.announcedDate.slice(5).replace('-', '.')}</span>
+                        <span>·</span>
+                        <span className="bslot-items">{compactItems}</span>
+                      </div>
                     </div>
-                    <div className="bslot-scale">{item.affectedLabel}</div>
-                  </div>
-                  <p className="bslot-desc">{item.summary}</p>
-                  <div className="bslot-cta">
-                    <a
-                      href={item.officialCheckUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`bslot-btn-primary ${idx === 1 ? 'is-second' : ''}`}
-                      onClick={() =>
-                        trackEvent('click_official_check', {
-                          incident_id: item.id,
-                          service: item.service,
-                          link_type: item.linkType,
-                          placement: `hero_${idx + 1}`,
-                        })
-                      }
-                    >
-                      내 정보 확인하기
-                      <Icon name="arrow-right" size={13} />
-                    </a>
-                    {item.articleUrl && (
-                      <a
-                        href={item.articleUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bslot-btn-ghost"
-                        onClick={() =>
-                          trackEvent('click_article', {
-                            incident_id: item.id,
-                            service: item.service,
-                            source: item.articleSource,
-                            placement: `hero_${idx + 1}`,
-                          })
-                        }
-                      >
-                        기사
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
+                    <span className={`bslot-go ${idx === 0 ? 'is-hot' : ''}`}>
+                      확인
+                      <Icon name="arrow-right" size={12} />
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
 
