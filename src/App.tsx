@@ -7,7 +7,7 @@ import { IncidentCard } from './components/IncidentCard';
 import { InstallPrompt } from './components/InstallPrompt';
 import { BoardModal } from './components/BoardModal';
 import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
-import { trackEvent } from './utils/analytics';
+import { trackEvent, trackRtdbEvents } from './utils/analytics';
 
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])];
 
@@ -127,6 +127,7 @@ export default function App() {
   }, []);
 
   const handleKakaoShare = async (placement: 'header' | 'dock') => {
+    trackRtdbEvents(['share:click', `share:${placement}`]);
     const shareUrl = 'https://today-leaked.web.app/?utm_source=kakao&utm_medium=share';
     const shareText = `오늘도 털렸어? — 2025~2026 국내 개인정보 유출 리포트 (${INCIDENTS.length}건)\n내가 쓰는 곳 털렸는지 공식 링크로 바로 확인해 보세요.`;
     if (typeof navigator.share === 'function') {
@@ -137,6 +138,7 @@ export default function App() {
           url: shareUrl,
         });
         trackEvent('share_click', { method: 'native_share', placement });
+        trackRtdbEvents(['share:native_done']);
         return;
       } catch (err) {
         if ((err as Error)?.name === 'AbortError') return;
@@ -145,6 +147,7 @@ export default function App() {
     try {
       await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
       trackEvent('share_click', { method: 'clipboard', placement });
+      trackRtdbEvents(['share:clipboard']);
       setShareToast('링크가 복사되었습니다! 카톡 채팅방에 붙여넣기 하세요.');
     } catch {
       setShareToast('주소창 링크를 복사해 카톡에 공유해 주세요.');
@@ -155,6 +158,7 @@ export default function App() {
   const openBoard = (placement: 'header' | 'dock') => {
     setShowBoard(true);
     trackEvent('board_open', { placement });
+    trackRtdbEvents(['board:open']);
   };
 
   const focusSearch = () => {
@@ -168,6 +172,7 @@ export default function App() {
   const openInstall = (placement: 'header' | 'dock') => {
     setInstallTrigger((n) => n + 1);
     trackEvent('pwa_download_click', { placement });
+    trackRtdbEvents(['install:click', `install:${placement}`]);
   };
 
   const dateField: 'occurredDate' | 'announcedDate' =
@@ -419,14 +424,15 @@ export default function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}
-                    onClick={() =>
+                    onClick={() => {
                       trackEvent('click_official_check', {
                         incident_id: item.id,
                         service: item.service,
                         link_type: item.linkType,
                         placement: `hero_${idx + 1}`,
-                      })
-                    }
+                      });
+                      trackRtdbEvents(['official:click', 'official:hero']);
+                    }}
                   >
                     <span className="bslot-rank mono">{idx + 1}</span>
                     <div className="bslot-main">

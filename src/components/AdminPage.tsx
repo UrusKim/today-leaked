@@ -16,6 +16,7 @@ interface DayStat {
   newVisitors: number;
   returningVisitors: number;
   sources: Record<string, number>;
+  events: Record<string, number>;
 }
 
 interface BoardPost {
@@ -153,12 +154,14 @@ export default function AdminPage() {
         fetch(`${RTDB_BASE}/visits/totals/count.json`),
         fetch(`${RTDB_BASE}/board/posts.json`),
         ...dates.map(async (d) => {
-          const [vRes, sRes] = await Promise.all([
+          const [vRes, sRes, eRes] = await Promise.all([
             fetch(`${RTDB_BASE}/visits/days/${d}.json?shallow=true`),
             fetch(`${RTDB_BASE}/visits/sources/${d}.json`),
+            fetch(`${RTDB_BASE}/events/${d}.json`),
           ]);
           const vObj = vRes.ok ? await vRes.json() : null;
           const sObj = sRes.ok ? await sRes.json() : null;
+          const eObj = eRes.ok ? await eRes.json() : null;
           const ids = vObj && typeof vObj === 'object' ? Object.keys(vObj) : [];
           const sources: Record<string, number> = {};
           if (sObj && typeof sObj === 'object') {
@@ -166,7 +169,13 @@ export default function AdminPage() {
               if (typeof v === 'number') sources[k] = v;
             }
           }
-          return { date: d, ids, sources };
+          const events: Record<string, number> = {};
+          if (eObj && typeof eObj === 'object') {
+            for (const [k, v] of Object.entries(eObj)) {
+              if (typeof v === 'number') events[k] = v;
+            }
+          }
+          return { date: d, ids, sources, events };
         }),
       ]);
 
@@ -176,7 +185,7 @@ export default function AdminPage() {
       // Compute new vs returning per day + global retention
       const seenBefore = new Set<string>();
       const dayVisitCounts = new Map<string, number>();
-      const computed: DayStat[] = dayResults.map(({ date, ids, sources }) => {
+      const computed: DayStat[] = dayResults.map(({ date, ids, sources, events }) => {
         let retCount = 0;
         for (const id of ids) {
           if (seenBefore.has(id)) retCount++;
@@ -189,6 +198,7 @@ export default function AdminPage() {
           newVisitors: ids.length - retCount,
           returningVisitors: retCount,
           sources,
+          events,
         };
       });
 
@@ -305,6 +315,18 @@ export default function AdminPage() {
     const entries = Object.entries(agg).sort((a, b) => b[1] - a[1]);
     const total = entries.reduce((sum, [, v]) => sum + v, 0);
     return { entries, total };
+  }, [dayStats, selectedDate]);
+
+  const activeEvents = useMemo(() => {
+    const agg: Record<string, number> = {};
+    const targetDays =
+      selectedDate === 'ALL' ? dayStats : dayStats.filter((d) => d.date === selectedDate);
+    for (const d of targetDays) {
+      for (const [k, v] of Object.entries(d.events)) {
+        agg[k] = (agg[k] || 0) + v;
+      }
+    }
+    return agg;
   }, [dayStats, selectedDate]);
 
   const maxDayVisitors = useMemo(
@@ -547,6 +569,101 @@ export default function AdminPage() {
           </div>
         </section>
 
+        {/* Click & Action Tracking Panel */}
+        <section className="adm-panel" style={{ marginBottom: 14 }}>
+          <div className="adm-panel-head">
+            <h2>
+              주요 클릭·액션 통계{' '}
+              <span className="adm-scope mono">
+                {selectedDate === 'ALL' ? '기간 전체' : selectedDate}
+              </span>
+            </h2>
+            <span>실시간 RTDB 이벤트 집계</span>
+          </div>
+          <div className="adm-ev-grid">
+            <div className="adm-ev-card is-kakao">
+              <div className="adm-ev-top">
+                <span className="adm-ev-l">카톡 공유 클릭</span>
+                <Icon name="chat-fill" size={14} />
+              </div>
+              <div className="adm-ev-v mono">
+                {(activeEvents['share:click'] ?? 0).toLocaleString()}
+                <small>회</small>
+              </div>
+              <div className="adm-ev-s">
+                헤더 {activeEvents['share:header'] ?? 0} · 하단독 {activeEvents['share:dock'] ?? 0}
+                {' · '}완료 {(activeEvents['share:native_done'] ?? 0) + (activeEvents['share:clipboard'] ?? 0)}
+                {' '}(공유 {activeEvents['share:native_done'] ?? 0} / 복사 {activeEvents['share:clipboard'] ?? 0})
+              </div>
+            </div>
+
+            <div className="adm-ev-card is-red">
+              <div className="adm-ev-top">
+                <span className="adm-ev-l">공식 조회·공지 클릭</span>
+                <Icon name="box-arrow-up-right" size={13} />
+              </div>
+              <div className="adm-ev-v mono">
+                {(activeEvents['official:click'] ?? 0).toLocaleString()}
+                <small>회</small>
+              </div>
+              <div className="adm-ev-s">
+                속보 TOP3 {activeEvents['official:hero'] ?? 0} · 목록 카드 {activeEvents['official:card'] ?? 0}
+              </div>
+            </div>
+
+            <div className="adm-ev-card">
+              <div className="adm-ev-top">
+                <span className="adm-ev-l">앱 설치 클릭</span>
+                <Icon name="download" size={14} />
+              </div>
+              <div className="adm-ev-v mono">
+                {(activeEvents['install:click'] ?? 0).toLocaleString()}
+                <small>회</small>
+              </div>
+              <div className="adm-ev-s">
+                헤더 {activeEvents['install:header'] ?? 0} · 하단독 {activeEvents['install:dock'] ?? 0}
+                {' · '}설치수락 {activeEvents['install:accepted'] ?? 0}
+              </div>
+            </div>
+
+            <div className="adm-ev-card">
+              <div className="adm-ev-top">
+                <span className="adm-ev-l">기사 원문 클릭</span>
+                <Icon name="newspaper" size={14} />
+              </div>
+              <div className="adm-ev-v mono">
+                {(activeEvents['article:click'] ?? 0).toLocaleString()}
+                <small>회</small>
+              </div>
+              <div className="adm-ev-s">사건 카드 내 언론사 기사 이동</div>
+            </div>
+
+            <div className="adm-ev-card">
+              <div className="adm-ev-top">
+                <span className="adm-ev-l">사건 상세 펼치기</span>
+                <Icon name="chevron-down" size={14} />
+              </div>
+              <div className="adm-ev-v mono">
+                {(activeEvents['card:expand'] ?? 0).toLocaleString()}
+                <small>회</small>
+              </div>
+              <div className="adm-ev-s">타임라인 행 클릭해서 상세 조회</div>
+            </div>
+
+            <div className="adm-ev-card">
+              <div className="adm-ev-top">
+                <span className="adm-ev-l">자유게시판 열기</span>
+                <Icon name="chat-square-text" size={14} />
+              </div>
+              <div className="adm-ev-v mono">
+                {(activeEvents['board:open'] ?? 0).toLocaleString()}
+                <small>회</small>
+              </div>
+              <div className="adm-ev-s">누적 등록 글 {posts.length}건</div>
+            </div>
+          </div>
+        </section>
+
         {/* Daily Table */}
         <section className="adm-panel" style={{ marginBottom: 14 }}>
           <div className="adm-panel-head">
@@ -561,6 +678,8 @@ export default function AdminPage() {
                   <th>방문자</th>
                   <th>신규</th>
                   <th>재방문</th>
+                  <th>카톡공유</th>
+                  <th>공식조회</th>
                   <th>주요 유입처</th>
                 </tr>
               </thead>
@@ -581,6 +700,8 @@ export default function AdminPage() {
                       <td className="mono"><strong>{d.visitors}</strong></td>
                       <td className="mono">{d.newVisitors}</td>
                       <td className="mono">{d.returningVisitors}</td>
+                      <td className="mono">{d.events['share:click'] ?? 0}</td>
+                      <td className="mono">{d.events['official:click'] ?? 0}</td>
                       <td className="adm-td-src">{topSrc || '—'}</td>
                     </tr>
                   );

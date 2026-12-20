@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Icon } from './Icon';
 import { BreachIncident } from '../types';
-import { trackEvent } from '../utils/analytics';
+import { trackEvent, trackRtdbEvents } from '../utils/analytics';
 
 interface IncidentCardProps {
   incident: BreachIncident;
@@ -75,7 +75,10 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
   const toggle = () => {
     const next = !expanded;
     setExpanded(next);
-    if (next) trackEvent('card_expand', { incident_id: incident.id });
+    if (next) {
+      trackEvent('card_expand', { incident_id: incident.id });
+      trackRtdbEvents(['card:expand']);
+    }
   };
 
   return (
@@ -146,13 +149,14 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
               rel="noopener noreferrer"
               className={`nr-cta ${cta.primary ? 'is-primary' : 'is-ghost'}`}
               title={incident.officialCheckLabel}
-              onClick={() =>
+              onClick={() => {
                 trackEvent('click_official_check', {
                   incident_id: incident.id,
                   service: incident.service,
                   link_type: incident.linkType,
-                })
-              }
+                });
+                trackRtdbEvents(['official:click', 'official:card']);
+              }}
             >
               {cta.label}
               <Icon name="arrow-right" size={13} />
@@ -164,13 +168,14 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
                 rel="noopener noreferrer"
                 className="nr-cta is-ghost"
                 title={`${incident.articleSource} · ${incident.articleTitle}`}
-                onClick={() =>
+                onClick={() => {
                   trackEvent('click_article', {
                     incident_id: incident.id,
                     service: incident.service,
                     source: incident.articleSource,
-                  })
-                }
+                  });
+                  trackRtdbEvents(['article:click']);
+                }}
               >
                 <Icon name="newspaper" size={12} />
                 {incident.articleSource || '기사 원문'}

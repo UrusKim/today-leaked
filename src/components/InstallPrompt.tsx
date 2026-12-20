@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
+import { trackEvent, trackRtdbEvents } from '../utils/analytics';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -109,6 +110,8 @@ export function InstallPrompt({
         if (choice.outcome === 'accepted') {
           setShowBanner(false);
           localStorage.setItem(DISMISS_KEY, '1');
+          trackEvent('pwa_install_accepted');
+          trackRtdbEvents(['install:accepted']);
         }
       } finally {
         window.__pwaDeferredPrompt = null;
