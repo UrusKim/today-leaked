@@ -24,14 +24,14 @@
     ],
     "cause": "홈페이지 외부 해킹 공격",
     "summary": "서울대학교가 주관하는 영어능력시험 텝스(TEPS) 홈페이지가 12월 14~16일 외부 공격을 받아 회원의 아이디·성명·생년월일·휴대전화번호 등이 유출되었습니다. 홈페이지를 일시 폐쇄하고 KISA에 신고했습니다.",
-    "officialCheckUrl": "https://www.teps.or.kr",
-    "officialCheckLabel": "텝스 공식 홈페이지",
+    "officialCheckUrl": "https://blog.naver.com/tofkks",
+    "officialCheckLabel": "서울대 TEPS관리위원회 공식 블로그 긴급 공지",
     "linkType": "notice",
     "checkStatus": "notice",
     "checkGuide": "텝스 공식 홈페이지 및 공식 블로그 긴급 안내·개별 통지 확인",
     "articleTitle": "서울대 텝스 홈페이지 해킹으로 회원 개인정보 유출…긴급 폐쇄",
     "articleSource": "보안뉴스",
-    "articleUrl": "https://www.boannews.com",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=148111",
     "actionTips": [
       "텝스 시험 접수·성적 확인을 사칭한 문자나 이메일 링크를 누르지 마세요.",
       "동일 아이디·비밀번호를 쓰는 다른 교육·채용 사이트 비밀번호를 변경하세요."
@@ -65,7 +65,7 @@
     "checkGuide": "H1클럽 공식 홈페이지 공지사항 및 개별 안내 확인",
     "articleTitle": "호반 H1클럽 홈페이지 불법 접근으로 일부 회원 개인정보 유출",
     "articleSource": "전자신문",
-    "articleUrl": "https://www.etnews.com",
+    "articleUrl": "https://www.etnews.com/20261219000064",
     "actionTips": [
       "골프장 예약·회원권 사칭 문자 및 스미싱 링크를 주의하세요."
     ]
@@ -93,14 +93,14 @@
     ],
     "cause": "게임 운영관리 서버 외부 불법 접근 정황",
     "summary": "웹젠 ‘뮤 모나크’ 운영관리 서버에서 외부 불법 접근 정황이 확인되어 12월 18일 사과문을 공지했습니다. 전화번호·이메일·결제수단은 제외되었으나 계정번호·접속 및 구매 내역 유출 가능성이 있습니다.",
-    "officialCheckUrl": "https://www.webzen.co.kr",
-    "officialCheckLabel": "웹젠 공식 사이트",
+    "officialCheckUrl": "https://mumonarch.webzen.co.kr/board/538/detail/453109",
+    "officialCheckLabel": "웹젠 뮤 모나크 공식 유출 공지 원문",
     "linkType": "notice",
     "checkStatus": "notice",
     "checkGuide": "뮤 모나크 공식 커뮤니티 및 웹젠 공지사항 확인",
     "articleTitle": "웹젠 ‘뮤 모나크’ 운영관리 서버 해킹 의심…고객 개인정보 유출 가능성",
-    "articleSource": "데일리시큐",
-    "articleUrl": "https://www.dailysecu.com",
+    "articleSource": "웹젠 공식 공지",
+    "articleUrl": "https://mumonarch.webzen.co.kr/board/538/detail/453109",
     "actionTips": [
       "게임 운영자·보상 지급을 사칭한 피싱 링크나 계정 정보 요구에 응하지 마세요.",
       "웹젠 계정 비밀번호 변경 및 2단계 인증을 활성화하세요."
@@ -131,18 +131,19 @@
     ],
     "cause": "외부 해킹 공격으로 홈페이지 회원 DB 유출",
     "summary": "포스코이앤씨 아파트 브랜드 ‘더샵’ 공식 홈페이지가 외부 해킹을 당해 회원의 ID·이름·생년월일·휴대전화번호·암호화된 비밀번호 등 5종이 유출되었습니다. KISA 신고 후 특별 고객센터를 운영 중입니다.",
-    "officialCheckUrl": "https://www.thesharp.co.kr",
-    "officialCheckLabel": "더샵 공식 홈페이지",
+    "officialCheckUrl": "https://www.thesharp.co.kr/customer/notice",
+    "officialCheckLabel": "더샵 개인정보 유출사고 공식 안내",
     "linkType": "notice",
     "checkStatus": "notice",
     "checkGuide": "더샵 공식 홈페이지 공지사항 및 개별 통지 문자·이메일 확인",
     "articleTitle": "포스코이앤씨 ‘더샵’ 홈페이지 해킹으로 회원 개인정보 5종 유출",
-    "articleSource": "보안뉴스",
-    "articleUrl": "https://www.boannews.com",
+    "articleSource": "포스코이앤씨 더샵",
+    "articleUrl": "https://www.thesharp.co.kr/customer/notice",
     "actionTips": [
       "더샵 홈페이지와 동일한 비밀번호를 사용하는 다른 사이트 비밀번호를 변경하세요.",
       "분양·입주·사전점검 안내를 사칭한 피싱 링크를 주의하세요."
-    ]
+    ],
+    "hotline": "1588-3633"
   },
   {
     "id": "kwater-2026-12",
@@ -171,14 +172,14 @@
     ],
     "cause": "전산시스템(전자조달·인사·지방상수도) 외부 해킹 및 비정상 접근",
     "summary": "한국수자원공사(K-water) 전자조달시스템 고객 7,173명, 내부 임직원 8,429명 등 1만 5,602명의 개인정보 유출이 확인되었으며 지방상수도 고객 1,000명도 추가 유출 정황이 포착되었습니다.",
-    "officialCheckUrl": "https://www.kwater.or.kr",
-    "officialCheckLabel": "한국수자원공사 공식 사이트",
+    "officialCheckUrl": "https://www.kwater.or.kr/news/repoView.do?brdId=KO26&s_mid=36&seq=141297",
+    "officialCheckLabel": "한국수자원공사 공식 유출 사과·공지 원문",
     "linkType": "notice",
     "checkStatus": "notice",
     "checkGuide": "한국수자원공사(kwater.or.kr) 공식 사과문 및 개별 유출 통지 확인",
     "articleTitle": "한국수자원공사, 1만 5,602명 개인정보 유출 확인…상수도 고객 1,000명도 유출 정황",
-    "articleSource": "데일리시큐",
-    "articleUrl": "https://www.dailysecu.com",
+    "articleSource": "한국수자원공사",
+    "articleUrl": "https://www.kwater.or.kr/news/repoView.do?brdId=KO26&s_mid=36&seq=141297",
     "actionTips": [
       "전자조달 이용 기업 및 상수도 고객은 요금·계약 사칭 문자 및 메일을 주의하세요.",
       "주민등록번호 유출 통지를 받았다면 엠세이퍼 명의도용 방지 서비스를 설정하세요."
@@ -212,14 +213,14 @@
     ],
     "cause": "구형 API(API 1.0) 인증키 탈취를 통한 주문정보 무단 다운로드",
     "summary": "다우기술이 운영하는 쇼핑몰 통합관리 솔루션 사방넷에서 구형 API 인증키가 탈취되어 연계 쇼핑몰 소비자의 성명·전화번호·주소·송장번호·결제금액 등 주문정보 10종이 유출되었습니다.",
-    "officialCheckUrl": "https://www.sabangnet.co.kr",
-    "officialCheckLabel": "사방넷 공식 사이트",
-    "linkType": "notice",
+    "officialCheckUrl": "https://www.sabangnet.co.kr/customer/notice",
+    "officialCheckLabel": "사방넷 공식 공지사항 게시판",
+    "linkType": "board",
     "checkStatus": "notice",
     "checkGuide": "사방넷 공식 공지 및 최근 이용한 온라인 쇼핑몰의 개별 유출 통지 확인",
     "articleTitle": "다우기술 ‘사방넷’서 개인정보 유출…API 인증키 탈취당해",
-    "articleSource": "조선비즈",
-    "articleUrl": "https://biz.chosun.com",
+    "articleSource": "알파경제",
+    "articleUrl": "https://www.alphabiz.co.kr/news/articleView.html?idxno=204577",
     "actionTips": [
       "최근 주문한 상품명·송장번호를 언급하며 배송지 수정이나 환불을 유도하는 스미싱 문자를 절대 클릭하지 마세요.",
       "쇼핑몰 셀러라면 사방넷 구형 API 키를 즉시 폐기·재발급하세요."
@@ -249,14 +250,14 @@
     ],
     "cause": "모바일 앱·내부 시스템 해킹 추가 조사 확인",
     "summary": "11월 말 전자결재시스템 해킹 이후 추가 조사 과정에서 고객 성명·ID는 물론 계좌번호와 4자리 통장 비밀번호까지 유출되었을 가능성이 확인되어 12월 18일 긴급 공지했습니다.",
-    "officialCheckUrl": "https://www.sangsanginplus.com",
-    "officialCheckLabel": "상상인플러스저축은행 공식 사이트",
-    "linkType": "notice",
+    "officialCheckUrl": "https://sangsanginplussb.ibs.fsb.or.kr/UifNoti0100.act",
+    "officialCheckLabel": "상상인플러스저축은행 공식 공지사항 게시판",
+    "linkType": "board",
     "checkStatus": "notice",
     "checkGuide": "상상인플러스저축은행 공식 홈페이지 공지 및 개별 통지 확인 후 즉시 비밀번호 변경",
     "articleTitle": "상상인플러스저축은행, 고객 개인신용정보 유출…통장 비밀번호까지 노출 우려",
     "articleSource": "보안뉴스",
-    "articleUrl": "https://www.boannews.com",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=148100",
     "actionTips": [
       "상상인플러스저축은행 계좌 비밀번호와 다른 은행에서 같은 4자리 비밀번호를 즉시 변경하세요.",
       "어카운트인포에서 내 명의 계좌 개설·출금 내역을 점검하고 비대면 계좌개설 안심차단을 설정하세요."
@@ -290,7 +291,7 @@
     "checkGuide": "행정안전부 공식 안내 및 실험실 참여자 개별 통지 확인",
     "articleTitle": "행안부 ‘AI 정부 실험실’ 공공 깃랩 해킹…개발 과제·개인정보 유출 확인",
     "articleSource": "디지털데일리",
-    "articleUrl": "https://www.ddaily.co.kr",
+    "articleUrl": "https://www.ddaily.co.kr/page/view/2026121815383968574",
     "actionTips": [
       "공공 깃랩에 등록했던 API 토큰·비밀번호·SSH 키가 있다면 즉시 폐기하고 재발급하세요."
     ]
@@ -316,14 +317,14 @@
     ],
     "cause": "인터넷뱅킹 부가서비스 비정상 조회 침해",
     "summary": "SC제일은행 인터넷뱅킹 부가서비스에서 비정상 조회가 발생해 고객 236명의 인터넷뱅킹 이용자 번호와 입출금 계좌번호 등 개인신용정보가 유출되었습니다.",
-    "officialCheckUrl": "https://www.standardchartered.co.kr",
-    "officialCheckLabel": "SC제일은행 공식 사이트",
-    "linkType": "notice",
+    "officialCheckUrl": "https://www.standardchartered.co.kr/np/kr/cm/cc/NoticeList.jsp",
+    "officialCheckLabel": "SC제일은행 공식 공지사항 게시판",
+    "linkType": "board",
     "checkStatus": "notice",
     "checkGuide": "SC제일은행 공식 안내 및 개별 통지 수신 여부 확인",
     "articleTitle": "SC제일은행 인터넷뱅킹 부가서비스 비정상 조회로 236명 계좌번호 유출",
-    "articleSource": "연합뉴스",
-    "articleUrl": "https://www.yna.co.kr",
+    "articleSource": "한겨레",
+    "articleUrl": "https://www.hani.co.kr/arti/economy/finance/1292459.html",
     "actionTips": [
       "SC제일은행 계좌 입출금 알림을 켜두고 의심스러운 이체·인증 요청이 없는지 확인하세요.",
       "은행 직원을 사칭해 계좌번호를 불러주며 보안카드·OTP 번호를 요구하면 100% 보이스피싱입니다."
@@ -352,17 +353,18 @@
     ],
     "cause": "외부 제휴서비스 신청 페이지 해킹 공격",
     "summary": "우리은행 외부 제휴서비스 신청 시스템이 해킹 공격을 받아 직원 1만 3,437명과 제휴서비스 신청인 738명 등 총 1만 4,175명의 성명·ID·전화번호·이메일이 유출되었습니다. 주민번호·금융정보는 제외되었습니다.",
-    "officialCheckUrl": "https://www.wooribank.com",
-    "officialCheckLabel": "우리은행 공식 사이트",
-    "linkType": "notice",
-    "checkStatus": "notice",
-    "checkGuide": "우리은행 공식 홈페이지 공지사항 및 개별 통지 여부 확인",
+    "officialCheckUrl": "https://spot.wooribank.com/pot/Dream?withyou=CQSCT0136",
+    "officialCheckLabel": "우리은행 개인정보 유출 여부 조회 페이지",
+    "linkType": "lookup",
+    "checkStatus": "active",
+    "checkGuide": "우리은행 공식 ‘개인정보 유출 여부 조회’ 페이지에서 아이디·연락처 인증으로 대상 여부 직접 확인",
     "articleTitle": "우리은행·SC제일은행도 뚫렸다…개인정보 1만4천건 유출",
-    "articleSource": "연합뉴스",
-    "articleUrl": "https://www.yna.co.kr",
+    "articleSource": "한겨레",
+    "articleUrl": "https://www.hani.co.kr/arti/economy/finance/1292459.html",
     "actionTips": [
       "우리은행 제휴서비스·대출·보안점검을 사칭한 전화나 문자 링크를 누르지 마세요."
-    ]
+    ],
+    "hotline": "1599-3000"
   },
   {
     "id": "getsmart-2026-12",
@@ -392,8 +394,8 @@
     "checkStatus": "notice",
     "checkGuide": "소속 기업 교육 담당자 안내 및 플랫폼 공지사항 확인",
     "articleTitle": "또 발생한 공급망 사고…기업교육 플랫폼 ‘겟스마트’ 개인정보 유출",
-    "articleSource": "보안뉴스",
-    "articleUrl": "https://www.boannews.com",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210290",
     "actionTips": [
       "기업 법정의무교육·이수 확인을 사칭한 피싱 이메일을 주의하고 2단계 인증을 재등록하세요."
     ]
@@ -489,14 +491,14 @@
     ],
     "cause": "운영대행사 시스템 비정상 접근(AI 기반 공격 추정)",
     "summary": "대전 지역화폐 온통대전 운영 시스템에서 12월 12일 비정상 접근이 감지되어 1만 2,259건의 카드정보 유출 가능성이 제기되었습니다. 외부 반출 흔적은 없으나 카드번호·유효기간 동시 노출 위험 328명에게 재발급을 안내했습니다.",
-    "officialCheckUrl": "https://www.daejeon.go.kr",
-    "officialCheckLabel": "대전광역시 공식 사이트",
-    "linkType": "notice",
+    "officialCheckUrl": "https://www.daejeon.go.kr/drh/board/boardNormalList.do?boardId=normal_0189&menuSeq=1632",
+    "officialCheckLabel": "대전광역시 공식 공지·보도 게시판",
+    "linkType": "board",
     "checkStatus": "notice",
     "checkGuide": "온통대전 앱 공지 및 대전시·카드사 개별 재발급 안내 문자 확인",
     "articleTitle": "대전시 온통대전 개인정보 유출 가능성…카드정보 1만 2천여 건 점검",
-    "articleSource": "매일경제",
-    "articleUrl": "https://www.mk.co.kr",
+    "articleSource": "타임뉴스",
+    "articleUrl": "https://www.timenews.co.kr/article/1795136",
     "actionTips": [
       "온통대전 카드 재발급 안내를 받은 경우 즉시 카드를 교체하고 해외결제 차단 기능을 켜세요."
     ]
@@ -531,8 +533,8 @@
     "checkStatus": "notice",
     "checkGuide": "인천국제공항보안 사내 공지 및 개별 통지 안내 확인",
     "articleTitle": "인천공항 자회사 2곳 랜섬웨어 감염…임직원 개인정보 유출 가능성",
-    "articleSource": "연합뉴스",
-    "articleUrl": "https://www.yna.co.kr",
+    "articleSource": "연합뉴스TV",
+    "articleUrl": "https://www.yonhapnewstv.co.kr/news/AKR20261215210232Dj0",
     "actionTips": [
       "전·현직 임직원은 주민등록번호 노출 가능성에 대비해 엠세이퍼 명의도용 방지를 설정하세요."
     ]
@@ -772,14 +774,14 @@
     ],
     "cause": "골프장 경기 진행·업무 서버 외부 비정상 접근",
     "summary": "골프존그룹 계열사 골프존클라우드 업무 서버에 외부 비정상 접근이 발생해 제휴 골프장 이용 고객의 이름·휴대전화번호·이용 일시·동반자 정보·스코어 등이 유출되었을 가능성이 공지되었습니다. 비밀번호·결제정보는 제외되었습니다.",
-    "officialCheckUrl": "https://www.golfzon.com",
-    "officialCheckLabel": "골프존 공식 사이트",
-    "linkType": "notice",
+    "officialCheckUrl": "https://www.golfzon.com/customer/notice",
+    "officialCheckLabel": "골프존 공식 고객센터·공지사항",
+    "linkType": "board",
     "checkStatus": "notice",
     "checkGuide": "골프존클라우드·이용 골프장 공지 및 개별 통지 확인",
     "articleTitle": "골프존클라우드, 개인정보 유출 가능성…이름·연락처·동반자 등",
     "articleSource": "전자신문",
-    "articleUrl": "https://www.etnews.com",
+    "articleUrl": "https://www.etnews.com/20261217000509",
     "actionTips": [
       "골프장 예약 확인·동반자 지인을 사칭한 스미싱 문자나 카톡 링크를 주의하세요."
     ]
@@ -889,14 +891,14 @@
     ],
     "cause": "관리자 기능 보안 취약점 악용 불법 접근",
     "summary": "소개팅 앱 아만다가 관리자 기능 취약점 해킹으로 회원 계정·셀카 사진·채팅 및 만남 기록이 유출되었으며, 회원이 스마트폰 주소록에 저장해 둔 비회원 지인의 전화번호와 이름까지 유출된 사실이 추가 확인되었습니다.",
-    "officialCheckUrl": "https://www.amanda.co.kr",
-    "officialCheckLabel": "아만다 공식 사이트",
+    "officialCheckUrl": "https://amanda.co.kr/notice/breach-20261201.html",
+    "officialCheckLabel": "아만다 개인정보 유출 공식 공지 원문",
     "linkType": "notice",
     "checkStatus": "notice",
     "checkGuide": "아만다 앱·공식 홈페이지 유출 공지 및 개별 통지 확인",
     "articleTitle": "소개팅 앱 아만다, 가입한 적 없는 비회원 개인정보까지 유출 확인",
-    "articleSource": "데일리시큐",
-    "articleUrl": "https://www.dailysecu.com",
+    "articleSource": "아만다 공식 공지",
+    "articleUrl": "https://amanda.co.kr/notice/breach-20261201.html",
     "actionTips": [
       "유출된 사진·채팅 내역을 빌미로 한 협박·몸캠피싱·지인 사칭 연락 시 절대 송금하지 말고 경찰청(112)에 즉시 신고하세요.",
       "동일 비밀번호를 쓰는 다른 SNS·이메일 비밀번호를 즉시 변경하세요."
@@ -1414,14 +1416,14 @@
     ],
     "cause": "외부 해킹 및 DB 암호화(랜섬웨어 추정)",
     "summary": "상가·점포 매매 플랫폼 점포라인이 외부 침입(랜섬웨어 추정)을 당해 일반 회원의 이름·아이디·암호화 비밀번호·연락처와 공인중개사 사무소명·사업자등록번호 등의 유출 가능성이 공지되었습니다.",
-    "officialCheckUrl": "https://www.jumpoline.com",
-    "officialCheckLabel": "점포라인 공식 사이트",
-    "linkType": "notice",
+    "officialCheckUrl": "https://www.jumpoline.com/customer/noticeList.aspx",
+    "officialCheckLabel": "점포라인 공식 공지사항 게시판",
+    "linkType": "board",
     "checkStatus": "notice",
     "checkGuide": "점포라인 공식 홈페이지 공지사항 및 개별 통지 확인",
     "articleTitle": "점포라인 랜섬웨어 공격 추정, 회원·공인중개사 개인정보 유출 가능성",
     "articleSource": "데일리시큐",
-    "articleUrl": "https://www.dailysecu.com",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210126",
     "actionTips": [
       "점포라인과 같은 비밀번호를 쓰는 계정의 비밀번호를 변경하고, 상가 매물·권리금 사칭 연락을 주의하세요."
     ]
@@ -1569,8 +1571,8 @@
     "checkStatus": "notice",
     "checkGuide": "DHL코리아 사내 공지 및 개인정보 유출 통지 메일 확인",
     "articleTitle": "DHL코리아 임직원 개인정보 잇단 유출…최소 1천31명",
-    "articleSource": "연합뉴스",
-    "articleUrl": "https://www.yna.co.kr",
+    "articleSource": "파이낸셜포스트",
+    "articleUrl": "https://www.financialpost.co.kr/news/articleView.html?idxno=305241",
     "actionTips": [
       "임직원 사칭 피싱 메일 및 사내 계정 탈취 시도에 주의하세요."
     ]
