@@ -1,5 +1,88 @@
 [
   {
+    "id": "junohair-2026-12",
+    "company": "준오뷰티",
+    "service": "준오헤어 (공식 홈페이지)",
+    "occurredDate": "2026-12-16",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-16 발생 / 12-20 공지·보도",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": null,
+    "affectedLabel": "홈페이지 회원·주문·문의 고객 (규모 비공개)",
+    "leakedItems": [
+      "이름·로그인 아이디(ID)",
+      "휴대전화번호·전화번호·이메일",
+      "생년월일·성별",
+      "배송지 주소·수령인 정보",
+      "주문내역·결제수단·송장번호",
+      "고객문의 제목·내용·매장명"
+    ],
+    "riskTags": [
+      "연락처·주소",
+      "상담·이력서"
+    ],
+    "cause": "공식 홈페이지 외부 불법 접근(해킹)",
+    "summary": "대형 미용실 프랜차이즈 준오헤어 운영사 준오뷰티의 공식 홈페이지에 12월 16일 외부 불법 접근이 발생해 고객 이름·아이디·연락처·이메일·생년월일과 함께 상품 주문 고객의 배송지 주소·주문내역·결제수단·문의내용 등이 유출되었습니다. 주민등록번호·신용카드 정보와 모바일 '준오앱'은 제외되었으며 홈페이지를 임시 사과·안내 페이지로 전환했습니다.",
+    "officialCheckUrl": "https://www.junohair.com/",
+    "officialCheckLabel": "준오헤어 공식 개인정보 유출 안내 및 사과문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "준오헤어 공식 홈페이지 긴급 유출 안내문 및 고객센터(070-5217-1732) 확인",
+    "hotline": "070-5217-1732",
+    "articleTitle": "준오헤어, 고객 개인정보 유출…이름·연락처·주소 등 포함",
+    "articleSource": "연합뉴스",
+    "articleUrl": "https://www.yna.co.kr/view/AKR20261220033200030",
+    "actionTips": [
+      "준오헤어 선불금·예약·상품 배송·환불을 사칭한 전화·문자·이메일 링크를 절대 클릭하지 마세요.",
+      "준오헤어 홈페이지와 동일한 아이디·비밀번호를 사용하는 다른 사이트의 비밀번호를 변경하세요."
+    ]
+  },
+  {
+    "id": "nonunbub-2026-12",
+    "company": "바바그라운드",
+    "service": "노는법 (로컬 여행 플랫폼)",
+    "occurredDate": "2026-12-16",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-16~17 발생·12-17 인지 / 12-19 공지·12-20 보도",
+    "category": "커머스·유통",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "회원·예약자 (규모 비공개, 일부 주민번호 포함)",
+    "leakedItems": [
+      "주민등록번호(2025년 4~9월 일부 여행자보험 예약)",
+      "본인확인값(CI·DI)",
+      "이름·생년월일·성별·주소",
+      "이메일·휴대전화번호·닉네임",
+      "예약·결제 내역·일부 환불계좌",
+      "예약 참가자 성명·연락처·생년월일"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "CI·인증키",
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "외부 공격자의 관리자 계정 탈취 및 운영 서버 무단 조회",
+    "summary": "로컬 여행 서비스 '노는법' 운영사 바바그라운드에서 12월 16~17일 관리자 계정이 탈취돼 운영 서버 내 회원 기본정보와 CI·DI, 예약·결제 내역, 일부 환불계좌가 유출되었습니다. 특히 2025년 4~9월 일부 예약 건의 여행자보험 가입용 주민등록번호도 포함되어 명의도용 방지 조치가 필요합니다.",
+    "officialCheckUrl": "https://nonunbub.com/notice/privacy-incident-2026-12",
+    "officialCheckLabel": "노는법 공식 개인정보 유출 공지 및 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "노는법 공식 유출 공지 원문 및 문자·이메일 개별 통지, 고객센터(02-3661-0116) 확인",
+    "hotline": "02-3661-0116",
+    "articleTitle": "노는법 운영사 바바그라운드, 관리자 계정 탈취로 개인정보 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42369",
+    "actionTips": [
+      "2025년 4~9월 여행자보험 예약자는 주민등록번호 유출 가능성에 대비해 엠세이퍼(명의도용방지)와 여신거래 안심차단을 설정하세요.",
+      "환불계좌·예약내역을 악용한 여행 환불·재결제 사칭 문자 및 이메일 링크를 주의하세요."
+    ]
+  },
+  {
     "id": "kedglobal-2026-12",
     "company": "한국경제신문",
     "service": "한국경제 KED Global (영문 플랫폼)",
@@ -35,6 +118,304 @@
     "actionTips": [
       "회사명·직책·자산군 정보를 악용한 임직원 사칭 이메일(스피어피싱)과 첨부파일을 각별히 주의하세요.",
       "KED Global과 동일한 이메일·비밀번호를 쓰는 외부 서비스 비밀번호를 변경하세요."
+    ]
+  },
+  {
+    "id": "khnp-2026-12",
+    "company": "한국수력원자력",
+    "service": "한국수력원자력 (유자격공급자관리시스템)",
+    "occurredDate": "2026-12-12",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-12 발생·12-17 인지 / 12-20 보도",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": 16993,
+    "affectedLabel": "1만 6,993명 (전·현직 임직원·퇴직자)",
+    "leakedItems": [
+      "이름",
+      "사번",
+      "소속 부서",
+      "과거 내선번호"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "인터넷망 유자격공급자관리시스템 인증 취약점 외부 해킹",
+    "summary": "한국수력원자력(한수원) 인터넷망 내 '유자격공급자관리시스템'이 외부 해커의 인증 취약점 공격을 받아 전·현직 임직원 및 퇴직자 1만 6,993명의 이름·사번·소속 부서·과거 내선번호가 유출되었습니다. 원전 제어망과 내부 업무망은 물리적으로 분리되어 피해가 없는 것으로 확인되었으며 공격 IP 차단 및 관계기관 신고를 완료했습니다.",
+    "officialCheckUrl": "https://www.khnp.co.kr/main/selectBbsNttList.do?bbsNo=67&key=2288",
+    "officialCheckLabel": "한국수력원자력 공식 공지사항 게시판",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "한국수력원자력 공식 공지사항 및 전·현직 임직원 대상 개별 통지 안내 확인",
+    "articleTitle": "한수원 임직원·퇴직자 1.7만명 개인정보 유출…\"원전 제어망은 이상無\"",
+    "articleSource": "뉴시스",
+    "articleUrl": "https://www.newsis.com/view/NISX20261220_0003916546",
+    "actionTips": [
+      "사번·부서·내선번호를 악용한 한수원 사내 공지·인사팀 사칭 스피어피싱 이메일과 문자를 주의하세요.",
+      "퇴직자·임직원 대상 출처 불명의 첨부파일 실행이나 인증번호 요구에 응하지 마세요."
+    ]
+  },
+  {
+    "id": "shinhwaworld-2026-12",
+    "company": "람정제주개발",
+    "service": "제주신화월드 (예약시스템)",
+    "occurredDate": "2026-12-12",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-12~13 발생 추정·12-13 인지 / 12-20 공지·보도",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": null,
+    "affectedLabel": "일부 예약 고객 (규모 비공개)",
+    "leakedItems": [
+      "성명",
+      "성별",
+      "이메일 주소",
+      "휴대전화번호",
+      "멤버십 번호",
+      "예약 내역"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "예약시스템 외부 비인가 접근",
+    "summary": "제주신화월드 예약시스템에 12월 12~13일 외부 비인가 접근이 발생해 일부 고객의 성명·이메일·휴대전화번호·멤버십 번호·예약 내역 등이 유출되었을 가능성이 확인되었습니다. 공식 홈페이지에는 사전 결제 기능이 없으며 모든 결제는 호텔 현장에서 이뤄지므로 예약 정보를 악용한 외부 링크 결제 사칭에 각별한 주의가 필요합니다.",
+    "officialCheckUrl": "https://www.shinhwaworld.com/channel-notice.htm?lang=kr",
+    "officialCheckLabel": "제주신화월드 공식 공지사항 게시판",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "제주신화월드 공식 공지사항 및 고객지원 창구(1670-8800 / reservations@shinhwaworld.com) 확인",
+    "hotline": "1670-8800",
+    "articleTitle": "제주신화월드, 예약 비인가 접근으로 개인정보 유출 가능성",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42370",
+    "actionTips": [
+      "정확한 예약 내역이 적혀 있더라도 이메일·문자·메신저로 사전 결제나 예약 유지용 외부 결제 링크를 요구하면 100% 피싱이므로 절대 응하지 마세요.",
+      "이미 외부 링크에 카드·계좌정보를 입력했다면 즉시 카드사·은행에 분실·정지 신고하세요."
+    ]
+  },
+  {
+    "id": "nimblebites-superb-2026-12",
+    "company": "님블바이츠",
+    "service": "님블바이츠 · 슈퍼비 (Super-B)",
+    "occurredDate": "2026-12-12",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-12~16 발생 / 12-17~18 공지·12-20 보도",
+    "category": "통신·플랫폼",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "12월 16일까지 계정 생성 전체 이용자 (규모 비공개)",
+    "leakedItems": [
+      "스팀·에픽게임즈 계정 고유번호·표시 이름",
+      "게임 닉네임·접속 IP·접속 일시",
+      "암호화폐 지갑 주소",
+      "게임 내 채팅 내용",
+      "주문번호·PG 이용자 번호·결제 내역"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "게임 서버 외부 기능 호출 취약점 해킹",
+    "summary": "국내 게임 개발사 님블바이츠가 운영하는 게임 '슈퍼비(Super-B)' 서버가 12월 12~16일 외부 공격을 받아 12월 16일까지 계정을 생성한 이용자들의 플랫폼 계정 식별값·접속 IP와 함께 암호화폐 지갑 주소·게임 내 채팅 내용·결제 내역이 유출되었습니다. 비밀번호와 카드·계좌정보는 서버에 저장하지 않아 제외되었습니다.",
+    "officialCheckUrl": "https://super-b.io/html/SuperB_Notice_20261217.html",
+    "officialCheckLabel": "슈퍼비 공식 개인정보 유출 안내 및 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "슈퍼비 공식 개인정보 유출 공지 원문 및 스팀·게임 내 공지 확인",
+    "articleTitle": "님블바이츠 ‘슈퍼비’ 게임 서버 해킹…암호화폐 지갑 주소·채팅·결제정보 유출",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210376",
+    "actionTips": [
+      "연동된 암호화폐 지갑의 시드 구문(복구 문구)·개인키를 요구하거나 출처 불명의 서명 요청·에어드롭 피싱에 절대 응하지 마세요.",
+      "스팀·에픽게임즈 계정의 2단계 인증(2FA)을 활성화하세요."
+    ]
+  },
+  {
+    "id": "mediage-2026-12",
+    "company": "메디에이지",
+    "service": "메디에이지 (검진예약·건강문진)",
+    "occurredDate": "2026-12-09",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-09~15 발생·12-16 인지 / 12-18 공지·12-20 보도",
+    "category": "통신·플랫폼",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": 1,
+    "affectedLabel": "1건 확인 (추가 영향 조사 중)",
+    "leakedItems": [
+      "성명·휴대전화번호·생년월일·성별·이메일",
+      "등록번호·검진일시·검진항목",
+      "건강 문진 정보(과거병력·가족력·복용약물·흡연/음주·현재 증상)",
+      "문진 동의 여부·식별번호"
+    ],
+    "riskTags": [
+      "상담·이력서",
+      "연락처·주소"
+    ],
+    "cause": "외부 비인가자의 인증정보 악용 및 검진·문진 조회 무단 접근",
+    "summary": "헬스케어 기업 메디에이지의 검진 예약 및 문진 조회 기능에 12월 9~15일 외부 비인가 접근이 발생해 이용자 인적·검진예약 정보와 과거병력·가족력·복용약물 등 민감 건강문진 정보가 유출되었습니다. 현재까지 1건이 확인되었으며 추가 영향 여부를 조사 중입니다.",
+    "officialCheckUrl": "https://mediage.co.kr/news/",
+    "officialCheckLabel": "메디에이지 공식 뉴스룸·공지사항",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "메디에이지 공식 홈페이지 유출 안내 팝업·공지 및 헬스케어사업팀(070-4947-6303) 확인",
+    "hotline": "070-4947-6303",
+    "articleTitle": "메디에이지, 외부 비인가 접근으로 건강정보 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42368",
+    "actionTips": [
+      "건강검진 결과 안내나 병원·보험사를 사칭해 개인정보·결제를 유도하는 문자·전화에 주의하세요.",
+      "의심스러운 검진 안내 연락을 받으면 반드시 메디에이지 공식 고객센터(070-4947-6303)로 확인하세요."
+    ]
+  },
+  {
+    "id": "fanbox-2026-12",
+    "company": "팬박스",
+    "service": "팬박스 (크리에이터·팬 커머스)",
+    "occurredDate": "2026-12-03",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-03 발생 / 12-17 공지·12-20 보도",
+    "category": "커머스·유통",
+    "severity": "critical",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "12월 3일 이전 가입 회원 전원·판매자·일부 수령인",
+    "leakedItems": [
+      "아이디·이름·닉네임·암호화 비밀번호(일부)",
+      "전화번호·이메일·주소·구매금액·포인트",
+      "주문자·수령인 배송지·결제내역·요청사항",
+      "판매자 사업자등록번호·계좌번호(일부 마스킹)·정산정보",
+      "관리자 계정 평문 비밀번호"
+    ],
+    "riskTags": [
+      "비밀번호",
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "모바일 상품 검색 기능 취약점 악용 및 관리자 계정 도용",
+    "summary": "크리에이터·팬 소통 및 상품 거래 플랫폼 팬박스(fanbox.kr)에서 12월 3일 모바일 상품 검색 취약점 악용과 관리자 계정 도용으로 12월 3일 이전 가입 회원 전원과 판매자·일부 비회원 주문 수령인의 개인정보가 유출되었습니다. 특히 관리자 계정의 암호화되지 않은 평문 비밀번호까지 노출된 것으로 확인되었습니다.",
+    "officialCheckUrl": "https://fanbox.kr/m/customercenter/cscenter_notice.asp",
+    "officialCheckLabel": "팬박스 공식 고객센터 공지사항 (유출 안내 전문)",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "팬박스 공식 공지사항(‘[공지] 팬박스 개인정보 유출 안내 및 사과의 말씀’) 확인",
+    "articleTitle": "팬박스 해킹…기존 회원 전원 개인정보 유출 대상, 관리자 평문 비밀번호까지 노출",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210378",
+    "actionTips": [
+      "팬박스와 동일한 아이디·비밀번호를 사용하는 다른 쇼핑몰·SNS 비밀번호를 즉시 변경하세요.",
+      "주문 배송·정산·환불이나 크리에이터 굿즈 발송을 사칭한 문자·이메일 스미싱에 주의하세요."
+    ]
+  },
+  {
+    "id": "nhncloud-2026-12",
+    "company": "NHN클라우드",
+    "service": "NHN클라우드 (클라우드 인프라·고객사 연쇄)",
+    "occurredDate": "2026-11-29",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-11-29 침입 / 12-06 최초 공지·12-19 정정(유출 확인)",
+    "category": "솔루션·공급망",
+    "severity": "critical",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": null,
+    "affectedLabel": "일부 고객사 개인정보 유출 확인 (조사 중)",
+    "leakedItems": [
+      "일부 클라우드 인증정보",
+      "일부 고객사 처리 개인정보 (고객사별 개별 통지)"
+    ],
+    "riskTags": [
+      "CI·인증키",
+      "연락처·주소"
+    ],
+    "cause": "외부 비인가 접근·인증정보 노출 및 악성 스크립트 실행",
+    "summary": "NHN클라우드가 11월 29일 발생한 침해사고 공지를 12월 19일 정정하며 당초 '유출 미확인' 입장에서 '일부 고객사가 처리하던 개인정보의 실제 유출 확인'으로 변경했습니다. 광주·판교 리전 등 침해 여파로 복수 고객사의 연쇄 피해 조사가 진행 중입니다.",
+    "officialCheckUrl": "https://www.nhncloud.com/kr/support/notice/10363",
+    "officialCheckLabel": "NHN클라우드 공식 보안 침해사고 정정 공지 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "NHN클라우드 공식 고객지원 공지 원문 및 이용 중인 각 고객사(서비스) 개별 통지 확인",
+    "articleTitle": "NHN클라우드, 해킹 사고 공지 정정…GPU 취약점 내용 삭제·고객사 개인정보 유출 확인",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210377",
+    "actionTips": [
+      "NHN클라우드 이용 기업·개발자는 API 키, 액세스 토큰, DB 접속 자격증명을 전면 재발급하고 접근 로그를 점검하세요.",
+      "NHN클라우드 이용 서비스로부터 개별 유출 통지를 받은 경우 해당 서비스 비밀번호를 즉시 변경하세요."
+    ]
+  },
+  {
+    "id": "taling-2026-12",
+    "company": "탈잉",
+    "service": "탈잉 (온라인 교육 플랫폼)",
+    "occurredDate": "2026-11-27",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-11-27~30 발생 / 12-10~11 공지·12-20 보도",
+    "category": "교육·채용",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": 101,
+    "affectedLabel": "회원 101명 (믹스패널 해킹 여파)",
+    "leakedItems": [
+      "이름·이메일·휴대전화번호",
+      "생년월일·성별",
+      "회사명·회원번호",
+      "접속 지역·운영체제·최종 로그인 정보"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부 데이터 분석 서비스 '믹스패널(Mixpanel)' 침해 여파",
+    "summary": "온라인 교육 플랫폼 탈잉(Taling)이 외부 데이터 분석 서비스 믹스패널(Mixpanel)의 보안 침해 사고 여파로 회원 101명의 이름·이메일·휴대전화번호·생년월일·회사명 등이 유출되었다고 공지했습니다. 비밀번호·결제정보·주소는 포함되지 않았습니다.",
+    "officialCheckUrl": "https://taling.oopy.io/43241f37-bd7f-800c-ab86-e931fb502a05",
+    "officialCheckLabel": "탈잉 공식 개인정보 유출 사고 안내 및 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "탈잉 공식 공지 원문 및 피해 회원 개별 이메일 안내 확인",
+    "articleTitle": "탈잉, 외부 서비스 해킹으로 회원 101명 개인정보 유출",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210375",
+    "actionTips": [
+      "탈잉 강의 환불·쿠폰·수강 안내를 사칭한 스미싱 문자와 피싱 이메일에 주의하세요."
+    ]
+  },
+  {
+    "id": "inswave-2026-12",
+    "company": "인스웨이브",
+    "service": "인스웨이브 기술지원 사이트 (W-Tech)",
+    "occurredDate": "2026-11-10",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-11-10 발생·12-16 확인 / 12-18 공지·12-20 보도",
+    "category": "솔루션·공급망",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "문의 게시판 작성자 (규모 비공개)",
+    "leakedItems": [
+      "작성자 이름",
+      "계정 아이디(이메일 주소)",
+      "문의 글 제목",
+      "글 등록일"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "기술지원 사이트 로그인 기능 취약점 악용",
+    "summary": "기업용 소프트웨어 기업 인스웨이브의 기술지원 사이트(W-Tech)에서 11월 10일 로그인 기능 취약점을 악용한 외부 접근이 발생해 문의 게시판 작성자의 이름·계정 아이디(이메일)·글 제목·등록일 등 4개 항목이 유출되었습니다. 취약점 수정 및 침입 경로 차단을 완료했습니다.",
+    "officialCheckUrl": "https://wtech.inswave.kr/cm/html/privacyNotice20261218.html",
+    "officialCheckLabel": "인스웨이브 공식 개인정보 유출 사과 및 안내 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "인스웨이브 W-Tech 공식 유출 안내 원문 및 12월 18일 발송 개별 이메일 확인",
+    "hotline": "1522-1421",
+    "articleTitle": "인스웨이브, 기술지원 사이트 유출···이름·아이디 등 4종",
+    "articleSource": "내외경제TV",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4029397",
+    "actionTips": [
+      "인스웨이브 기술지원 담당자나 보안 패치를 사칭한 피싱 이메일 및 악성 첨부파일 실행을 주의하세요."
     ]
   },
   {
@@ -267,6 +648,40 @@
     ]
   },
   {
+    "id": "mjh-2026-12",
+    "company": "명지병원",
+    "service": "명지병원 (모바일 환자 프로그램)",
+    "occurredDate": "2026-12-18",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-12-18 확인·공지·보도",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "일부 환자 (규모 비공개)",
+    "leakedItems": [
+      "환자 검사목록 (검사 결과값 제외)",
+      "진료·검사 예약일시"
+    ],
+    "riskTags": [
+      "상담·이력서"
+    ],
+    "cause": "병원 모바일 프로그램 외부 비인가 접근",
+    "summary": "명지병원 자사 모바일 프로그램에서 일부 환자의 검사목록(결과값 제외)과 예약일시 등 의료 관련 개인정보가 유출되었습니다. 병원은 즉시 프로그램 접근을 차단하고 관계기관에 신고했으며 유출 대상 환자에게 개별 안내를 진행했습니다.",
+    "officialCheckUrl": "https://mjh.or.kr/main/contents.do?proc_type=view&a_num=89567953&b_num=17846",
+    "officialCheckLabel": "명지병원 공식 개인정보 유출 사과 및 안내 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "명지병원 공식 공지 원문 및 정보통신팀(031-810-5083) 문의·개별 통지 확인",
+    "hotline": "031-810-5083",
+    "articleTitle": "명지병원, 모바일 프로그램서 '환자 검사목록' 등 개인정보 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42350",
+    "actionTips": [
+      "검사 결과 확인·진료비 수납·예약 변경을 사칭한 병원 명의 스미싱 문자와 URL 클릭을 주의하세요."
+    ]
+  },
+  {
     "id": "webzen-mumonarch-2026-12",
     "company": "웹젠",
     "service": "웹젠 · 뮤 모나크",
@@ -460,6 +875,81 @@
     ]
   },
   {
+    "id": "tmoneymobility-2026-12",
+    "company": "티머니모빌리티",
+    "service": "티머니모빌리티 (PG 결제관리시스템)",
+    "occurredDate": "2026-12-14",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-12-14 인지 / 12-17 공지·12-18 보도",
+    "category": "금융·결제",
+    "severity": "critical",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": 86734,
+    "affectedLabel": "결제내역 8만 6,734건·가맹점 256건·임직원 180건",
+    "leakedItems": [
+      "주문자명·휴대전화번호(마스킹)",
+      "실카드번호(7,468건)·가상카드번호(5만 5,177건, 암호화)",
+      "결제금액·상품명·카드사명·승인번호",
+      "가맹점 정산 담당자 이메일·계좌번호(암호화)·예금주명",
+      "내부 임직원 정보"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "내부 업무용 PG관리자웹 비정상 호출 및 불법 로그인",
+    "summary": "티머니모빌리티의 내부 업무용 PG관리자웹이 외부 해킹 공격을 받아 결제내역 8만 6,734건(중복 제외 6만 2,659건), 가맹점 정보 256건, 임직원 정보 180건이 유출되었습니다. 카드번호·계좌번호는 암호화·마스킹 처리되었고 복호화 키는 유출되지 않았으며 티머니GO 등 일반 교통서비스는 영향이 없는 것으로 확인되었습니다.",
+    "officialCheckUrl": "https://tmoneymobility.co.kr/sub/communication/tmoneyNews-view61.html",
+    "officialCheckLabel": "티머니모빌리티 공식 개인정보 유출 안내 및 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "티머니모빌리티 공식 사과문 원문 및 가맹점·개별 통지 안내 확인",
+    "articleTitle": "티머니모빌리티도 해킹…결제내역 8만6,734건·가맹점·임직원 정보 유출",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210315",
+    "actionTips": [
+      "결제 승인 취소·환불·가맹점 정산 확인을 사칭한 문자·전화·이메일 링크를 클릭하지 마세요.",
+      "최근 결제한 카드의 승인 알림을 활성화하고 미승인 거래 여부를 점검하세요."
+    ]
+  },
+  {
+    "id": "aviation-museum-2026-12",
+    "company": "국립항공박물관",
+    "service": "국립항공박물관 (사내 그룹웨어)",
+    "occurredDate": "2026-12-14",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-12-14 발생 / 12-18 통지·보도",
+    "category": "공공·인프라",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "임직원 (내부 권한 초과 열람)",
+    "leakedItems": [
+      "임직원 성명",
+      "직급",
+      "기본연봉",
+      "근무기간",
+      "성과급 지급액"
+    ],
+    "riskTags": [
+      "상담·이력서"
+    ],
+    "cause": "내부 직원의 업무상 열람 권한 초과 그룹웨어 접근",
+    "summary": "국립항공박물관에서 12월 14일 업무상 열람 권한이 없는 내부 직원이 그룹웨어에 접근해 임직원의 성명·직급·기본연봉·근무기간·성과급 지급액 등 인사·급여 정보를 열람·유출한 사실이 확인되어 18일 대상자에게 개별 통지했습니다.",
+    "officialCheckUrl": "https://www.aviation.or.kr/board.do?boardno=24&menuno=68",
+    "officialCheckLabel": "국립항공박물관 공식 공지사항 게시판",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "국립항공박물관 공식 공지사항 및 임직원 개별 통지·피해대응 창구 확인",
+    "articleTitle": "“내부 직원이 권한 넘어 개인정보 열람”... 국립항공박물관 개인정보 유출",
+    "articleSource": "보안뉴스",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=148098",
+    "actionTips": [
+      "급여·성과급 정산이나 연말정산을 사칭한 내부 사칭 이메일·메신저 연락을 주의하세요."
+    ]
+  },
+  {
     "id": "khu-2026-12",
     "company": "경희대학교",
     "service": "경희대 포털 · 인포21",
@@ -536,6 +1026,89 @@
     ]
   },
   {
+    "id": "haezoom-kuru-2026-12",
+    "company": "해줌 · 쿠루",
+    "service": "해줌 · 쿠루 (재생에너지·전기차충전)",
+    "occurredDate": "2026-12-04",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-12-04 발생·인지 / 12-07 공지·12-18 보도",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "일부 개인·사업자 고객 (조사 중)",
+    "leakedItems": [
+      "이메일·휴대전화번호·주소",
+      "암호화된 비밀번호·일부 계좌정보",
+      "사업자등록번호·API 토큰·발전소 주소",
+      "한전 파워플래너 로그인 ID·비밀번호(과거 제공)"
+    ],
+    "riskTags": [
+      "비밀번호",
+      "결제·계좌",
+      "CI·인증키",
+      "연락처·주소"
+    ],
+    "cause": "외부 비정상 접근(해킹)",
+    "summary": "재생에너지·전력중개 기업 해줌과 전기차 충전 자회사 쿠루에서 12월 4일 외부 해킹으로 일반 고객의 이메일·연락처·주소·암호화 비밀번호·일부 계좌정보와 사업자 고객의 API 토큰·모니터링 로그인 정보·과거 한전 파워플래너 ID/PW 등이 유출되었습니다. 주민등록번호와 결제정보는 제외되었습니다.",
+    "officialCheckUrl": "https://www.haezoom.com/cscenter/",
+    "officialCheckLabel": "해줌 공식 고객센터·개인정보 유출 안내",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "해줌 공식 고객센터 공지 및 고객상담(02-889-9941 / service@haezoom.com) 확인",
+    "hotline": "02-889-9941",
+    "articleTitle": "해줌·쿠루 해킹으로 '개인·사업자 정보' 등 개인정보 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42351",
+    "actionTips": [
+      "해줌·쿠루 및 한전 파워플래너, 등록된 발전소 모니터링 사이트의 비밀번호와 API 토큰을 즉시 변경·재발급하세요.",
+      "전력 정산·세금계산서·계약을 사칭한 피싱 이메일과 스미싱 문자에 주의하세요."
+    ]
+  },
+  {
+    "id": "fitamin-2026-12",
+    "company": "킥더허들",
+    "service": "핏타민 (맞춤형 영양제 구독)",
+    "occurredDate": "2026-12-03",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-12-03~08 유출·12-14 인지 / 12-17 공지·12-18 보도",
+    "category": "커머스·유통",
+    "severity": "critical",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": null,
+    "affectedLabel": "전체 회원·정기결제·약사상담 고객 (규모 비공개)",
+    "leakedItems": [
+      "정기결제 카드번호 16자리 전체(복호화 유출)·카드사명",
+      "약사 상담 병력·복약지도·상담 채팅 내용",
+      "아이디·암호화 비밀번호·이름·생년월일·성별",
+      "휴대전화번호·이메일·배송지 주소·주문내역",
+      "건강검진 신청 검진일·검진기관·건강 Q&A"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "비밀번호",
+      "상담·이력서",
+      "연락처·주소"
+    ],
+    "cause": "시스템 취약점·관리자 계정 악용 해킹 및 카드번호 복호화 유출",
+    "summary": "맞춤형 영양제 구독 서비스 '핏타민'(운영사 킥더허들)에서 12월 3~8일 외부 공격자가 시스템 취약점과 관리자 계정을 악용해 회원 기본정보와 약사 상담 병력·복약지도·채팅 내용, 그리고 정기결제 고객의 암호화되어 있던 카드번호 16자리 전체를 복호화해 유출했습니다. 카드 유효기간·CVC·비밀번호와 주민등록번호·계좌번호는 제외되었습니다.",
+    "officialCheckUrl": "https://fitamin.kr/applink/navi?dest=%2Fnotice",
+    "officialCheckLabel": "핏타민 공식 공지사항 바로가기",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "핏타민 앱 공지사항(‘[핏타민] 개인정보 유출 안내’) 및 고객센터(1661-4739) 확인",
+    "hotline": "1661-4739",
+    "articleTitle": "맞춤형 영양제 서비스 '핏타민', 해킹으로 카드번호 16자리·병력 등 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42355",
+    "actionTips": [
+      "정기결제에 등록했던 신용·체크카드는 카드번호 16자리가 유출되었으므로 즉시 카드 재발급(번호 변경)을 신청하세요.",
+      "병력·복약지도·상담 내용을 악용한 약사·병원·건강식품 사칭 전화 및 스미싱 문자를 각별히 주의하세요.",
+      "핏타민과 동일한 비밀번호를 사용하는 다른 서비스 비밀번호를 즉시 변경하세요."
+    ]
+  },
+  {
     "id": "golfzon-county-2026-12",
     "company": "골프존카운티",
     "service": "골프존카운티 (골프장 예약)",
@@ -569,6 +1142,41 @@
     "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210350",
     "actionTips": [
       "골프장 예약 변경·그린피 환불을 사칭한 문자나 카카오톡 링크를 클릭하지 마세요."
+    ]
+  },
+  {
+    "id": "likey-2026-12",
+    "company": "티피씨",
+    "service": "라이키 (LIKEY 콘텐츠 플랫폼)",
+    "occurredDate": "2026-12-01",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-11-26 침입·12-01 반출 / 12-12 공지·12-18 보도",
+    "category": "통신·플랫폼",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": 60,
+    "affectedLabel": "이용자 60명 (믹스패널 해킹 여파)",
+    "leakedItems": [
+      "회원 식별번호·닉네임",
+      "성별·국가·성인 여부",
+      "가입 수단·광고 유입 경로",
+      "IP 추정 접속 지역·시간대·관심 태그"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부 데이터 분석 서비스 '믹스패널(Mixpanel)' 취약점 침해",
+    "summary": "크리에이터·팬 콘텐츠 플랫폼 라이키(LIKEY, 운영사 티피씨)에서 이용 분석 위탁사 믹스패널(Mixpanel)의 해킹 사고 여파로 12월 1일 이용자 60명의 회원 식별번호·닉네임·접속 지역 추정 정보·관심 태그 등이 유출되었습니다. 이름·이메일·전화번호·비밀번호·결제정보는 유출되지 않았습니다.",
+    "officialCheckUrl": "https://help.likey.me/hc/ko",
+    "officialCheckLabel": "라이키 공식 고객센터 공지사항",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "라이키 고객센터 공지(‘[안내] 개인정보 유출 사실 안내’) 및 개별 이메일 통지 확인",
+    "articleTitle": "콘텐츠 플랫폼 라이키, 믹스패널 해킹 여파로 이용자 개인정보 유출",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210335",
+    "actionTips": [
+      "라이키 운영진이나 크리에이터를 사칭한 외부 링크 메시지·피싱 이메일에 주의하세요."
     ]
   },
   {
@@ -607,6 +1215,44 @@
     "actionTips": [
       "정기결제 동의서에 기재한 카드·계좌의 미승인 출금 여부를 확인하고 필요 시 카드를 재발급하세요.",
       "학원비 납부·자동이체 오류를 사칭한 스미싱 문자 링크를 클릭하지 마세요."
+    ]
+  },
+  {
+    "id": "hyosungfms-2026-12",
+    "company": "효성에프엠에스",
+    "service": "효성에프엠에스 (아몬드영·메뉴잇 등 정기결제 위탁)",
+    "occurredDate": "2026-11-28",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-11-28 발생 / 12-04 공지·12-16~18 고객사 연쇄 확인",
+    "category": "솔루션·공급망",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "정기결제 위탁 고객사 회원 (아몬드영·메뉴잇 등)",
+    "leakedItems": [
+      "성명",
+      "휴대전화번호·전화번호",
+      "일부 등록 이메일·주소",
+      "일부 마스킹된 은행 계좌번호·신용카드 번호"
+    ],
+    "riskTags": [
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "연동 프로그램 접근정보 외부 노출 및 비정상 시스템 접근",
+    "summary": "전자결제·자동이체 대행사 효성에프엠에스(효성FMS)의 연동 프로그램 접근정보가 11월 28일 외부에 노출돼 비정상 접근이 발생하면서 정기결제 업무를 위탁한 아몬드영(엘씨나인)·메뉴잇 등 고객사 회원의 성명·연락처와 일부 마스킹된 계좌·카드번호가 연쇄 유출되었습니다.",
+    "officialCheckUrl": "https://www.hyosungfms.com/fo/bbs/noticeView.do?pageIndex=1&nttId=3170",
+    "officialCheckLabel": "효성에프엠에스 공식 개인정보 유출 안내 및 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "효성에프엠에스 공식 공지 원문 및 고객센터(1544-4707), 각 위탁 고객사 개별 안내 확인",
+    "hotline": "1544-4707",
+    "articleTitle": "효성에프엠에스 시스템 비정상 접근에 '아몬드영' 정기결제 회원 정보 일부 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42338",
+    "actionTips": [
+      "자동이체·정기결제 오류·계좌 확인을 사칭한 금융기관·기업 명의 스미싱 문자와 URL 클릭을 주의하세요.",
+      "계좌정보통합관리서비스(어카운트인포)에서 본인 명의 자동이체 출금 내역을 점검하세요."
     ]
   },
   {
@@ -719,6 +1365,41 @@
     "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210354",
     "actionTips": [
       "학교·강의실 안내를 사칭한 피싱 이메일 및 출처 불명 첨부파일을 주의하세요."
+    ]
+  },
+  {
+    "id": "sonostation-imready-2026-12",
+    "company": "소노스테이션",
+    "service": "소노스테이션 · 아임레디몰",
+    "occurredDate": "2026-11-14",
+    "announcedDate": "2026-12-18",
+    "incidentPeriod": "2026-11-14 발생 추정 / 12-09·11 공지·12-18 보도",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "협력사 임직원·사용자 계정 (조사 중)",
+    "leakedItems": [
+      "협력사명·사업자번호·법인번호·대표자명·사업장 주소",
+      "협력사 담당자명·직무·전화번호·휴대전화번호·이메일·배송지",
+      "협력사(PO/BO) 사용자 아이디·소속·직책·권한그룹"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "정보시스템 및 아임레디몰 외부 불법 접근(해킹)",
+    "summary": "상조·라이프서비스 기업 소노스테이션이 운영하는 '아임레디몰'에서 11월 14일 추정되는 외부 불법 접근이 발생해 협력사 임직원의 사업자·담당자 연락처·배송지 및 PO/BO 사용자 계정 정보가 유출되었습니다. 관리자 서비스를 종료하고 아임레디몰 사이트에 1·2차 유출 안내문을 전면 게시했습니다.",
+    "officialCheckUrl": "https://www.imreadymall.com/",
+    "officialCheckLabel": "아임레디몰 공식 사이버 침해사고 및 개인정보 유출 안내",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "아임레디몰 공식 유출 안내 페이지(1·2차 공지) 및 협력사별 개별 통지 메일 확인",
+    "articleTitle": "소노스테이션 '아임레디몰' 해킹 사고···협력사 임직원 계정 정보 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42347",
+    "actionTips": [
+      "소노스테이션·아임레디몰 거래 정산·발주·상조계약을 사칭한 피싱 이메일과 첨부파일을 주의하세요.",
+      "동일한 아이디·비밀번호를 사용하는 다른 업무 시스템 비밀번호를 변경하세요."
     ]
   },
   {

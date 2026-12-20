@@ -6,7 +6,23 @@
     <atom:link href="https://today-leaked.web.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 20 Dec 2026 13:09:35 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 18:12:30 +0900</lastBuildDate>
+    <item>
+      <title>[준오뷰티] 준오헤어 (공식 홈페이지) 개인정보 유출 (홈페이지 회원·주문·문의 고객 (규모 비공개))</title>
+      <link>https://today-leaked.web.app/breach/junohair-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/junohair-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>대형 미용실 프랜차이즈 준오헤어 운영사 준오뷰티의 공식 홈페이지에 12월 16일 외부 불법 접근이 발생해 고객 이름·아이디·연락처·이메일·생년월일과 함께 상품 주문 고객의 배송지 주소·주문내역·결제수단·문의내용 등이 유출되었습니다. 주민등록번호·신용카드 정보와 모바일 &#x27;준오앱&#x27;은 제외되었으며 홈페이지를 임시 사과·안내 페이지로 전환했습니다. / 유출 항목: 이름·로그인 아이디(ID), 휴대전화번호·전화번호·이메일, 생년월일·성별, 배송지 주소·수령인 정보, 주문내역·결제수단·송장번호, 고객문의 제목·내용·매장명 / 확인 방법: 준오헤어 공식 홈페이지 긴급 유출 안내문 및 고객센터(070-5217-1732) 확인</description>
+    </item>
+    <item>
+      <title>[바바그라운드] 노는법 (로컬 여행 플랫폼) 개인정보 유출 (회원·예약자 (규모 비공개, 일부 주민번호 포함))</title>
+      <link>https://today-leaked.web.app/breach/nonunbub-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/nonunbub-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>로컬 여행 서비스 &#x27;노는법&#x27; 운영사 바바그라운드에서 12월 16~17일 관리자 계정이 탈취돼 운영 서버 내 회원 기본정보와 CI·DI, 예약·결제 내역, 일부 환불계좌가 유출되었습니다. 특히 2025년 4~9월 일부 예약 건의 여행자보험 가입용 주민등록번호도 포함되어 명의도용 방지 조치가 필요합니다. / 유출 항목: 주민등록번호(2025년 4~9월 일부 여행자보험 예약), 본인확인값(CI·DI), 이름·생년월일·성별·주소, 이메일·휴대전화번호·닉네임, 예약·결제 내역·일부 환불계좌, 예약 참가자 성명·연락처·생년월일 / 확인 방법: 노는법 공식 유출 공지 원문 및 문자·이메일 개별 통지, 고객센터(02-3661-0116) 확인</description>
+    </item>
     <item>
       <title>[한국경제신문] 한국경제 KED Global (영문 플랫폼) 개인정보 유출 (약 4만 8,992건 (회원 4,699·구독자 4만 4,293명))</title>
       <link>https://today-leaked.web.app/breach/kedglobal-2026-12/</link>
@@ -14,6 +30,70 @@
       <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
       <category>통신·플랫폼</category>
       <description>한국경제신문 영문 뉴스 플랫폼 KED Global의 클라우드 서버에 외부 공격자가 침투해 악성 프로그램을 설치하고 회원 4,699명과 뉴스레터 구독자 4만 4,293명 등 약 4만 8,992건의 개인정보를 유출했습니다. 비밀번호·신용카드 정보는 제외되었으나 회사명·직책·자산군 등이 포함되어 표적 피싱 주의가 필요합니다. / 유출 항목: 이름, 이메일, 국가명, 회사명·직책·소속, 사업 유형·자산군, 최종 로그인·가입일 / 확인 방법: KED Global 공식 공지 원문 및 12월 18일 이후 발송된 개별 안내 이메일 확인</description>
+    </item>
+    <item>
+      <title>[한국수력원자력] 한국수력원자력 (유자격공급자관리시스템) 개인정보 유출 (1만 6,993명 (전·현직 임직원·퇴직자))</title>
+      <link>https://today-leaked.web.app/breach/khnp-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/khnp-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>한국수력원자력(한수원) 인터넷망 내 &#x27;유자격공급자관리시스템&#x27;이 외부 해커의 인증 취약점 공격을 받아 전·현직 임직원 및 퇴직자 1만 6,993명의 이름·사번·소속 부서·과거 내선번호가 유출되었습니다. 원전 제어망과 내부 업무망은 물리적으로 분리되어 피해가 없는 것으로 확인되었으며 공격 IP 차단 및 관계기관 신고를 완료했습니다. / 유출 항목: 이름, 사번, 소속 부서, 과거 내선번호 / 확인 방법: 한국수력원자력 공식 공지사항 및 전·현직 임직원 대상 개별 통지 안내 확인</description>
+    </item>
+    <item>
+      <title>[람정제주개발] 제주신화월드 (예약시스템) 개인정보 유출 (일부 예약 고객 (규모 비공개))</title>
+      <link>https://today-leaked.web.app/breach/shinhwaworld-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/shinhwaworld-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>제주신화월드 예약시스템에 12월 12~13일 외부 비인가 접근이 발생해 일부 고객의 성명·이메일·휴대전화번호·멤버십 번호·예약 내역 등이 유출되었을 가능성이 확인되었습니다. 공식 홈페이지에는 사전 결제 기능이 없으며 모든 결제는 호텔 현장에서 이뤄지므로 예약 정보를 악용한 외부 링크 결제 사칭에 각별한 주의가 필요합니다. / 유출 항목: 성명, 성별, 이메일 주소, 휴대전화번호, 멤버십 번호, 예약 내역 / 확인 방법: 제주신화월드 공식 공지사항 및 고객지원 창구(1670-8800 / reservations@shinhwaworld.com) 확인</description>
+    </item>
+    <item>
+      <title>[님블바이츠] 님블바이츠 · 슈퍼비 (Super-B) 개인정보 유출 (12월 16일까지 계정 생성 전체 이용자 (규모 비공개))</title>
+      <link>https://today-leaked.web.app/breach/nimblebites-superb-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/nimblebites-superb-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>통신·플랫폼</category>
+      <description>국내 게임 개발사 님블바이츠가 운영하는 게임 &#x27;슈퍼비(Super-B)&#x27; 서버가 12월 12~16일 외부 공격을 받아 12월 16일까지 계정을 생성한 이용자들의 플랫폼 계정 식별값·접속 IP와 함께 암호화폐 지갑 주소·게임 내 채팅 내용·결제 내역이 유출되었습니다. 비밀번호와 카드·계좌정보는 서버에 저장하지 않아 제외되었습니다. / 유출 항목: 스팀·에픽게임즈 계정 고유번호·표시 이름, 게임 닉네임·접속 IP·접속 일시, 암호화폐 지갑 주소, 게임 내 채팅 내용, 주문번호·PG 이용자 번호·결제 내역 / 확인 방법: 슈퍼비 공식 개인정보 유출 공지 원문 및 스팀·게임 내 공지 확인</description>
+    </item>
+    <item>
+      <title>[메디에이지] 메디에이지 (검진예약·건강문진) 개인정보 유출 (1건 확인 (추가 영향 조사 중))</title>
+      <link>https://today-leaked.web.app/breach/mediage-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/mediage-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>통신·플랫폼</category>
+      <description>헬스케어 기업 메디에이지의 검진 예약 및 문진 조회 기능에 12월 9~15일 외부 비인가 접근이 발생해 이용자 인적·검진예약 정보와 과거병력·가족력·복용약물 등 민감 건강문진 정보가 유출되었습니다. 현재까지 1건이 확인되었으며 추가 영향 여부를 조사 중입니다. / 유출 항목: 성명·휴대전화번호·생년월일·성별·이메일, 등록번호·검진일시·검진항목, 건강 문진 정보(과거병력·가족력·복용약물·흡연/음주·현재 증상), 문진 동의 여부·식별번호 / 확인 방법: 메디에이지 공식 홈페이지 유출 안내 팝업·공지 및 헬스케어사업팀(070-4947-6303) 확인</description>
+    </item>
+    <item>
+      <title>[팬박스] 팬박스 (크리에이터·팬 커머스) 개인정보 유출 (12월 3일 이전 가입 회원 전원·판매자·일부 수령인)</title>
+      <link>https://today-leaked.web.app/breach/fanbox-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/fanbox-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>크리에이터·팬 소통 및 상품 거래 플랫폼 팬박스(fanbox.kr)에서 12월 3일 모바일 상품 검색 취약점 악용과 관리자 계정 도용으로 12월 3일 이전 가입 회원 전원과 판매자·일부 비회원 주문 수령인의 개인정보가 유출되었습니다. 특히 관리자 계정의 암호화되지 않은 평문 비밀번호까지 노출된 것으로 확인되었습니다. / 유출 항목: 아이디·이름·닉네임·암호화 비밀번호(일부), 전화번호·이메일·주소·구매금액·포인트, 주문자·수령인 배송지·결제내역·요청사항, 판매자 사업자등록번호·계좌번호(일부 마스킹)·정산정보, 관리자 계정 평문 비밀번호 / 확인 방법: 팬박스 공식 공지사항(‘[공지] 팬박스 개인정보 유출 안내 및 사과의 말씀’) 확인</description>
+    </item>
+    <item>
+      <title>[NHN클라우드] NHN클라우드 (클라우드 인프라·고객사 연쇄) 개인정보 유출 (일부 고객사 개인정보 유출 확인 (조사 중))</title>
+      <link>https://today-leaked.web.app/breach/nhncloud-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/nhncloud-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>솔루션·공급망</category>
+      <description>NHN클라우드가 11월 29일 발생한 침해사고 공지를 12월 19일 정정하며 당초 &#x27;유출 미확인&#x27; 입장에서 &#x27;일부 고객사가 처리하던 개인정보의 실제 유출 확인&#x27;으로 변경했습니다. 광주·판교 리전 등 침해 여파로 복수 고객사의 연쇄 피해 조사가 진행 중입니다. / 유출 항목: 일부 클라우드 인증정보, 일부 고객사 처리 개인정보 (고객사별 개별 통지) / 확인 방법: NHN클라우드 공식 고객지원 공지 원문 및 이용 중인 각 고객사(서비스) 개별 통지 확인</description>
+    </item>
+    <item>
+      <title>[탈잉] 탈잉 (온라인 교육 플랫폼) 개인정보 유출 (회원 101명 (믹스패널 해킹 여파))</title>
+      <link>https://today-leaked.web.app/breach/taling-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/taling-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>교육·채용</category>
+      <description>온라인 교육 플랫폼 탈잉(Taling)이 외부 데이터 분석 서비스 믹스패널(Mixpanel)의 보안 침해 사고 여파로 회원 101명의 이름·이메일·휴대전화번호·생년월일·회사명 등이 유출되었다고 공지했습니다. 비밀번호·결제정보·주소는 포함되지 않았습니다. / 유출 항목: 이름·이메일·휴대전화번호, 생년월일·성별, 회사명·회원번호, 접속 지역·운영체제·최종 로그인 정보 / 확인 방법: 탈잉 공식 공지 원문 및 피해 회원 개별 이메일 안내 확인</description>
+    </item>
+    <item>
+      <title>[인스웨이브] 인스웨이브 기술지원 사이트 (W-Tech) 개인정보 유출 (문의 게시판 작성자 (규모 비공개))</title>
+      <link>https://today-leaked.web.app/breach/inswave-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/inswave-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>솔루션·공급망</category>
+      <description>기업용 소프트웨어 기업 인스웨이브의 기술지원 사이트(W-Tech)에서 11월 10일 로그인 기능 취약점을 악용한 외부 접근이 발생해 문의 게시판 작성자의 이름·계정 아이디(이메일)·글 제목·등록일 등 4개 항목이 유출되었습니다. 취약점 수정 및 침입 경로 차단을 완료했습니다. / 유출 항목: 작성자 이름, 계정 아이디(이메일 주소), 문의 글 제목, 글 등록일 / 확인 방법: 인스웨이브 W-Tech 공식 유출 안내 원문 및 12월 18일 발송 개별 이메일 확인</description>
     </item>
     <item>
       <title>[서울대학교 텝스관리위원회] 서울대 텝스 (TEPS) 개인정보 유출 (홈페이지 회원 유출 (조사 중))</title>
@@ -64,6 +144,14 @@
       <description>정보보안 전문기업 한컴위드의 홈페이지 서버와 미사용 외부 이메일 백업 서버가 외부 해킹을 받아 제품 문의 정보 158건과 백업 이메일 자료 2만 5,903건(약 2만 5,072명)의 개인정보가 유출되었습니다. 성명·연락처·회사명·부서·직급 등이 포함돼 12월 18일 개별 통지 및 사과문을 게시했습니다. / 유출 항목: 성명, 생년월일·성별, 휴대전화번호·유선전화번호, 이메일 주소, 회사명·부서명·직급, 주소 / 확인 방법: 한컴위드 공식 홈페이지 유출 안내 원문 및 개별 통지 이메일 확인</description>
     </item>
     <item>
+      <title>[명지병원] 명지병원 (모바일 환자 프로그램) 개인정보 유출 (일부 환자 (규모 비공개))</title>
+      <link>https://today-leaked.web.app/breach/mjh-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/mjh-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>명지병원 자사 모바일 프로그램에서 일부 환자의 검사목록(결과값 제외)과 예약일시 등 의료 관련 개인정보가 유출되었습니다. 병원은 즉시 프로그램 접근을 차단하고 관계기관에 신고했으며 유출 대상 환자에게 개별 안내를 진행했습니다. / 유출 항목: 환자 검사목록 (검사 결과값 제외), 진료·검사 예약일시 / 확인 방법: 명지병원 공식 공지 원문 및 정보통신팀(031-810-5083) 문의·개별 통지 확인</description>
+    </item>
+    <item>
       <title>[웹젠] 웹젠 · 뮤 모나크 개인정보 유출 (게임 이용자 정보 유출 가능성)</title>
       <link>https://today-leaked.web.app/breach/webzen-mumonarch-2026-12/</link>
       <guid isPermaLink="true">https://today-leaked.web.app/breach/webzen-mumonarch-2026-12/</guid>
@@ -104,6 +192,22 @@
       <description>11월 말 전자결재시스템 해킹 이후 추가 조사 과정에서 고객 성명·ID는 물론 계좌번호와 4자리 통장 비밀번호까지 유출되었을 가능성이 확인되어 12월 18일 긴급 공지했습니다. / 유출 항목: 계좌번호, 4자리 통장 비밀번호, 성명, 사용자 ID / 확인 방법: 상상인플러스저축은행 공식 홈페이지 공지 및 개별 통지 확인 후 즉시 비밀번호 변경</description>
     </item>
     <item>
+      <title>[티머니모빌리티] 티머니모빌리티 (PG 결제관리시스템) 개인정보 유출 (결제내역 8만 6,734건·가맹점 256건·임직원 180건)</title>
+      <link>https://today-leaked.web.app/breach/tmoneymobility-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/tmoneymobility-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>금융·결제</category>
+      <description>티머니모빌리티의 내부 업무용 PG관리자웹이 외부 해킹 공격을 받아 결제내역 8만 6,734건(중복 제외 6만 2,659건), 가맹점 정보 256건, 임직원 정보 180건이 유출되었습니다. 카드번호·계좌번호는 암호화·마스킹 처리되었고 복호화 키는 유출되지 않았으며 티머니GO 등 일반 교통서비스는 영향이 없는 것으로 확인되었습니다. / 유출 항목: 주문자명·휴대전화번호(마스킹), 실카드번호(7,468건)·가상카드번호(5만 5,177건, 암호화), 결제금액·상품명·카드사명·승인번호, 가맹점 정산 담당자 이메일·계좌번호(암호화)·예금주명, 내부 임직원 정보 / 확인 방법: 티머니모빌리티 공식 사과문 원문 및 가맹점·개별 통지 안내 확인</description>
+    </item>
+    <item>
+      <title>[국립항공박물관] 국립항공박물관 (사내 그룹웨어) 개인정보 유출 (임직원 (내부 권한 초과 열람))</title>
+      <link>https://today-leaked.web.app/breach/aviation-museum-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/aviation-museum-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>국립항공박물관에서 12월 14일 업무상 열람 권한이 없는 내부 직원이 그룹웨어에 접근해 임직원의 성명·직급·기본연봉·근무기간·성과급 지급액 등 인사·급여 정보를 열람·유출한 사실이 확인되어 18일 대상자에게 개별 통지했습니다. / 유출 항목: 임직원 성명, 직급, 기본연봉, 근무기간, 성과급 지급액 / 확인 방법: 국립항공박물관 공식 공지사항 및 임직원 개별 통지·피해대응 창구 확인</description>
+    </item>
+    <item>
       <title>[경희대학교] 경희대 포털 · 인포21 개인정보 유출 (재학생·졸업생·교직원 등 (전용 조회 운영))</title>
       <link>https://today-leaked.web.app/breach/khu-2026-12/</link>
       <guid isPermaLink="true">https://today-leaked.web.app/breach/khu-2026-12/</guid>
@@ -120,6 +224,22 @@
       <description>코스닥 상장 모바일 게임사 모비릭스(MOBIRIX)에서 12월 8일경 외부 무단 접근이 발생해 임직원 이름·회사 이메일과 게임 이용자 식별값 등이 유출되거나 유출 가능성이 확인되었습니다. 회사는 유출된 접근 키 사용을 중단하고 관계기관에 신고했습니다. / 유출 항목: 임직원 이름, 회사 이메일 주소, 게임 이용자 식별값 / 확인 방법: 모비릭스 공식 홈페이지 공지사항 및 개인정보 침해 전담 창구 확인</description>
     </item>
     <item>
+      <title>[해줌 · 쿠루] 해줌 · 쿠루 (재생에너지·전기차충전) 개인정보 유출 (일부 개인·사업자 고객 (조사 중))</title>
+      <link>https://today-leaked.web.app/breach/haezoom-kuru-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/haezoom-kuru-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>재생에너지·전력중개 기업 해줌과 전기차 충전 자회사 쿠루에서 12월 4일 외부 해킹으로 일반 고객의 이메일·연락처·주소·암호화 비밀번호·일부 계좌정보와 사업자 고객의 API 토큰·모니터링 로그인 정보·과거 한전 파워플래너 ID/PW 등이 유출되었습니다. 주민등록번호와 결제정보는 제외되었습니다. / 유출 항목: 이메일·휴대전화번호·주소, 암호화된 비밀번호·일부 계좌정보, 사업자등록번호·API 토큰·발전소 주소, 한전 파워플래너 로그인 ID·비밀번호(과거 제공) / 확인 방법: 해줌 공식 고객센터 공지 및 고객상담(02-889-9941 / service@haezoom.com) 확인</description>
+    </item>
+    <item>
+      <title>[킥더허들] 핏타민 (맞춤형 영양제 구독) 개인정보 유출 (전체 회원·정기결제·약사상담 고객 (규모 비공개))</title>
+      <link>https://today-leaked.web.app/breach/fitamin-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/fitamin-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>맞춤형 영양제 구독 서비스 &#x27;핏타민&#x27;(운영사 킥더허들)에서 12월 3~8일 외부 공격자가 시스템 취약점과 관리자 계정을 악용해 회원 기본정보와 약사 상담 병력·복약지도·채팅 내용, 그리고 정기결제 고객의 암호화되어 있던 카드번호 16자리 전체를 복호화해 유출했습니다. 카드 유효기간·CVC·비밀번호와 주민등록번호·계좌번호는 제외되었습니다. / 유출 항목: 정기결제 카드번호 16자리 전체(복호화 유출)·카드사명, 약사 상담 병력·복약지도·상담 채팅 내용, 아이디·암호화 비밀번호·이름·생년월일·성별, 휴대전화번호·이메일·배송지 주소·주문내역, 건강검진 신청 검진일·검진기관·건강 Q&amp;A / 확인 방법: 핏타민 앱 공지사항(‘[핏타민] 개인정보 유출 안내’) 및 고객센터(1661-4739) 확인</description>
+    </item>
+    <item>
       <title>[골프존카운티] 골프존카운티 (골프장 예약) 개인정보 유출 (골프존카운티 예약·내장 고객 (조사 중))</title>
       <link>https://today-leaked.web.app/breach/golfzon-county-2026-12/</link>
       <guid isPermaLink="true">https://today-leaked.web.app/breach/golfzon-county-2026-12/</guid>
@@ -128,12 +248,28 @@
       <description>골프존카운티가 12월 1일 자체 서버 외부 비정상 접근으로 예약 정보 8개 항목 유출 가능성을 확인한 데 이어, 12월 15일 골프존클라우드 경기관제 서버 침해로 7개 항목 추가 유출 가능성을 통지받아 12월 16일 공지를 갱신했습니다. 비밀번호·결제정보는 제외되었습니다. / 유출 항목: 내장자명·회원번호, 연락처·휴대전화번호, 성별·프로필 이미지, 라운드 일자·티타임·코스·그린피, 체크인 번호·스코어 / 확인 방법: 골프존카운티 공식 공지사항(‘개인정보 유출등의 가능성 사실 공지’) 및 개별 통지 확인</description>
     </item>
     <item>
+      <title>[티피씨] 라이키 (LIKEY 콘텐츠 플랫폼) 개인정보 유출 (이용자 60명 (믹스패널 해킹 여파))</title>
+      <link>https://today-leaked.web.app/breach/likey-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/likey-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>통신·플랫폼</category>
+      <description>크리에이터·팬 콘텐츠 플랫폼 라이키(LIKEY, 운영사 티피씨)에서 이용 분석 위탁사 믹스패널(Mixpanel)의 해킹 사고 여파로 12월 1일 이용자 60명의 회원 식별번호·닉네임·접속 지역 추정 정보·관심 태그 등이 유출되었습니다. 이름·이메일·전화번호·비밀번호·결제정보는 유출되지 않았습니다. / 유출 항목: 회원 식별번호·닉네임, 성별·국가·성인 여부, 가입 수단·광고 유입 경로, IP 추정 접속 지역·시간대·관심 태그 / 확인 방법: 라이키 고객센터 공지(‘[안내] 개인정보 유출 사실 안내’) 및 개별 이메일 통지 확인</description>
+    </item>
+    <item>
       <title>[페이소프트] 페이소프트 · 에듀클릭 (정기결제·학원관리) 개인정보 유출 (6,694명 (정기결제 동의서 이미지))</title>
       <link>https://today-leaked.web.app/breach/paysoft-educlick-2026-12/</link>
       <guid isPermaLink="true">https://today-leaked.web.app/breach/paysoft-educlick-2026-12/</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <category>솔루션·공급망</category>
       <description>정기결제 및 학원관리 솔루션 ‘에듀클릭’ 운영사 페이소프트에서 11월 28~29일 외부 공격자가 일부 관리자 계정에 접근해 6,694명의 정기결제(자동이체·카드) 동의서 이미지 파일을 탈취했습니다. 여파로 에듀클릭 공식 홈페이지가 축소 운영 중이며 피해 납부자에게 개별 문자가 발송되었습니다. / 유출 항목: 정기결제 동의서 이미지, 성명·생년월일, 연락처, 카드번호·유효기간·자동이체 정보(동의서 기재분) / 확인 방법: 페이소프트 공식 유출 통지 페이지 및 개별 안내 문자(SMS) 확인</description>
+    </item>
+    <item>
+      <title>[효성에프엠에스] 효성에프엠에스 (아몬드영·메뉴잇 등 정기결제 위탁) 개인정보 유출 (정기결제 위탁 고객사 회원 (아몬드영·메뉴잇 등))</title>
+      <link>https://today-leaked.web.app/breach/hyosungfms-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/hyosungfms-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>솔루션·공급망</category>
+      <description>전자결제·자동이체 대행사 효성에프엠에스(효성FMS)의 연동 프로그램 접근정보가 11월 28일 외부에 노출돼 비정상 접근이 발생하면서 정기결제 업무를 위탁한 아몬드영(엘씨나인)·메뉴잇 등 고객사 회원의 성명·연락처와 일부 마스킹된 계좌·카드번호가 연쇄 유출되었습니다. / 유출 항목: 성명, 휴대전화번호·전화번호, 일부 등록 이메일·주소, 일부 마스킹된 은행 계좌번호·신용카드 번호 / 확인 방법: 효성에프엠에스 공식 공지 원문 및 고객센터(1544-4707), 각 위탁 고객사 개별 안내 확인</description>
     </item>
     <item>
       <title>[유원대학교] 유원대학교 LMS (학습관리시스템) 개인정보 유출 (LMS 이용 학생·교직원 (미특정 19명 포함))</title>
@@ -158,6 +294,14 @@
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <category>교육·채용</category>
       <description>교육 솔루션 업체 자이닉스(Xinics)의 콘텐츠관리시스템(CMS) 소프트웨어 취약점이 악용되어 11월 16일~12월 2일 장로회신학대학교 e강의실 CMS 데이터베이스 사본이 외부로 반출되었습니다. 성명·아이디·이메일 3개 항목이 유출되었으며 비밀번호는 저장되어 있지 않았습니다. / 유출 항목: 성명, 아이디(ID), 이메일 주소 / 확인 방법: 장로회신학대학교 e강의실 공지사항(‘콘텐츠관리시스템 개인정보 유출 관련 안내’) 및 개별 통지 확인</description>
+    </item>
+    <item>
+      <title>[소노스테이션] 소노스테이션 · 아임레디몰 개인정보 유출 (협력사 임직원·사용자 계정 (조사 중))</title>
+      <link>https://today-leaked.web.app/breach/sonostation-imready-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/sonostation-imready-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>상조·라이프서비스 기업 소노스테이션이 운영하는 &#x27;아임레디몰&#x27;에서 11월 14일 추정되는 외부 불법 접근이 발생해 협력사 임직원의 사업자·담당자 연락처·배송지 및 PO/BO 사용자 계정 정보가 유출되었습니다. 관리자 서비스를 종료하고 아임레디몰 사이트에 1·2차 유출 안내문을 전면 게시했습니다. / 유출 항목: 협력사명·사업자번호·법인번호·대표자명·사업장 주소, 협력사 담당자명·직무·전화번호·휴대전화번호·이메일·배송지, 협력사(PO/BO) 사용자 아이디·소속·직책·권한그룹 / 확인 방법: 아임레디몰 공식 유출 안내 페이지(1·2차 공지) 및 협력사별 개별 통지 메일 확인</description>
     </item>
     <item>
       <title>[행정안전부] 행정안전부 AI 정부 실험실 (공공 GitLab) 개인정보 유출 (공공 개발 과제·이용자 개인정보 유출)</title>
