@@ -2039,6 +2039,45 @@
     "articleUrl": "https://www.yna.co.kr/view/AKR20261214029900005"
   },
   {
+    "id": "nice-info-2026-12",
+    "company": "나이스정보통신",
+    "service": "나이스정보통신 (머니플러스·단말기 출고관리)",
+    "occurredDate": "2026-12-09",
+    "announcedDate": "2026-12-13",
+    "incidentPeriod": "2026-12-09~10 발생 / 12-12 개별 통지·12-13 공지",
+    "category": "금융·결제",
+    "severity": "critical",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": 45980,
+    "affectedLabel": "4만 5,980건 (가맹점 4만 5,460·임직원 520건)",
+    "leakedItems": [
+      "가맹점 임직원 이름·휴대전화번호·전화번호·이메일",
+      "본사·대리점 임직원 아이디·비밀번호",
+      "본사 임직원 사번·연락처·이메일"
+    ],
+    "riskTags": [
+      "비밀번호",
+      "연락처·주소"
+    ],
+    "cause": "가맹점 부가서비스(머니플러스)·단말기 출고관리(SAPERP) 외부 해킹",
+    "summary": "국내 주요 PG·VAN 사업자 나이스정보통신의 가맹점 부가서비스 '머니플러스'와 단말기 출고관리 시스템(SAPERP)이 12월 9~10일 외부 해킹을 당해 가맹점 임직원 4만 5,460건과 본사·대리점 임직원 520건 등 총 4만 5,980건의 개인정보가 유출되었습니다. 카드번호·계좌번호·주민등록번호는 제외되었으나 임직원 아이디·비밀번호가 포함됐으며, 피해 대상자에게 1년간 피싱·해킹 금융사기 보상보험을 무상 지원합니다.",
+    "officialCheckUrl": "https://www.nicevan.co.kr/about/notice?content=NORMAL&id=501",
+    "officialCheckLabel": "나이스정보통신 공식 개인정보 유출 안내 및 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "나이스정보통신 공식 공지 원문 및 12월 12일부터 발송된 개별 문자·이메일 통지, 고객센터(1661-0808 / 02-2187-2700) 확인",
+    "hotline": "1661-0808",
+    "articleTitle": "나이스정보통신, 해킹으로 개인정보 4만5,980건 유출…임직원 ID·비밀번호까지",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210213",
+    "actionTips": [
+      "나이스정보통신·카드사·VAN사를 사칭해 가맹점 정산 입금계좌 변경을 유도하는 보이스피싱·스미싱에 절대 응하지 마세요.",
+      "머니플러스·단말기 출고관리 시스템 및 동일 비밀번호를 쓰는 타 서비스 비밀번호를 즉시 변경하세요.",
+      "유출 통지 대상자는 나이스정보통신이 무상 지원하는 '피싱·해킹 금융사기 보상보험(1년)' 가입 여부를 확인하세요."
+    ]
+  },
+  {
     "id": "pulmuone-2026-12",
     "company": "풀무원",
     "service": "샵풀무원 (풀무원 온라인몰)",

@@ -6,7 +6,7 @@
     <atom:link href="https://today-leaked.web.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 20 Dec 2026 22:07:05 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:14:15 +0900</lastBuildDate>
     <item>
       <title>[한국산업인력공단] 국가직무능력표준(NCS) · 직무능력은행 개인정보 유출 (8만 839명 (NCS · 직무능력은행 회원))</title>
       <link>https://today-leaked.web.app/breach/hrdkorea-ncs-2026-12/</link>
@@ -446,6 +446,14 @@
       <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
       <category>공공·인프라</category>
       <description>언론중재위원회 전자신청시스템이 해킹 공격을 받아 주민등록증·여권 등 제출 신분증과 개인정보 유출 가능성이 확인되었습니다. / 유출 항목: 주민등록증 사본, 여권 등 신분증 정보, 신청인 연락처 / 확인 방법: 언론중재위원회 공식 홈페이지 공지사항 확인</description>
+    </item>
+    <item>
+      <title>[나이스정보통신] 나이스정보통신 (머니플러스·단말기 출고관리) 개인정보 유출 (4만 5,980건 (가맹점 4만 5,460·임직원 520건))</title>
+      <link>https://today-leaked.web.app/breach/nice-info-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/nice-info-2026-12/</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <category>금융·결제</category>
+      <description>국내 주요 PG·VAN 사업자 나이스정보통신의 가맹점 부가서비스 &#x27;머니플러스&#x27;와 단말기 출고관리 시스템(SAPERP)이 12월 9~10일 외부 해킹을 당해 가맹점 임직원 4만 5,460건과 본사·대리점 임직원 520건 등 총 4만 5,980건의 개인정보가 유출되었습니다. 카드번호·계좌번호·주민등록번호는 제외되었으나 임직원 아이디·비밀번호가 포함됐으며, 피해 대상자에게 1년간 피싱·해킹 금융사기 보상보험을 무상 지원합니다. / 유출 항목: 가맹점 임직원 이름·휴대전화번호·전화번호·이메일, 본사·대리점 임직원 아이디·비밀번호, 본사 임직원 사번·연락처·이메일 / 확인 방법: 나이스정보통신 공식 공지 원문 및 12월 12일부터 발송된 개별 문자·이메일 통지, 고객센터(1661-0808 / 02-2187-2700) 확인</description>
     </item>
     <item>
       <title>[풀무원] 샵풀무원 (풀무원 온라인몰) 개인정보 유출 (약 57만 명)</title>

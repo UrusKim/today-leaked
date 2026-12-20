@@ -29,6 +29,8 @@ KST = timezone(timedelta(hours=9))
 
 GOOGLE_QUERIES = [
     ("개인정보 유출 when:2d", 30),
+    ("정보유출 해킹 OR 침해사고 when:7d", 30),
+    ("고객정보 OR 가맹점정보 유출 when:7d", 30),
     ("개인정보 유출 사과문 OR 공지 when:7d", 30),
     ("해킹 개인정보 유출 when:7d", 30),
     ("개인정보 유출 공지 when:30d", 30),
@@ -156,6 +158,7 @@ def build_known_tokens(incidents: list[dict]) -> list[tuple[str, re.Pattern[str]
         "KED Global", "KED 글로벌", "농협몰", "NH싱씽몰", "한컴위드", "교보문고",
         "저축은행중앙회", "경희대", "동성제약", "페이소프트", "에듀클릭",
         "장로회신학대", "자이닉스", "한칸", "유원대", "모비릭스",
+        "한수원", "산업인력공단", "나이스정보통신",
     ]
     for a in extra_aliases:
         tokens.add(a.lower())
