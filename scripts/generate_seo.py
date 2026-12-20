@@ -463,7 +463,7 @@ def main() -> None:
     )
     INDEX_HTML.write_text(index_text, encoding="utf-8", newline="\n")
 
-    print(f"Generated 68 breach SEO pages + 69-URL sitemap + RSS (latest={latest_date}).")
+    print(f"Generated {len(incidents_sorted)} breach SEO pages + {len(incidents_sorted) + 1}-URL sitemap + RSS (latest={latest_date}).")
 
 
 if __name__ == "__main__":
