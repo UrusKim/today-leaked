@@ -686,11 +686,14 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Dock (3 clean actions) */}
-      <nav className="mobile-dock" aria-label="빠른 실행">
+      {/* Mobile Bottom Dock */}
+      <nav
+        className={`mobile-dock ${isStandaloneApp ? 'no-install' : ''}`}
+        aria-label="빠른 실행"
+      >
         <button type="button" className="dock-btn is-kakao" onClick={() => handleKakaoShare('dock')}>
           <Icon name="chat-fill" size={15} />
-          카톡으로 공유
+          카톡 공유
         </button>
         <button type="button" className="dock-btn" onClick={() => openBoard('dock')}>
           <Icon name="chat-square-text" size={15} />
@@ -701,6 +704,12 @@ export default function App() {
           <Icon name="search" size={15} />
           <span>검색</span>
         </button>
+        {!isStandaloneApp && (
+          <button type="button" className="dock-btn is-install" onClick={() => openInstall('dock')}>
+            <Icon name="download" size={15} />
+            <span>앱 설치</span>
+          </button>
+        )}
       </nav>
 
       <BoardModal open={showBoard} onClose={() => setShowBoard(false)} onCountChange={setBoardCount} />
