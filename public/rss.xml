@@ -6,7 +6,15 @@
     <atom:link href="https://today-leaked.web.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 20 Dec 2026 22:00:04 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 22:07:05 +0900</lastBuildDate>
+    <item>
+      <title>[한국산업인력공단] 국가직무능력표준(NCS) · 직무능력은행 개인정보 유출 (8만 839명 (NCS · 직무능력은행 회원))</title>
+      <link>https://today-leaked.web.app/breach/hrdkorea-ncs-2026-12/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/hrdkorea-ncs-2026-12/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>한국산업인력공단이 운영하는 국가직무능력표준(NCS) 및 직무능력은행 누리집에 12월 18일 오전 9시 42분경 정상 인증 절차를 거치지 않은 외부 비정상 접근이 발생해 회원 8만 839명의 개인정보(아이디·성명·성별·생년월일·이메일·주소·전화번호·휴대전화번호·직책 등 최대 9개 항목, 개인별 3~9개 상이)가 유출되었습니다. 주민등록번호 등 고유식별정보와 민감정보는 제외되었으며 공단은 공격 IP 차단 및 유출 대상자 전원 문자·이메일 개별 통지를 완료했습니다. / 유출 항목: 아이디(ID), 성명, 성별·생년월일, 이메일, 주소, 전화번호·휴대전화번호, 직책 / 확인 방법: NCS 공식 개인정보 유출 안내문, 문자·이메일 개별 통지 및 고객센터(1644-8000 / 직무능력기획부 052-714-8717 / ncs@hrdkorea.or.kr) 확인</description>
+    </item>
     <item>
       <title>[준오뷰티] 준오헤어 (공식 홈페이지) 개인정보 유출 (홈페이지 회원·주문·문의 고객 (규모 비공개))</title>
       <link>https://today-leaked.web.app/breach/junohair-2026-12/</link>

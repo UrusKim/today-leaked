@@ -1,5 +1,46 @@
 [
   {
+    "id": "hrdkorea-ncs-2026-12",
+    "company": "한국산업인력공단",
+    "service": "국가직무능력표준(NCS) · 직무능력은행",
+    "occurredDate": "2026-12-18",
+    "announcedDate": "2026-12-20",
+    "incidentPeriod": "2026-12-18 발생·인지 / 12-20 공지·보도",
+    "category": "공공·인프라",
+    "severity": "high",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": 80839,
+    "affectedLabel": "8만 839명 (NCS · 직무능력은행 회원)",
+    "leakedItems": [
+      "아이디(ID)",
+      "성명",
+      "성별·생년월일",
+      "이메일",
+      "주소",
+      "전화번호·휴대전화번호",
+      "직책"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "NCS·직무능력은행 누리집 인증 절차 우회 외부 비정상 접근(해킹)",
+    "summary": "한국산업인력공단이 운영하는 국가직무능력표준(NCS) 및 직무능력은행 누리집에 12월 18일 오전 9시 42분경 정상 인증 절차를 거치지 않은 외부 비정상 접근이 발생해 회원 8만 839명의 개인정보(아이디·성명·성별·생년월일·이메일·주소·전화번호·휴대전화번호·직책 등 최대 9개 항목, 개인별 3~9개 상이)가 유출되었습니다. 주민등록번호 등 고유식별정보와 민감정보는 제외되었으며 공단은 공격 IP 차단 및 유출 대상자 전원 문자·이메일 개별 통지를 완료했습니다.",
+    "officialCheckUrl": "https://www.ncs.go.kr/th07/bbs_ntc_view.do?ntcSeq=20261220210559661",
+    "officialCheckLabel": "한국산업인력공단 NCS 공식 개인정보 유출 사실 안내문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "NCS 공식 개인정보 유출 안내문, 문자·이메일 개별 통지 및 고객센터(1644-8000 / 직무능력기획부 052-714-8717 / ncs@hrdkorea.or.kr) 확인",
+    "hotline": "1644-8000",
+    "articleTitle": "산업인력공단서 8만839명 개인정보 유출…주소·전화번호 등",
+    "articleSource": "연합뉴스",
+    "articleUrl": "https://www.yna.co.kr/view/AKR20261220054800530",
+    "actionTips": [
+      "한국산업인력공단·NCS·국가자격시험을 사칭해 개인정보 입력이나 출처 불명의 링크(URL) 클릭을 유도하는 전화·문자·이메일을 주의하세요.",
+      "NCS 및 직무능력은행과 동일한 아이디·비밀번호를 사용하는 다른 사이트의 비밀번호를 즉시 변경하세요."
+    ]
+  },
+  {
     "id": "junohair-2026-12",
     "company": "준오뷰티",
     "service": "준오헤어 (공식 홈페이지)",
