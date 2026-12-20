@@ -69,12 +69,25 @@ function getDaysSince(dateStr: string): number {
   return Math.max(0, Math.floor((today.getTime() - target.getTime()) / (1000 * 60 * 60 * 24)));
 }
 
-function formatHeroScale(inc: BreachIncident): string {
-  if (inc.affectedCount && inc.affectedCount >= 10000) {
-    const man = Math.round(inc.affectedCount / 10000);
-    return `${man.toLocaleString()}만 명`;
+function scoreHeroIncident(inc: BreachIncident): number {
+  let score = 0;
+  if (inc.tier === 'major') score += 40;
+  if (inc.popular) score += 25;
+  if (inc.severity === 'critical') score += 20;
+  else if (inc.severity === 'high') score += 10;
+  if (inc.linkType === 'lookup') score += 10;
+  else if (inc.linkType === 'notice') score += 6;
+
+  if (typeof inc.affectedCount === 'number' && inc.affectedCount > 0) {
+    score += Math.min(60, Math.log10(inc.affectedCount + 1) * 11);
+  } else if (inc.tier === 'major' && inc.severity === 'critical') {
+    score += 22;
   }
-  return inc.affectedLabel;
+
+  // Slight recency boost within the 3-day window
+  const age = getDaysSince(inc.announcedDate);
+  score += Math.max(0, 6 - age * 1.5);
+  return score;
 }
 
 function formatTotalAffected(total: number): { num: string; unit: string } {
@@ -192,12 +205,28 @@ export default function App() {
     return counts;
   }, []);
 
-  const heroIncident = useMemo(() => {
-    const decWithCount = INCIDENTS.filter(
-      (i) => i.occurredDate.startsWith('2026-12') && typeof i.affectedCount === 'number'
-    ).sort((a, b) => (b.affectedCount ?? 0) - (a.affectedCount ?? 0));
-    if (decWithCount.length > 0) return decWithCount[0];
-    return [...INCIDENTS].sort((a, b) => (b.affectedCount ?? 0) - (a.affectedCount ?? 0))[0];
+  const { heroIncidents, heroWindowLabel } = useMemo(() => {
+    const pickTop2 = (list: BreachIncident[]) =>
+      [...list].sort(
+        (a, b) =>
+          scoreHeroIncident(b) - scoreHeroIncident(a) ||
+          b.announcedDate.localeCompare(a.announcedDate)
+      ).slice(0, 2);
+
+    const last3d = INCIDENTS.filter((i) => getDaysSince(i.announcedDate) <= 3);
+    if (last3d.length >= 2) {
+      return { heroIncidents: pickTop2(last3d), heroWindowLabel: '최근 3일 주요 속보 TOP 2' };
+    }
+    const last7d = INCIDENTS.filter((i) => getDaysSince(i.announcedDate) <= 7);
+    if (last7d.length >= 2) {
+      return { heroIncidents: pickTop2(last7d), heroWindowLabel: '최근 7일 주요 속보 TOP 2' };
+    }
+    return {
+      heroIncidents: pickTop2(
+        [...INCIDENTS].sort((a, b) => b.announcedDate.localeCompare(a.announcedDate)).slice(0, 10)
+      ),
+      heroWindowLabel: '최신 주요 속보 TOP 2',
+    };
   }, []);
 
   const totalAffected = useMemo(() => {
@@ -355,57 +384,69 @@ export default function App() {
           </div>
         </header>
 
-        {/* Hero Bento: Left = B's BREAKING Hero | Right = C's 3 KPIs + Spike Chart */}
-        <section className="hero-bento" aria-label="이달의 최대 유출 및 통계 요약">
+        {/* Hero Bento: Left = Recent 3d Top 2 BREAKING | Right = 3 KPIs + Spike Chart */}
+        <section className="hero-bento" aria-label="최근 3일 주요 유출 속보 및 통계 요약">
           <div className="breaking-card">
             <span className="breaking-wm" aria-hidden="true">
               BREAKING
             </span>
-            <div>
-              <div className="breaking-kicker">
-                <span className="breaking-dot" />
-                이번 달 최대 규모 유출
-              </div>
-              <div className="breaking-num">{formatHeroScale(heroIncident)}</div>
-              <h2 className="breaking-co">{heroIncident.service}</h2>
-              <p className="breaking-desc">{heroIncident.summary}</p>
+            <div className="breaking-kicker">
+              <span className="breaking-dot" />
+              {heroWindowLabel}
             </div>
-            <div className="breaking-cta">
-              <a
-                href={heroIncident.officialCheckUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="breaking-btn-primary"
-                onClick={() =>
-                  trackEvent('click_official_check', {
-                    incident_id: heroIncident.id,
-                    service: heroIncident.service,
-                    link_type: heroIncident.linkType,
-                    placement: 'hero',
-                  })
-                }
-              >
-                내 정보 확인하기
-                <Icon name="arrow-right" size={14} />
-              </a>
-              {heroIncident.articleUrl && (
-                <a
-                  href={heroIncident.articleUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="breaking-btn-secondary"
-                  onClick={() =>
-                    trackEvent('click_article', {
-                      incident_id: heroIncident.id,
-                      service: heroIncident.service,
-                      source: heroIncident.articleSource,
-                      placement: 'hero',
-                    })
-                  }
-                >
-                  기사 원문
-                </a>
-              )}
+            <div className="breaking-slots">
+              {heroIncidents.map((item, idx) => (
+                <div key={item.id} className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}>
+                  <div className="bslot-top">
+                    <div className="bslot-title-wrap">
+                      <span className="bslot-rank mono">0{idx + 1}</span>
+                      <h2 className="bslot-co">{item.service}</h2>
+                      <span className="bslot-date mono">
+                        {item.announcedDate.slice(5).replace('-', '.')}
+                      </span>
+                    </div>
+                    <div className="bslot-scale">{item.affectedLabel}</div>
+                  </div>
+                  <p className="bslot-desc">{item.summary}</p>
+                  <div className="bslot-cta">
+                    <a
+                      href={item.officialCheckUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`bslot-btn-primary ${idx === 1 ? 'is-second' : ''}`}
+                      onClick={() =>
+                        trackEvent('click_official_check', {
+                          incident_id: item.id,
+                          service: item.service,
+                          link_type: item.linkType,
+                          placement: `hero_${idx + 1}`,
+                        })
+                      }
+                    >
+                      내 정보 확인하기
+                      <Icon name="arrow-right" size={13} />
+                    </a>
+                    {item.articleUrl && (
+                      <a
+                        href={item.articleUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bslot-btn-ghost"
+                        onClick={() =>
+                          trackEvent('click_article', {
+                            incident_id: item.id,
+                            service: item.service,
+                            source: item.articleSource,
+                            placement: `hero_${idx + 1}`,
+                          })
+                        }
+                      >
+                        기사
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
