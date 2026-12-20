@@ -309,9 +309,9 @@ export default function App() {
     <div className="app-shell">
       {/* Breaking Ticker */}
       <div className="ticker-bar" aria-label="최신 주요 개인정보 유출 속보">
-        <span className="ticker-label">
-          <span className="ticker-pulse" />
-          속보
+        <span className="ticker-label mono">
+          <Icon name="broadcast" size={13} />
+          BREACH LOG
         </span>
         <div className="ticker-track-wrap">
           <div className="ticker-track">
