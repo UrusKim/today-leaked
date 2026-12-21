@@ -192,6 +192,11 @@ export default function App() {
     }, 320);
   };
 
+  const scrollToTop = () => {
+    trackEvent('dock_scroll_top_click');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const openInstall = (placement: 'header' | 'dock') => {
     setInstallTrigger((n) => n + 1);
     trackEvent('pwa_download_click', { placement });
@@ -865,30 +870,45 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Bottom Dock */}
+      {/* Mobile Bottom Dock — center slot aligned with Samsung Internet Go-To-Top overlay */}
       <nav
         className={`mobile-dock ${isStandaloneApp ? 'no-install' : ''}`}
         aria-label="빠른 실행"
       >
-        <button type="button" className="dock-btn is-kakao" onClick={() => handleKakaoShare('dock')}>
-          <Icon name="chat-fill" size={15} />
-          카톡 공유
-        </button>
-        <button type="button" className="dock-btn" onClick={() => openBoard('dock')}>
-          <Icon name="megaphone" size={14} />
-          <span>유출 제보</span>
-          {boardCount > 0 && <span className="dock-cnt">{boardCount}</span>}
-        </button>
-        <button type="button" className="dock-btn" onClick={focusSearch}>
-          <Icon name="search" size={15} />
-          <span>검색</span>
-        </button>
-        {!isStandaloneApp && (
-          <button type="button" className="dock-btn is-install" onClick={() => openInstall('dock')}>
-            <Icon name="download" size={15} />
-            <span>앱 설치</span>
+        <div className={`dock-side ${isStandaloneApp ? 'is-single' : ''}`}>
+          <button type="button" className="dock-btn is-kakao" onClick={() => handleKakaoShare('dock')}>
+            <Icon name="chat-fill" size={14} />
+            <span>카톡 공유</span>
           </button>
-        )}
+          {!isStandaloneApp && (
+            <button type="button" className="dock-btn is-install" onClick={() => openInstall('dock')}>
+              <Icon name="download" size={13} />
+              <span>설치</span>
+            </button>
+          )}
+        </div>
+
+        <button
+          type="button"
+          className="dock-btn is-top"
+          onClick={scrollToTop}
+          aria-label="맨 위로 이동"
+          title="맨 위로"
+        >
+          <Icon name="arrow-up" size={16} />
+        </button>
+
+        <div className="dock-side">
+          <button type="button" className="dock-btn" onClick={() => openBoard('dock')}>
+            <Icon name="megaphone" size={13} />
+            <span>제보</span>
+            {boardCount > 0 && <span className="dock-cnt">{boardCount}</span>}
+          </button>
+          <button type="button" className="dock-btn" onClick={focusSearch}>
+            <Icon name="search" size={13} />
+            <span>검색</span>
+          </button>
+        </div>
       </nav>
 
       <BoardModal open={showBoard} onClose={() => setShowBoard(false)} onCountChange={setBoardCount} />

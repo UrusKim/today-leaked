@@ -2317,27 +2317,54 @@ button {
     border-top: 1px solid #1e222d;
     padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
     display: grid;
-    grid-template-columns: 1.15fr 1.15fr 0.78fr 0.95fr;
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+    align-items: stretch;
     gap: 6px;
   }
 
-  .mobile-dock.no-install {
-    grid-template-columns: 1.5fr 1fr 1fr;
+  .dock-side {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .dock-side.is-single {
+    grid-template-columns: 1fr;
   }
 
   .dock-btn {
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink-2);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     border-radius: 10px;
     padding: 10px 4px;
+    min-width: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
+  }
+
+  .dock-side.is-single .dock-btn {
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .dock-btn.is-top {
+    border-radius: 999px;
+    background: #171b24;
+    border-color: #2a3042;
+    color: var(--muted);
+    padding: 0;
+  }
+
+  .dock-btn.is-top:active {
+    background: var(--surface-hover);
+    color: #fff;
   }
 
   .dock-btn.is-kakao {
