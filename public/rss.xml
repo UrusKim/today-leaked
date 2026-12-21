@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 21 Dec 2026 16:51:46 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 17:34:20 +0900</lastBuildDate>
+    <item>
+      <title>[현대차증권] 현대차증권 개인정보 유출 (1만 9,225명 (현대차증권 고객))</title>
+      <link>https://leakedtoday.com/breach/hmsec-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/hmsec-2026-12/</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>금융·결제</category>
+      <description>현대차증권에서 12월 18일 오후 11시경 모바일 홈페이지 비로그인 일반고객 조회 서비스를 노린 외부 해킹 시도가 발생해 고객 1만 9,225명의 개인정보(아이디·계좌번호·한글/영문 성명·생년월일·휴대전화번호·자택전화번호·자택주소·이메일 및 암호화된 실명확인번호·계좌비밀번호 등 최대 11개 항목, 고객별 상이)가 유출되었습니다. 현대차증권은 이상 접근 포착 약 30분 만에 공격 IP를 차단하고 관련 서비스를 중단했으며 19일 오후 3시 30분 유출 정황을 최종 확인해 금융당국에 신고했습니다. 실명확인번호와 계좌비밀번호는 복호화 불가능한 암호화 상태로 유출되어 현재까지 금전적·2차 피해는 확인되지 않았으며, 피해 대상자 개별 문자 안내·유출 조회 서비스·전담 상담센터 운영 및 고객 보상안 마련을 추진하고 있습니다. / 유출 항목: 아이디(ID), 계좌번호, 성명(한글·영문), 생년월일, 휴대전화번호, 자택전화번호, 자택주소, 이메일, 실명확인번호(암호화), 계좌비밀번호(암호화) / 확인 방법: 피해 대상자 개별 문자 안내, 현대차증권 공식 홈페이지·MTS 내 유출 항목 조회 서비스 및 전담 상담센터·스마트금융센터(1588-6655) 확인 (홈페이지 긴급 점검 중에는 MTS 이용)</description>
+    </item>
     <item>
       <title>[메가존] 호스팅케이알 (Hosting.kr) 개인정보 유출 (도메인 소유자·관리자 변경 신청 일부 고객 (규모 미공개))</title>
       <link>https://leakedtoday.com/breach/hostingkr-2026-12/</link>
