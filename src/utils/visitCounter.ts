@@ -65,12 +65,19 @@ function detectTrafficSourceKey(): string {
 
     const ua = navigator.userAgent || '';
     if (/KAKAOTALK/i.test(ua)) return 'app:kakaotalk';
+    if (/KAKAOWORK/i.test(ua)) return 'app:kakaowork';
     if (/NAVER\(|NAVER\//i.test(ua)) return 'app:naver';
     if (/DaumApps/i.test(ua)) return 'app:daum';
     if (/Instagram/i.test(ua)) return 'app:instagram';
     if (/Barcelona|Threads/i.test(ua)) return 'app:threads';
     if (/FBAN|FBAV/i.test(ua)) return 'app:facebook';
     if (/Line\//i.test(ua)) return 'app:line';
+    if (/Slack/i.test(ua)) return 'app:slack';
+    if (/Discord/i.test(ua)) return 'app:discord';
+    if (/Teams\//i.test(ua)) return 'app:teams';
+    if (/JANDI/i.test(ua)) return 'app:jandi';
+    if (/Dooray/i.test(ua)) return 'app:dooray';
+    if (/Telegram/i.test(ua)) return 'app:telegram';
     if (/everytimeApp/i.test(ua)) return 'app:everytime';
     if (/Blind/i.test(ua)) return 'app:blind';
     if (/BAND/i.test(ua)) return 'app:band';
