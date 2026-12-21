@@ -15,7 +15,7 @@ PUBLIC_DIR = ROOT / "public"
 BREACH_DIR = PUBLIC_DIR / "breach"
 INDEX_HTML = ROOT / "index.html"
 
-SITE_URL = "https://today-leaked.web.app"
+SITE_URL = "https://leakedtoday.com"
 INDEXNOW_KEY = "b4d9e8c3a71f42e695c0d8f31a6e2b74"
 KST = dt.timezone(dt.timedelta(hours=9))
 

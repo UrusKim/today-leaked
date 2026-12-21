@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://today-leaked.web.app/sitemap.xml
+Sitemap: https://leakedtoday.com/sitemap.xml

@@ -129,7 +129,7 @@ export default function App() {
 
   const handleKakaoShare = async (placement: 'header' | 'dock') => {
     trackRtdbEvents(['share:click', `share:${placement}`]);
-    const shareUrl = 'https://today-leaked.web.app/?utm_source=kakao&utm_medium=share';
+    const shareUrl = 'https://leakedtoday.com/?utm_source=kakao&utm_medium=share';
     const shareText = `오늘도 털렸어? — 2025~2026 국내 개인정보 유출 리포트 (${INCIDENTS.length}건)\n내가 쓰는 곳 털렸는지 공식 링크로 바로 확인해 보세요.`;
     if (typeof navigator.share === 'function') {
       try {

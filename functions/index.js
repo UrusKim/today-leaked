@@ -7,8 +7,8 @@ const t3WebhookUrl = defineSecret('TODAY_LEAKED_T3_WEBHOOK_URL');
 const t3WebhookSecret = defineSecret('TODAY_LEAKED_T3_WEBHOOK_SECRET');
 const RTDB_BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
-const SITE_URL = 'https://today-leaked.web.app';
-const ADMIN_URL = 'https://today-leaked.web.app/boadmin';
+const SITE_URL = 'https://leakedtoday.com';
+const ADMIN_URL = 'https://leakedtoday.com/boadmin';
 const ALLOWED_ORIGINS = [
   'https://today-leaked.web.app',
   'https://today-leaked.firebaseapp.com',

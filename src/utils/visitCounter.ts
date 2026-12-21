@@ -39,6 +39,22 @@ function detectTrafficSourceKey(): string {
     if (typeof window === 'undefined') return 'direct';
 
     const params = new URLSearchParams(window.location.search);
+    const redirectedRef = sanitizeSourceSegment(params.get('_r') || '', 56);
+    if (redirectedRef) {
+      try {
+        params.delete('_r');
+        const nextSearch = params.toString();
+        const cleanUrl =
+          window.location.pathname +
+          (nextSearch ? `?${nextSearch}` : '') +
+          window.location.hash;
+        window.history.replaceState(null, '', cleanUrl);
+      } catch {
+        // ignore history errors
+      }
+      return `ref:${redirectedRef}`;
+    }
+
     const utmSource = sanitizeSourceSegment(params.get('utm_source') || '', 28);
     if (utmSource) {
       const utmMedium = sanitizeSourceSegment(params.get('utm_medium') || '', 24);
