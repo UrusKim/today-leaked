@@ -6,7 +6,7 @@
     <atom:link href="https://today-leaked.web.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 21 Dec 2026 13:06:50 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 13:22:00 +0900</lastBuildDate>
     <item>
       <title>[한국산업인력공단] 국가직무능력표준(NCS) · 직무능력은행 개인정보 유출 (8만 839명 (NCS · 직무능력은행 회원))</title>
       <link>https://today-leaked.web.app/breach/hrdkorea-ncs-2026-12/</link>
@@ -141,7 +141,7 @@
       <guid isPermaLink="true">https://today-leaked.web.app/breach/sangsangin-plus-2026-12/</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <category>금융·결제</category>
-      <description>11월 말 전자결재시스템 해킹 이후 추가 조사 과정에서 고객 성명·ID는 물론 계좌번호와 4자리 통장 비밀번호까지 유출되었을 가능성이 확인되어 12월 18일 긴급 공지했습니다. / 유출 항목: 계좌번호, 4자리 통장 비밀번호, 성명, 사용자 ID / 확인 방법: 상상인플러스저축은행 공식 홈페이지 공지 및 개별 통지 확인 후 즉시 비밀번호 변경</description>
+      <description>11월 말 전자결재시스템 해킹 이후 추가 조사 과정에서 고객 성명·ID는 물론 계좌번호와 4자리 통장 비밀번호까지 유출되었을 가능성이 확인되어 12월 18일 긴급 공지했습니다. / 유출 항목: 계좌번호, 4자리 통장 비밀번호, 성명, 사용자 ID / 확인 방법: 상상인플러스저축은행 공식 유출 공지 원문 및 공식 홈페이지(sangsanginplussb.com) &#x27;개인(신용)정보 유출여부 조회&#x27; 본인인증 확인</description>
     </item>
     <item>
       <title>[한국경제신문] 한국경제 KED Global (영문 플랫폼) 개인정보 유출 (약 4만 8,992건 (회원 4,699·구독자 4만 4,293명))</title>

@@ -421,8 +421,10 @@ export default function App() {
                 const ctaLabel =
                   item.linkType === 'lookup'
                     ? '내 정보 유출 조회'
-                    : item.linkType === 'notice' || item.linkType === 'board'
-                    ? '공식 공지 확인'
+                    : item.linkType === 'notice'
+                    ? '공식 공지 원문'
+                    : item.linkType === 'board'
+                    ? '공식 공지 게시판'
                     : '공식 사이트 이동';
 
                 return (

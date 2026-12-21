@@ -51,7 +51,8 @@ function getMicroRiskBadge(incident: BreachIncident): string | null {
 
 function getCta(linkType: BreachIncident['linkType']) {
   if (linkType === 'lookup') return { label: '내 정보 유출 조회', primary: true };
-  if (linkType === 'notice' || linkType === 'board') return { label: '공식 공지 확인', primary: true };
+  if (linkType === 'notice') return { label: '공식 공지 원문', primary: true };
+  if (linkType === 'board') return { label: '공식 공지 게시판', primary: false };
   return { label: '공식 사이트 이동', primary: false };
 }
 
