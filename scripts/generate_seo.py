@@ -175,6 +175,8 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="naver-site-verification" content="73e4e7d7618ac99ca876aec3123660967b0440bf" />
+    <meta name="google-adsense-account" content="ca-pub-2137890452718527" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2137890452718527" crossorigin="anonymous"></script>
     <title>{html.escape(page_title)}</title>
     <link rel="canonical" href="{html.escape(page_url)}" />
     <link rel="alternate" type="application/rss+xml" title="오늘도 털렸어? 개인정보 유출 타임라인 RSS" href="{SITE_URL}/rss.xml" />
