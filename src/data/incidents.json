@@ -1,5 +1,41 @@
 [
   {
+    "id": "hostingkr-2026-12",
+    "company": "메가존",
+    "service": "호스팅케이알 (Hosting.kr)",
+    "occurredDate": "2026-12-17",
+    "announcedDate": "2026-12-21",
+    "incidentPeriod": "2026-12-17 발생 / 12-21 공지",
+    "category": "솔루션·공급망",
+    "severity": "medium",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "도메인 소유자·관리자 변경 신청 일부 고객 (규모 미공개)",
+    "leakedItems": [
+      "이름",
+      "이메일",
+      "도메인 명"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부의 불법적인 접근 시도 (도메인 소유자·관리자 변경 신청 정보 유출)",
+    "summary": "메가존(주)이 운영하는 도메인·호스팅 서비스 호스팅케이알(Hosting.kr)에 12월 17일 외부의 불법적인 접근 시도가 발생해 도메인 소유자·관리자 변경을 신청한 일부 고객의 이름, 이메일, 도메인 명이 유출되었습니다. 전화번호·계좌번호·비밀번호 등 기타 개인정보는 수집하지 않아 유출되지 않았으며, 접속 경로 차단·긴급 보안 패치 적용과 함께 피해 대상자 이메일 개별 안내 및 전용 유출 여부 조회 페이지(privacy.hosting.kr)를 운영하고 있습니다.",
+    "officialCheckUrl": "https://privacy.hosting.kr/",
+    "officialCheckLabel": "호스팅케이알 개인정보 유출 피해 여부 조회",
+    "linkType": "lookup",
+    "checkStatus": "active",
+    "checkGuide": "호스팅케이알 전용 유출 조회 페이지(privacy.hosting.kr)에서 이름·이메일 입력으로 대상 여부 직접 확인 및 고객센터(1644-7378)·온라인 1:1 문의 이용",
+    "hotline": "1644-7378",
+    "articleTitle": "[공지] 개인정보 유출 사실 안내 및 사과의 말씀드립니다.",
+    "articleSource": "호스팅케이알 공식 공지",
+    "articleUrl": "https://help.hosting.kr/hc/ko/articles/65611878527129",
+    "actionTips": [
+      "도메인 만료, 연장 결제, 소유권 확인 등을 내세운 호스팅케이알 사칭 이메일의 출처 불명 링크를 누르거나 계정 정보를 입력하지 마세요.",
+      "도메인 무단 이전을 방지하기 위해 호스팅케이알 [나의서비스]에서 도메인 잠금(Lock) 설정과 2단계 인증(2FA)을 활성화하세요."
+    ]
+  },
+  {
     "id": "hrdkorea-ncs-2026-12",
     "company": "한국산업인력공단",
     "service": "국가직무능력표준(NCS) · 직무능력은행",
