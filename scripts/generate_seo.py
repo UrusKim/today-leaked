@@ -265,7 +265,9 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
       <footer class="foot">
         <span>오늘도 털렸어? · Made by 407 Lab · 개인정보 입력·수집 0%</span>
         <span>
-          <a href="mailto:407figma@gmail.com" style="color:#d1d5db;margin-right:10px">문의·제안: 407figma@gmail.com</a>
+          <a href="/about/" style="color:#9aa3b8;margin-right:10px">서비스 소개</a>
+          <a href="/privacy/" style="color:#9aa3b8;margin-right:10px">개인정보처리방침</a>
+          <a href="mailto:407figma@gmail.com" style="color:#d1d5db;margin-right:10px">407figma@gmail.com</a>
           <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer" style="color:#fca5a5">KISA 털린 내 정보 찾기 ↗</a>
         </span>
       </footer>
@@ -341,14 +343,26 @@ def main() -> None:
             newline="\n",
         )
 
-    # 4. sitemap.xml (root + all 68 breach landing pages = 69 URLs)
+    # 4. sitemap.xml (root + /about/ + /privacy/ + all breach landing pages)
     sitemap_entries = [
         "  <url>\n"
         f"    <loc>{SITE_URL}/</loc>\n"
         f"    <lastmod>{latest_date}</lastmod>\n"
         "    <changefreq>daily</changefreq>\n"
         "    <priority>1.0</priority>\n"
-        "  </url>"
+        "  </url>",
+        "  <url>\n"
+        f"    <loc>{SITE_URL}/about/</loc>\n"
+        f"    <lastmod>{latest_date}</lastmod>\n"
+        "    <changefreq>monthly</changefreq>\n"
+        "    <priority>0.5</priority>\n"
+        "  </url>",
+        "  <url>\n"
+        f"    <loc>{SITE_URL}/privacy/</loc>\n"
+        f"    <lastmod>{latest_date}</lastmod>\n"
+        "    <changefreq>monthly</changefreq>\n"
+        "    <priority>0.5</priority>\n"
+        "  </url>",
     ]
     for inc in incidents_sorted:
         lm = inc.get("announcedDate") or inc.get("occurredDate") or latest_date

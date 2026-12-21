@@ -795,6 +795,10 @@ export default function App() {
               <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0% · Made by <strong>407 Lab</strong>
             </span>
             <span className="footer-right">
+              <a href="/about/" className="footer-link">서비스 소개</a>
+              <span className="footer-sep">·</span>
+              <a href="/privacy/" className="footer-link">개인정보처리방침</a>
+              <span className="footer-sep">·</span>
               <a href="mailto:407figma@gmail.com" className="footer-mail">
                 <Icon name="envelope" size={12} />
                 문의·제안: 407figma@gmail.com

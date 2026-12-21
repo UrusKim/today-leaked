@@ -12,6 +12,8 @@ const ADMIN_URL = 'https://today-leaked.web.app/boadmin';
 const ALLOWED_ORIGINS = [
   'https://today-leaked.web.app',
   'https://today-leaked.firebaseapp.com',
+  'https://leakedtoday.com',
+  'https://www.leakedtoday.com',
 ];
 
 const notifiedKeys = new Map();

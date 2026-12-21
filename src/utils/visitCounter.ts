@@ -53,7 +53,9 @@ function detectTrafficSourceKey(): string {
         const isSelf =
           refHost === selfHost ||
           refHost === 'today-leaked.web.app' ||
-          refHost === 'today-leaked.firebaseapp.com';
+          refHost === 'today-leaked.firebaseapp.com' ||
+          refHost === 'leakedtoday.com' ||
+          refHost === 'www.leakedtoday.com';
         if (refHost && !isSelf) {
           const cleanHost = sanitizeSourceSegment(refHost, 56);
           if (cleanHost) return `ref:${cleanHost}`;
