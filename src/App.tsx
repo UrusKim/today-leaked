@@ -792,7 +792,7 @@ export default function App() {
             <span>
               <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0%
             </span>
-            <span>기준일 2026.12.20 · 언론 보도·기업 공지·개보위 발표 기반</span>
+            <span>기준일 2026.12.21 · 언론 보도·기업 공지·개보위 발표 기반</span>
           </div>
         </div>
       </footer>
