@@ -792,9 +792,16 @@ export default function App() {
           </details>
           <div className="footer-note">
             <span>
-              <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0%
+              <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0% · Made by <strong>407 Lab</strong>
             </span>
-            <span>기준일 2026.12.21 · 언론 보도·기업 공지·개보위 발표 기반</span>
+            <span className="footer-right">
+              <a href="mailto:407figma@gmail.com" className="footer-mail">
+                <Icon name="envelope" size={12} />
+                문의·제안: 407figma@gmail.com
+              </a>
+              <span className="footer-sep">·</span>
+              <span>기준일 2026.12.21 · 언론 보도·기업 공지·개보위 발표 기반</span>
+            </span>
           </div>
         </div>
       </footer>

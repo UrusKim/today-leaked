@@ -263,8 +263,11 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
         <div class="rels">{related_html}</div>
       </section>
       <footer class="foot">
-        <span>오늘도 털렸어? · 개인정보 입력·수집 0%</span>
-        <span><a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer" style="color:#fca5a5">KISA 털린 내 정보 찾기 ↗</a></span>
+        <span>오늘도 털렸어? · Made by 407 Lab · 개인정보 입력·수집 0%</span>
+        <span>
+          <a href="mailto:407figma@gmail.com" style="color:#d1d5db;margin-right:10px">문의·제안: 407figma@gmail.com</a>
+          <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer" style="color:#fca5a5">KISA 털린 내 정보 찾기 ↗</a>
+        </span>
       </footer>
     </div>
   </body>
