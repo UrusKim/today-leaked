@@ -3325,6 +3325,118 @@
     ]
   },
   {
+    "id": "airpremia-mixpanel-2026-12",
+    "company": "에어프레미아",
+    "service": "에어프레미아 (웹·앱 이용분석 믹스패널)",
+    "occurredDate": "2026-11-26",
+    "announcedDate": "2026-12-10",
+    "incidentPeriod": "2026-11-26~12-01 침해 / 12-09 통보 / 12-10 공지 / 12-12 보도",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": null,
+    "affectedLabel": "웹·앱 이용 회원·비회원 (규모 조사 중)",
+    "leakedItems": [
+      "고객번호·회원 등급",
+      "이름(성·이름)",
+      "생년월일·성별·국적",
+      "이메일 주소",
+      "전화번호",
+      "접속 환경·이용 행동 정보"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부 웹·앱 이용 분석 서비스 제공사 '믹스패널(Mixpanel)' 해킹에 따른 고객 데이터 외부 반출",
+    "summary": "항공사 에어프레미아의 웹사이트·모바일 앱 이용 분석을 담당하는 외부 서비스 제공사 믹스패널(Mixpanel)에서 2026년 11월 26일 외부 불법 접근이 발생해 관련 데이터가 반출되었습니다. 에어프레미아는 12월 9일 믹스패널로부터 통보를 받고 12월 10일 긴급 공지를 게시했으며, 연동 개시 이후 2026년 12월 7일까지 웹·앱을 이용한 회원·비회원이 안내 대상입니다. 회원의 경우 고객번호·회원 등급·생년월일·이메일·성명·성별·국적·전화번호와 접속 환경·이용 행동 정보가 포함되었을 가능성이 있으며, 항공권 예약정보·여권정보·결제정보는 포함되지 않았습니다. 회사는 서비스 연동 인증 정보 교체 및 위협 정보 차단 조치를 완료하고 정확한 피해 규모를 조사 중입니다.",
+    "officialCheckUrl": "https://www.airpremia.com/a/ko/customer/notice/828",
+    "officialCheckLabel": "에어프레미아 공식 개인정보 유출 안내문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "에어프레미아 공식 공지사항 원문(공지 828번) 및 대상 고객 순차 개별 안내 확인, 고객센터(1800-2626) 문의",
+    "hotline": "1800-2626",
+    "articleTitle": "에어프레미아, 메타엠 이어 믹스패널 해킹으로 개인정보 유출…잇단 공급망 보안사고",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210194",
+    "actionTips": [
+      "항공권 예약 변경·환불·보상 등을 사칭해 금전 이체나 금융·개인정보 입력을 요구하는 전화·문자·이메일에 절대 응하지 마세요.",
+      "출처가 불분명한 URL이나 첨부파일은 열지 말고, 항공권 관련 확인은 반드시 공식 홈페이지(airpremia.com)와 고객센터(1800-2626)를 이용하세요."
+    ]
+  },
+  {
+    "id": "mfds-data-2026-12",
+    "company": "식품의약품안전처",
+    "service": "식의약 데이터포털 (오픈API)",
+    "occurredDate": "2026-12-08",
+    "announcedDate": "2026-12-10",
+    "incidentPeriod": "2026-12-08 인지 / 12-10 사과문 게시 / 12-11~13 보도",
+    "category": "공공·인프라",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": 118,
+    "affectedLabel": "118명 (의료인 등)",
+    "leakedItems": [
+      "성명(실명)",
+      "소속 의료기관·근무처",
+      "상세 주소",
+      "의료제품 행정처분 위반 내용"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "공공데이터 오픈API '의료제품 행정처분' 개방 과정의 개인정보 비식별화 누락",
+    "summary": "식품의약품안전처가 '식의약 데이터포털'을 통해 오픈API 형태로 개방하던 의료제품 행정처분 정보의 처분 사유(위반내용) 항목에 비식별화 조치가 누락되면서 의료인 등 118명의 실명·소속·상세 주소 등 개인정보가 민간 플랫폼을 통해 외부에 노출되었습니다. 식약처는 2026년 12월 8일 노출 사실을 인지한 즉시 행정처분 데이터 내 위반내용 항목을 삭제하고 민간 플랫폼의 공표 내용을 비공개 전환했으며, 12월 10일 공식 사과문을 게시하고 외부 공개 데이터 전수 점검에 착수했습니다.",
+    "officialCheckUrl": "https://data.mfds.go.kr/blbd/2/98",
+    "officialCheckLabel": "식의약 데이터포털 공식 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "식의약 데이터포털 공식 공지사항('개인정보 노출에 대한 사과문') 및 식약처 정보화도움터(043-234-3100) 확인",
+    "hotline": "043-234-3100",
+    "articleTitle": "식약처, 공공데이터 개방 과정서 개인정보 118건 노출",
+    "articleSource": "보안뉴스",
+    "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=147965",
+    "actionTips": [
+      "식약처·보건당국·행정처분 관련 안내를 사칭해 출처 불명 링크 클릭이나 금융·개인정보 입력을 요구하는 보이스피싱·파밍 문자에 주의하세요.",
+      "명의도용 방지서비스(엠세이퍼 등)를 통해 본인 명의의 부정 이용 여부를 수시로 확인하세요."
+    ]
+  },
+  {
+    "id": "scourt-portal-2026-12",
+    "company": "법원행정처",
+    "service": "사법정보공개포털 (종합법률정보 판례 검색)",
+    "occurredDate": "2026-12-07",
+    "announcedDate": "2026-12-10",
+    "incidentPeriod": "2026-12-07 발생·인지 / 12-10 공지 / 12-11 보도",
+    "category": "공공·인프라",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": 29,
+    "affectedLabel": "29명 (대법원 비공개 판례 21건)",
+    "leakedItems": [
+      "성명 (29명)",
+      "형 선고 내역 (1명)"
+    ],
+    "riskTags": [
+      "상담·이력서"
+    ],
+    "cause": "사법정보공개포털 종합법률정보 판례 검색 서비스 비정상 우회 경로를 통한 비공개 판례 열람",
+    "summary": "법원행정처가 운영하는 사법정보공개포털의 종합법률정보 판례 검색 서비스에서 2026년 12월 7일 오후 3시 57분경 비정상적인 우회 경로를 통해 비공개 대상 대법원 판례 데이터 21건(2025년 1월 9일~2026년 6월 25일 선고)이 열람되면서 29명의 성명과 1명의 형 선고 내역이 유출되었습니다. 법원행정처는 우회 경로 차단 등 긴급 시스템 개선을 완료하고 해당 판례를 열람한 이용자에게 연락해 데이터 전량 삭제를 확인했으며, 12월 10일 대법원 홈페이지에 공식 안내·사과문을 게시했습니다.",
+    "officialCheckUrl": "https://www.scourt.go.kr/portal/news/NewsViewAction.work?pageIndex=1&gubun=3&seqnum=2921",
+    "officialCheckLabel": "대법원·법원행정처 공식 개인정보 유출 안내문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "대법원 공식 새소식('개인정보 유출에 대한 안내') 확인 및 법원행정처 사법정보화실(02-3480-1715 / privacy00@scourt.go.kr) 문의",
+    "hotline": "02-3480-1715",
+    "articleTitle": "법원행정처, 사법정보공개포털 판례 검색 비공개 대상 데이터 열람 유출",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42202",
+    "actionTips": [
+      "법원·검찰·사법기관을 사칭해 사건 조회나 출석·벌금 납부를 빌미로 링크 클릭이나 앱 설치를 요구하는 보이스피싱·스미싱에 주의하세요.",
+      "피해가 의심되는 경우 법원행정처 정보화운영담당관실(02-3480-1715) 또는 개인정보침해신고센터(118)로 문의하세요."
+    ]
+  },
+  {
     "id": "emrocloud-2026-12",
     "company": "엠로",
     "service": "엠로클라우드 (공급망 관리 SRM)",
@@ -5551,6 +5663,42 @@
     ]
   },
   {
+    "id": "mfds-nedrug-2026-10",
+    "company": "식품의약품안전처",
+    "service": "의약품안전나라 (임상시험결과 보고)",
+    "occurredDate": "2026-10-12",
+    "announcedDate": "2026-10-14",
+    "incidentPeriod": "2026-10-12 발생·인지 / 10-14 공지 / 10-15 보도",
+    "category": "공공·인프라",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": 1195,
+    "affectedLabel": "1,195명 (임상시험 보고 담당자)",
+    "leakedItems": [
+      "이름",
+      "휴대전화번호",
+      "이메일 주소"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "의약품안전나라 홈페이지 비정상적 외부 접근을 통한 임상시험 정보 유출",
+    "summary": "식품의약품안전처가 운영하는 의약품 통합정보 포털 '의약품안전나라'에서 2026년 10월 12일 자정 무렵 외부의 비정상적인 접근으로 홈페이지 내 임상시험결과 보고 정보가 유출되어 보고 담당자 1,195명의 이름·휴대전화번호·이메일 등 3개 항목이 빠져나갔습니다. 식약처는 시스템 검증 기능 강화, 불필요 항목 조회 내용 삭제, 취약점 점검·보완 조치를 완료하고 개인정보보호위원회에 신고했으며, 10월 14일 공식 공지사항에 사과문을 게시했습니다.",
+    "officialCheckUrl": "https://nedrug.mfds.go.kr/bbs/23/1151",
+    "officialCheckLabel": "의약품안전나라 공식 개인정보 유출 사과문 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "의약품안전나라 공식 공지사항 원문(게시글 1151번) 확인 및 한국의약품안전관리원 상담센터(1544-9563 / nedrug@drugsafe.or.kr) 문의",
+    "hotline": "1544-9563",
+    "articleTitle": "식약처 의약품안전나라 개인정보 1195명 유출…\"머리 숙여 사과\"",
+    "articleSource": "머니투데이",
+    "articleUrl": "https://www.mt.co.kr/thebio/2026/10/15/2026101510252389643",
+    "actionTips": [
+      "식약처·의약품안전나라·임상시험 관련 안내를 사칭한 문자·이메일의 출처 불명 링크를 누르지 마세요.",
+      "명의도용 방지서비스(엠세이퍼 등)를 통해 본인 명의 부정 이용 여부를 주기적으로 점검하세요."
+    ]
+  },
+  {
     "id": "hanabank-2026-10",
     "company": "하나은행",
     "service": "하나은행 (영업지원시스템 ODS)",
@@ -5999,6 +6147,43 @@
     "articleUrl": "https://www.hani.co.kr/arti/economy/it/1291435.html",
     "actionTips": [
       "소속 학교·담당 학년을 언급하며 학부모·교육청·교재사를 사칭하는 보이스피싱·스미싱에 주의하세요."
+    ]
+  },
+  {
+    "id": "chest-2026-03",
+    "company": "사회복지공동모금회",
+    "service": "사랑의열매 (공익법인 결산 공시)",
+    "occurredDate": "2025-04-25",
+    "announcedDate": "2026-03-06",
+    "incidentPeriod": "2025-04-25 게시·노출 / 2026-03-04 인지·삭제 / 03-06 개보위 신고·보도",
+    "category": "공공·인프라",
+    "severity": "critical",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": 647,
+    "affectedLabel": "647명 (2천만원 이상 고액 기부자)",
+    "leakedItems": [
+      "실명",
+      "주민등록번호",
+      "기부 금액"
+    ],
+    "riskTags": [
+      "주민·신분증"
+    ],
+    "cause": "홈페이지 '2024년 공익법인 결산서류 공시자료' 첨부파일 등록 시 개인정보 비식별화(마스킹) 누락",
+    "summary": "사회복지공동모금회 '사랑의열매'가 2025년 4월 25일 공식 홈페이지에 '2024년 공익법인 결산서류 공시자료' 첨부파일을 게시하는 과정에서 비식별화(마스킹) 처리를 누락해, 2,000만 원 이상 고액 기부자 647명의 실명·주민등록번호·기부금액이 약 11개월(314일) 동안 그대로 노출되었습니다. 모금회는 2026년 3월 4일 저녁 이를 인지해 즉시 파일을 삭제하고 3월 6일 개인정보보호위원회에 신고했으며, 피해 기부자 개별 사과·통지 및 명의도용 방지 서비스 지원, 2차 피해 발생 시 법령에 따른 보상을 안내했습니다.",
+    "officialCheckUrl": "https://www.chest.or.kr/bbs/1000/initPostList.do",
+    "officialCheckLabel": "사랑의열매 공식 공지사항 게시판",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "사랑의열매 공식 홈페이지 공지사항 및 피해 기부자 개별 통지 확인, 나눔콜센터(080-890-1212) 문의",
+    "hotline": "080-890-1212",
+    "articleTitle": "고액기부자 600명 개인정보 노출... 사랑의열매, 1년간 몰랐다",
+    "articleSource": "조선일보",
+    "articleUrl": "https://www.chosun.com/national/national_general/2026/03/06/QAB4UMNDVZGS3NV4TGNNL4C7KA/",
+    "actionTips": [
+      "주민등록번호가 노출된 피해 대상자는 금융결제원 계좌정보통합관리서비스 및 엠세이퍼(명의도용방지서비스)에서 비대면 계좌 개설·휴대전화 개통 차단 서비스를 설정하세요.",
+      "사랑의열매 기부금 영수증·세무·피해 보상을 사칭해 금융정보나 인증번호를 요구하는 보이스피싱·스미싱에 각별히 주의하세요."
     ]
   },
   {
