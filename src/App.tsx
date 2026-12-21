@@ -9,6 +9,9 @@ import { BoardModal } from './components/BoardModal';
 import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 import { trackEvent, trackRtdbEvents } from './utils/analytics';
 
+declare const __LAST_UPDATED__: string;
+declare const __LAST_UPDATED_DATE__: string;
+
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])];
 
 type TabMode = 'major' | 'all' | 'direct' | 'delayed';
@@ -275,11 +278,6 @@ export default function App() {
     return Math.round(lags.reduce((a, b) => a + b, 0) / lags.length);
   }, []);
 
-  const latestAnnounced = useMemo(
-    () => [...INCIDENTS].sort((a, b) => b.announcedDate.localeCompare(a.announcedDate))[0],
-    []
-  );
-  const daysSinceLatest = getDaysSince(latestAnnounced.announcedDate);
   const decCount = useMemo(
     () => INCIDENTS.filter((i) => i[dateField].startsWith('2026-12')).length,
     [dateField]
@@ -380,7 +378,7 @@ export default function App() {
             </div>
             <p className="nr-brand-sub">
               <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
-              마지막 공지 <strong className="mono">{daysSinceLatest === 0 ? '오늘' : `D+${daysSinceLatest}`}</strong>
+              Last update <strong className="mono">{__LAST_UPDATED__}</strong>
             </p>
           </div>
 
@@ -864,7 +862,7 @@ export default function App() {
                 문의·제안: 407figma@gmail.com
               </a>
               <span className="footer-sep">·</span>
-              <span>기준일 2026.12.21 · 언론 보도·기업 공지·개보위 발표 기반</span>
+              <span>기준일 {__LAST_UPDATED_DATE__} · 언론 보도·기업 공지·개보위 발표 기반</span>
             </span>
           </div>
         </div>
