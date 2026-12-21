@@ -6,7 +6,7 @@
     <atom:link href="https://today-leaked.web.app/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 21 Dec 2026 10:06:54 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:42:18 +0900</lastBuildDate>
     <item>
       <title>[한국산업인력공단] 국가직무능력표준(NCS) · 직무능력은행 개인정보 유출 (8만 839명 (NCS · 직무능력은행 회원))</title>
       <link>https://today-leaked.web.app/breach/hrdkorea-ncs-2026-12/</link>
@@ -888,6 +888,14 @@
       <description>순천제일대학교 내부 회계시스템 취약점을 노린 외부 해킹으로 교직원 430명의 성명과 주민등록번호(외국인등록번호)가 유출된 사실이 최종 원인 조사 결과를 통해 12월 8일 공지되었습니다. / 유출 항목: 성명, 주민등록번호·외국인등록번호 / 확인 방법: 순천제일대학교 공식 공지사항(‘개인정보 유출 사고 원인 조사 결과 및 조치 완료 안내’) 확인</description>
     </item>
     <item>
+      <title>[행정안전부] 행정업무용 이메일 시스템 (국가정보자원관리원) 개인정보 유출 (300여 개 계정 비정상 접속 (공무원·메일 내 개인정보))</title>
+      <link>https://today-leaked.web.app/breach/mois-email-2026-11/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/mois-email-2026-11/</guid>
+      <pubDate>Mon, 16 Nov 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>행정안전부가 2026년 11월 9일 유관기관으로부터 행정기관 업무용 이메일 시스템에 대한 외부 해킹 사실을 통보받고 16일 관계기관 정부합동점검에 착수했습니다. 공격자는 일부 지방정부의 취약한 네트워크를 경유해 국가정보자원관리원이 운영하는 행정업무용 이메일 시스템 등의 통합로그인(SSO) 취약점을 악용해 300여 개 계정에 비정상 접속했으며, 행안부는 개인정보보호위원회에 유출 사실을 신고하고 유출 당사자에게 개별 통지했습니다. / 유출 항목: 업무메일 계정 아이디(ID), 공무원 성명, 이메일 본문·첨부파일 내 개인정보 포함 가능 / 확인 방법: 행정안전부 공식 보도자료 및 유출 당사자 개별 통지·국가정보자원관리원 사이버장애지원단(042-250-5590) 확인</description>
+    </item>
+    <item>
       <title>[메타엠 (위탁사 연쇄)] 코인원·번개장터·메가MGC커피·에어프레미아 등 개인정보 유출 (다수 고객사 연쇄 피해)</title>
       <link>https://today-leaked.web.app/breach/metam-supplychain-2026-11/</link>
       <guid isPermaLink="true">https://today-leaked.web.app/breach/metam-supplychain-2026-11/</guid>
@@ -982,6 +990,14 @@
       <pubDate>Fri, 02 Oct 2026 09:00:00 +0900</pubDate>
       <category>금융·결제</category>
       <description>예가람저축은행 서버가 2026년 9월 말 외부 해킹 공격을 받아 고객 5만 24건의 주민등록번호·계좌번호·거래내역·주소·연락처·직장명 등 민감 신용정보가 대규모 유출되었습니다. 초기 공지에서 주민번호·계좌번호 유출 사실을 누락했다가 뒤늦게 수정해 금융당국 현장 점검을 받았습니다. / 유출 항목: 주민등록번호, 계좌번호·거래내역, 성명·생년월일·연락처·주소·직장명 / 확인 방법: 예가람저축은행 공식 사과문 원문 및 고객센터(1877-7788) 확인</description>
+    </item>
+    <item>
+      <title>[행정안전부] 정부24 (어린이포털 · 통합행정포털) 개인정보 유출 (규모 미확정 (추정 100여 명 · 주민번호 36건·계정 55건))</title>
+      <link>https://today-leaked.web.app/breach/gov24-2026-08/</link>
+      <guid isPermaLink="true">https://today-leaked.web.app/breach/gov24-2026-08/</guid>
+      <pubDate>Thu, 20 Aug 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>대한민국 대표 통합행정포털 &#x27;정부24&#x27;에서 사상 처음으로 외부 해킹에 의한 개인정보 유출 사고가 발생했습니다. 2026년 8월 17일 오후 5시 29분경 정부24 내 &#x27;어린이포털&#x27;의 취약 페이지를 통한 공격으로 서버 11개의 메모리 덤프파일 등이 탈취되었으며, 행정안전부는 8월 18일 개인정보보호위원회 신고서에서 주민등록번호 36건·전화번호 3건·정부24 아이디 및 비밀번호 55건의 유출 가능성을 추산했습니다. 다만 메모리 덤프 특성상 개별 피해자 특정이 어려워 조사와 구제에 난항을 겪었으며, 8월 20일 일반 목록에 노출되지 않는 별도 링크로만 사과문을 게시해 9월 25일 언론 보도를 통해 뒤늦게 알려졌습니다. / 유출 항목: 주민등록번호 (36건 추정), 정부24 아이디(ID)·비밀번호 (55건 추정), 전화번호 (3건 추정), 서버 메모리 덤프파일 11개 (성명·이메일 등 혼재 가능) / 확인 방법: 정부24 공식 공지사항 게시판 및 정부24 고객센터(1588-2188)를 통해 피해 의심 사례 접수·안내 확인</description>
     </item>
     <item>
       <title>[한국은행] 한국은행 (연수 수탁업체) 개인정보 유출 (임직원 186명)</title>
