@@ -25,6 +25,14 @@ function getOrCreateVisitorId(): string {
   return id;
 }
 
+const ENTRY_SOURCE_KEY = 'today-leaked:entry_source';
+
+declare global {
+  interface Window {
+    __tlAttr?: { r?: string; from?: string } | null;
+  }
+}
+
 function sanitizeSourceSegment(raw: string, maxLen = 40): string {
   return raw
     .trim()
@@ -34,75 +42,194 @@ function sanitizeSourceSegment(raw: string, maxLen = 40): string {
     .slice(0, maxLen);
 }
 
+function extractHost(urlStr: string): string {
+  if (!urlStr) return '';
+  try {
+    const h = new URL(urlStr).hostname.toLowerCase();
+    if (h) return h;
+  } catch {
+    // fallback for custom schemes such as android-app:// in Safari/WebView
+  }
+  const m = urlStr.match(/^[a-z0-9+.-]+:\/\/([^/?#:]+)/i);
+  return m ? m[1].toLowerCase() : '';
+}
+
+function isSelfHost(host: string): boolean {
+  const selfHost = window.location.hostname.toLowerCase();
+  return (
+    !host ||
+    host === selfHost ||
+    host === 'today-leaked.web.app' ||
+    host === 'today-leaked.firebaseapp.com' ||
+    host === 'leakedtoday.com' ||
+    host === 'www.leakedtoday.com'
+  );
+}
+
+function consumeRedirectAttr(): { r: string; from: string } {
+  const attr = { r: '', from: '' };
+  if (window.__tlAttr) {
+    attr.r = window.__tlAttr.r || '';
+    attr.from = window.__tlAttr.from || '';
+    window.__tlAttr = null;
+  }
+  try {
+    const params = new URLSearchParams(window.location.search);
+    let modified = false;
+    if (params.has('_r')) {
+      if (!attr.r) attr.r = params.get('_r') || '';
+      params.delete('_r');
+      modified = true;
+    }
+    if (params.has('_from')) {
+      if (!attr.from) attr.from = params.get('_from') || '';
+      params.delete('_from');
+      modified = true;
+    }
+    if (modified) {
+      const nextSearch = params.toString();
+      const cleanUrl =
+        window.location.pathname +
+        (nextSearch ? `?${nextSearch}` : '') +
+        window.location.hash;
+      window.history.replaceState(null, '', cleanUrl);
+    }
+  } catch {
+    // ignore history errors
+  }
+  return attr;
+}
+
 function detectTrafficSourceKey(): string {
   try {
-    if (typeof window === 'undefined') return 'direct';
+    if (typeof window === 'undefined') return 'direct:desktop';
 
-    const params = new URLSearchParams(window.location.search);
-    const redirectedRef = sanitizeSourceSegment(params.get('_r') || '', 56);
+    const redir = consumeRedirectAttr();
+    const redirectedRef = sanitizeSourceSegment(redir.r, 56);
     if (redirectedRef) {
-      try {
-        params.delete('_r');
-        const nextSearch = params.toString();
-        const cleanUrl =
-          window.location.pathname +
-          (nextSearch ? `?${nextSearch}` : '') +
-          window.location.hash;
-        window.history.replaceState(null, '', cleanUrl);
-      } catch {
-        // ignore history errors
-      }
       return `ref:${redirectedRef}`;
     }
 
+    const params = new URLSearchParams(window.location.search);
     const utmSource = sanitizeSourceSegment(params.get('utm_source') || '', 28);
     if (utmSource) {
+      if (utmSource === 'pwa') return 'app:pwa';
       const utmMedium = sanitizeSourceSegment(params.get('utm_medium') || '', 24);
       return utmMedium ? `utm:${utmSource}:${utmMedium}` : `utm:${utmSource}`;
     }
 
+    // Click-ID & ref parameter fallback when platforms strip document.referrer
+    if (params.has('fbclid')) return 'ref:facebook_com';
+    if (
+      params.has('gclid') ||
+      params.has('gbraid') ||
+      params.has('wbraid') ||
+      params.has('srsltid')
+    ) {
+      return 'ref:www_google_com';
+    }
+    if (params.has('igshid')) return 'app:instagram';
+    if (params.has('twclid')) return 'ref:t_co';
+    if (
+      params.has('NaPm') ||
+      params.has('n_media') ||
+      params.has('n_query') ||
+      params.has('n_rank')
+    ) {
+      return 'ref:search_naver_com';
+    }
+    if (params.has('ttclid')) return 'app:tiktok';
+    if (params.has('li_fat_id')) return 'ref:www_linkedin_com';
+    if (params.has('kakaocid')) return 'app:kakaotalk';
+
+    const refParam = params.get('ref');
+    if (refParam) {
+      const refParamHost = extractHost(refParam) || refParam;
+      if (!isSelfHost(refParamHost.toLowerCase())) {
+        const cleanRefParam = sanitizeSourceSegment(refParamHost, 56);
+        if (cleanRefParam) return `ref:${cleanRefParam}`;
+      }
+    }
+
     const ref = document.referrer;
     if (ref) {
-      try {
-        const refHost = new URL(ref).hostname.toLowerCase();
-        const selfHost = window.location.hostname.toLowerCase();
-        const isSelf =
-          refHost === selfHost ||
-          refHost === 'today-leaked.web.app' ||
-          refHost === 'today-leaked.firebaseapp.com' ||
-          refHost === 'leakedtoday.com' ||
-          refHost === 'www.leakedtoday.com';
-        if (refHost && !isSelf) {
-          const cleanHost = sanitizeSourceSegment(refHost, 56);
-          if (cleanHost) return `ref:${cleanHost}`;
-        }
-      } catch {
-        // ignore malformed referrer
+      const refHost = extractHost(ref);
+      if (refHost && !isSelfHost(refHost)) {
+        const cleanHost = sanitizeSourceSegment(refHost, 56);
+        if (cleanHost) return `ref:${cleanHost}`;
       }
+    }
+
+    // Preserve external entry source when user lands on /breach/<id>/ first then navigates to /
+    try {
+      const savedEntry = sessionStorage.getItem(ENTRY_SOURCE_KEY);
+      if (savedEntry && /^[a-z0-9:_-]{1,64}$/.test(savedEntry)) {
+        return savedEntry;
+      }
+    } catch {
+      // ignore storage restrictions
     }
 
     const ua = navigator.userAgent || '';
     if (/KAKAOTALK/i.test(ua)) return 'app:kakaotalk';
     if (/KAKAOWORK/i.test(ua)) return 'app:kakaowork';
-    if (/NAVER\(|NAVER\//i.test(ua)) return 'app:naver';
-    if (/DaumApps/i.test(ua)) return 'app:daum';
+    if (/KakaoStory/i.test(ua)) return 'app:kakaostory';
+    if (/NAVER\(|NAVER\/|NaverMatzip/i.test(ua)) return 'app:naver';
+    if (/DaumApps|DaumDevice/i.test(ua)) return 'app:daum';
+    if (/Worksmobile|NAVERWORKS|LineWorks/i.test(ua)) return 'app:worksmobile';
     if (/Instagram/i.test(ua)) return 'app:instagram';
     if (/Barcelona|Threads/i.test(ua)) return 'app:threads';
-    if (/FBAN|FBAV/i.test(ua)) return 'app:facebook';
+    if (/FBAN|FBAV|FB_IAB|Messenger/i.test(ua)) return 'app:facebook';
     if (/Line\//i.test(ua)) return 'app:line';
     if (/Slack/i.test(ua)) return 'app:slack';
     if (/Discord/i.test(ua)) return 'app:discord';
-    if (/Teams\//i.test(ua)) return 'app:teams';
+    if (/Teams\/|MSTeams/i.test(ua)) return 'app:teams';
     if (/JANDI/i.test(ua)) return 'app:jandi';
     if (/Dooray/i.test(ua)) return 'app:dooray';
-    if (/Telegram/i.test(ua)) return 'app:telegram';
+    if (/Telegram|TDesktop/i.test(ua)) return 'app:telegram';
     if (/everytimeApp/i.test(ua)) return 'app:everytime';
     if (/Blind/i.test(ua)) return 'app:blind';
-    if (/BAND/i.test(ua)) return 'app:band';
+    if (/BAND\/|\bBAND\b/i.test(ua)) return 'app:band';
+    if (/Karrot|Daangn/i.test(ua)) return 'app:karrot';
+    if (/Twitter|X-Client/i.test(ua)) return 'app:twitter';
+    if (/WhatsApp/i.test(ua)) return 'app:whatsapp';
+    if (/MicroMessenger/i.test(ua)) return 'app:wechat';
+    if (/NateOn|NATEBrowser/i.test(ua)) return 'app:nateon';
+    if (/DCInside/i.test(ua)) return 'app:dcinside';
+    if (/fmkorea/i.test(ua)) return 'app:fmkorea';
+    if (/clien/i.test(ua)) return 'app:clien';
+    if (/ruliweb/i.test(ua)) return 'app:ruliweb';
+    if (/TossApp/i.test(ua)) return 'app:toss';
+    if (/BytedanceWebview|musical_ly|TikTok/i.test(ua)) return 'app:tiktok';
+    if (/LinkedInApp/i.test(ua)) return 'app:linkedin';
 
-    return 'direct';
+    // Installed PWA standalone launch (check BEFORE iOS WKWebView heuristic!)
+    const isStandalone =
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(display-mode: standalone)').matches) ||
+      (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    if (isStandalone) return 'app:pwa';
+
+    // Generic mobile in-app embedded WebViews (apps that omit custom UA token)
+    if (/;\s*wv\)|Version\/4\.0\s+Chrome\//i.test(ua)) return 'app:webview_android';
+    if (
+      /iPhone|iPad|iPod/i.test(ua) &&
+      /AppleWebKit/i.test(ua) &&
+      /Mobile\//i.test(ua) &&
+      !/Safari\//i.test(ua) &&
+      !/CriOS|FxiOS|EdgiOS|OPiOS|Whale|SamsungBrowser|DuckDuckGo/i.test(ua)
+    ) {
+      return 'app:webview_ios';
+    }
+
+    if (redir.from === 'webapp') return 'direct:legacy';
+
+    if (/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)) {
+      return 'direct:mobile';
+    }
+    return 'direct:desktop';
   } catch {
-    return 'direct';
+    return 'direct:desktop';
   }
 }
 

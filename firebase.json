@@ -119,6 +119,15 @@
         ]
       },
       {
+        "source": "/static-visit.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=600, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "/assets/**/*.@(js|css|svg|png|jpg|webp|woff2)",
         "headers": [
           {

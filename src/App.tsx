@@ -156,6 +156,28 @@ export default function App() {
     window.setTimeout(() => setShareToast(null), 2800);
   };
 
+  const handleCopyShareLink = async (
+    placement: 'header' | 'hero',
+    incidentId?: string
+  ) => {
+    const shareUrl = incidentId
+      ? `https://leakedtoday.com/breach/${incidentId}/?utm_source=share&utm_medium=copy`
+      : 'https://leakedtoday.com/?utm_source=share&utm_medium=copy';
+    trackRtdbEvents(['share:copy', `share:copy_${placement}`]);
+    trackEvent('share_click', {
+      method: incidentId ? 'copy_incident' : 'copy_url',
+      placement,
+      incident_id: incidentId,
+    });
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareToast('공유 링크가 복사되었습니다! 슬랙·카톡·커뮤니티에 붙여넣기 하세요.');
+    } catch {
+      setShareToast('주소창 링크를 복사해 공유해 주세요.');
+    }
+    window.setTimeout(() => setShareToast(null), 2600);
+  };
+
   const openBoard = (placement: 'header' | 'dock' | 'top_banner') => {
     setShowBoard(true);
     trackEvent('board_open', { placement });
@@ -371,6 +393,15 @@ export default function App() {
             )}
             <button
               type="button"
+              className="nr-hbtn hide-sm"
+              onClick={() => handleCopyShareLink('header')}
+              title="공유용 링크 복사 (슬랙·카톡·커뮤니티)"
+            >
+              <Icon name="link-45deg" size={15} />
+              링크 복사
+            </button>
+            <button
+              type="button"
               className="nr-hbtn is-kakao hide-sm"
               onClick={() => handleKakaoShare('header')}
             >
@@ -557,6 +588,14 @@ export default function App() {
                             <Icon name="link-45deg" size={13} />
                             요약 페이지
                           </a>
+                          <button
+                            type="button"
+                            className="nr-cta is-ghost"
+                            onClick={() => handleCopyShareLink('hero', item.id)}
+                          >
+                            <Icon name="share" size={12} />
+                            링크 복사
+                          </button>
                         </div>
                       </div>
                     )}

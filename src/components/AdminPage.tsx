@@ -36,15 +36,25 @@ interface BoardPost {
 }
 
 const SOURCE_LABELS: Record<string, string> = {
-  direct: '직접 접속 (PC메신저·URL직접)',
+  direct: '직접 접속 (기존 통합)',
+  'direct:desktop': '직접 접속 · PC (카톡PC·슬랙·URL)',
+  'direct:mobile': '직접 접속 · 모바일 (외부브라우저)',
+  'direct:legacy': '구 도메인 경유 (web.app 직접)',
+  'app:pwa': '설치 앱 (PWA)',
+  'app:webview_android': '기타 인앱 브라우저 (Android)',
+  'app:webview_ios': '기타 인앱 브라우저 (iOS)',
+  'utm:share:copy': '링크 복사 공유',
   'utm:iamhungry:banner': '아임헝그리 헤더 배너',
   'utm:iamhungry': '아임헝그리 (UTM)',
+  'utm:chatgpt_com': 'ChatGPT',
   'ref:iamhungry_today': '아임헝그리',
   'ref:www_iamhungry_today': '아임헝그리',
   'app:kakaotalk': '카카오톡 인앱',
   'app:kakaowork': '카카오워크 인앱',
+  'app:kakaostory': '카카오스토리 인앱',
   'app:naver': '네이버 앱',
   'app:daum': '다음 앱',
+  'app:worksmobile': '네이버 웍스 인앱',
   'app:instagram': '인스타그램 인앱',
   'app:threads': '스레드 인앱',
   'app:facebook': '페이스북 인앱',
@@ -58,6 +68,18 @@ const SOURCE_LABELS: Record<string, string> = {
   'app:everytime': '에브리타임 인앱',
   'app:blind': '블라인드 인앱',
   'app:band': '밴드 인앱',
+  'app:karrot': '당근 인앱',
+  'app:twitter': 'X (트위터) 인앱',
+  'app:whatsapp': '왓츠앱 인앱',
+  'app:wechat': '위챗 인앱',
+  'app:nateon': '네이트온 인앱',
+  'app:dcinside': '디시인사이드 앱',
+  'app:fmkorea': '에펨코리아 앱',
+  'app:clien': '클리앙 앱',
+  'app:ruliweb': '루리웹 앱',
+  'app:toss': '토스 인앱',
+  'app:tiktok': '틱톡 인앱',
+  'app:linkedin': '링크드인 인앱',
   'utm:kakao:share': '카톡 공유 버튼',
   'utm:kakao': '카카오톡 (UTM)',
   'ref:www_fmkorea_com': '에펨코리아 PC',
@@ -69,14 +91,37 @@ const SOURCE_LABELS: Record<string, string> = {
   'ref:www_ppomppu_co_kr': '뽐뿌 PC',
   'ref:m_clien_net': '클리앙 모바일',
   'ref:www_clien_net': '클리앙 PC',
+  'ref:m_ruliweb_com': '루리웹 모바일',
+  'ref:bbs_ruliweb_com': '루리웹 PC',
+  'ref:www_theqoo_net': '더쿠',
+  'ref:theqoo_net': '더쿠',
+  'ref:www_dogdrip_net': '개드립',
+  'ref:m_bobaedream_co_kr': '보배드림 모바일',
+  'ref:www_bobaedream_co_kr': '보배드림 PC',
   'ref:search_naver_com': '네이버 검색',
   'ref:m_search_naver_com': '네이버 모바일 검색',
+  'ref:cafe_naver_com': '네이버 카페',
+  'ref:m_cafe_naver_com': '네이버 카페 모바일',
+  'ref:blog_naver_com': '네이버 블로그',
+  'ref:m_blog_naver_com': '네이버 블로그 모바일',
+  'ref:search_daum_net': '다음 검색',
+  'ref:m_search_daum_net': '다음 모바일 검색',
   'ref:www_google_com': '구글 검색',
   'ref:www_google_co_kr': '구글 코리아 검색',
+  'ref:bing_com': 'Bing 검색',
+  'ref:www_bing_com': 'Bing 검색',
+  'ref:br_nate_com': '네이트',
+  'ref:talk_worksmobile_com': '네이버 웍스',
   'ref:t_co': 'X (트위터)',
   'ref:news_hada_io': 'GeekNews',
   'ref:github_com': 'GitHub',
   'ref:com_slack': '슬랙 앱',
+  'ref:com_slack_intune': '슬랙 (Intune)',
+  'ref:org_telegram_messenger': '텔레그램 앱',
+  'ref:com_google_android_googlequicksearchbox': '구글 앱 (Android)',
+  'ref:com_nhn_android_search': '네이버 앱 (Android)',
+  'ref:com_kakao_talk': '카카오톡 (Android)',
+  'ref:facebook_com': '페이스북',
   'ref:m_facebook_com': '페이스북 모바일',
   'ref:lm_facebook_com': '페이스북 모바일',
   'ref:l_facebook_com': '페이스북',
@@ -87,6 +132,14 @@ const SOURCE_LABELS: Record<string, string> = {
   'ref:web_telegram_org': '텔레그램 웹',
   'ref:www_linkedin_com': '링크드인',
   'ref:lnkd_in': '링크드인',
+  'ref:chatgpt_com': 'ChatGPT',
+  'ref:perplexity_ai': 'Perplexity',
+  'ref:www_perplexity_ai': 'Perplexity',
+  'ref:www_youtube_com': '유튜브',
+  'ref:m_youtube_com': '유튜브 모바일',
+  'ref:www_reddit_com': '레딧',
+  'ref:www_threads_net': '스레드',
+  'ref:www_threads_com': '스레드',
 };
 
 function formatSourceLabel(key: string): { label: string; sub: string } {
@@ -653,17 +706,16 @@ export default function AdminPage() {
           <div className="adm-ev-grid">
             <div className="adm-ev-card is-kakao">
               <div className="adm-ev-top">
-                <span className="adm-ev-l">카톡 공유 클릭</span>
+                <span className="adm-ev-l">공유 · 링크복사 클릭</span>
                 <Icon name="chat-fill" size={14} />
               </div>
               <div className="adm-ev-v mono">
-                {(activeEvents['share:click'] ?? 0).toLocaleString()}
+                {((activeEvents['share:click'] ?? 0) + (activeEvents['share:copy'] ?? 0)).toLocaleString()}
                 <small>회</small>
               </div>
               <div className="adm-ev-s">
-                헤더 {activeEvents['share:header'] ?? 0} · 하단독 {activeEvents['share:dock'] ?? 0}
-                {' · '}완료 {(activeEvents['share:native_done'] ?? 0) + (activeEvents['share:clipboard'] ?? 0)}
-                {' '}(공유 {activeEvents['share:native_done'] ?? 0} / 복사 {activeEvents['share:clipboard'] ?? 0})
+                카톡 {activeEvents['share:click'] ?? 0} (헤더 {activeEvents['share:header'] ?? 0} · 독 {activeEvents['share:dock'] ?? 0})
+                {' · '}링크복사 {activeEvents['share:copy'] ?? 0} (헤더 {activeEvents['share:copy_header'] ?? 0} · 사건 {(activeEvents['share:copy_hero'] ?? 0) + (activeEvents['share:copy_card'] ?? 0) + (activeEvents['share:copy_breach'] ?? 0)})
               </div>
             </div>
 
@@ -677,7 +729,7 @@ export default function AdminPage() {
                 <small>회</small>
               </div>
               <div className="adm-ev-s">
-                속보 TOP3 {activeEvents['official:hero'] ?? 0} · 목록 카드 {activeEvents['official:card'] ?? 0}
+                속보 TOP3 {activeEvents['official:hero'] ?? 0} · 목록 {activeEvents['official:card'] ?? 0} · 요약페이지 {activeEvents['official:breach'] ?? 0}
               </div>
             </div>
 
@@ -750,7 +802,7 @@ export default function AdminPage() {
                   <th>방문자</th>
                   <th>신규</th>
                   <th>재방문</th>
-                  <th>카톡공유</th>
+                  <th>공유·복사</th>
                   <th>공식조회</th>
                   <th>주요 유입처</th>
                 </tr>
@@ -772,7 +824,7 @@ export default function AdminPage() {
                       <td className="mono"><strong>{d.visitors}</strong></td>
                       <td className="mono">{d.newVisitors}</td>
                       <td className="mono">{d.returningVisitors}</td>
-                      <td className="mono">{d.events['share:click'] ?? 0}</td>
+                      <td className="mono">{(d.events['share:click'] ?? 0) + (d.events['share:copy'] ?? 0)}</td>
                       <td className="mono">{d.events['official:click'] ?? 0}</td>
                       <td className="adm-td-src">{topSrc || '—'}</td>
                     </tr>

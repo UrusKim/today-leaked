@@ -3,7 +3,7 @@
   "name": "오늘도 털렸어 - 개인정보 유출 타임라인",
   "short_name": "오늘도 털렸어",
   "description": "2025~2026 국내 개인정보 유출 타임라인 & 공식 유출 여부 확인 허브",
-  "start_url": "/",
+  "start_url": "/?utm_source=pwa&utm_medium=app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0b0c0f",

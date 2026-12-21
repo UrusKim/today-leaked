@@ -157,11 +157,12 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     )
 
     article_btn = (
-        f'<a class="btn ghost" href="{html.escape(article_url)}" target="_blank" rel="noopener noreferrer">'
+        f'<a class="btn ghost" href="{html.escape(article_url)}" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">'
         f"{html.escape(article_source)} 원문 기사 ↗</a>"
         if article_url
         else ""
     )
+    share_url = f"{page_url}?utm_source=share&utm_medium=copy"
     hotline_line = (
         f'<div class="meta-row"><strong>상담</strong><span><a href="tel:{html.escape(hotline)}" style="color:#f87171">{html.escape(hotline)}</a></span></div>'
         if hotline
@@ -176,7 +177,9 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="naver-site-verification" content="73e4e7d7618ac99ca876aec3123660967b0440bf" />
     <meta name="google-adsense-account" content="ca-pub-2137890452718527" />
+    <script>(function(){{var h=location.hostname;if(h==='today-leaked.web.app'||h==='today-leaked.firebaseapp.com'){{var qs=location.search;var has=/(?:^|[?&])(utm_source|_r|_from)=/i.test(qs);try{{if(document.referrer&&!has){{var rh='';try{{rh=new URL(document.referrer).hostname.toLowerCase();}}catch(e1){{var m=document.referrer.match(/^[a-z0-9+.-]+:\\/\\/([^/?#:]+)/i);rh=m?m[1].toLowerCase():'';}}if(rh&&rh!==h&&rh!=='leakedtoday.com'&&rh!=='www.leakedtoday.com'){{qs=(qs?qs+'&':'?')+'_r='+encodeURIComponent(rh);has=true;}}}}}}catch(e){{}}if(!has){{qs=(qs?qs+'&':'?')+'_from=webapp';}}location.replace('https://leakedtoday.com'+location.pathname+qs+location.hash);return;}}try{{var sp=new URLSearchParams(location.search);if(sp.has('_r')||sp.has('_from')){{window.__tlAttr={{r:sp.get('_r')||'',from:sp.get('_from')||''}};sp.delete('_r');sp.delete('_from');var cq=sp.toString();history.replaceState(null,'',location.pathname+(cq?'?'+cq:'')+location.hash);}}}}catch(e){{}}}})();</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2137890452718527" crossorigin="anonymous"></script>
+    <script defer src="/static-visit.js"></script>
     <title>{html.escape(page_title)}</title>
     <link rel="canonical" href="{html.escape(page_url)}" />
     <link rel="alternate" type="application/rss+xml" title="오늘도 털렸어? 개인정보 유출 타임라인 RSS" href="{SITE_URL}/rss.xml" />
@@ -220,8 +223,8 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
       .pill.penalty{{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}}
       .summary{{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}}
       .btns{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}}
-      .btn{{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px}}
-      .btn.red{{background:#ef4444;color:#fff;flex:1;min-width:200px}}
+      .btn{{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}}
+      .btn.red{{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}}
       .btn.ghost{{background:#1b1f2a;border:1px solid #2e3445;color:#e5e7eb}}
       .meta{{border-top:1px solid #212532;padding-top:12px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:#9ca3af}}
       .meta-row{{display:flex;gap:10px}}
@@ -249,8 +252,9 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
         <div class="pills">{penalty_html}{pills_html}</div>
         <p class="summary">{html.escape(summary)}</p>
         <div class="btns">
-          <a class="btn red" href="{html.escape(official_url)}" target="_blank" rel="noopener noreferrer">{html.escape(official_label)} 바로가기 →</a>
+          <a class="btn red" href="{html.escape(official_url)}" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">{html.escape(official_label)} 바로가기 →</a>
           {article_btn}
+          <button type="button" class="btn ghost" id="copy-share-btn" data-share-url="{html.escape(share_url)}">공유 링크 복사</button>
         </div>
         <div class="meta">
           <div class="meta-row"><strong>일시</strong><span>발생·인지 {html.escape(occ)} · 공지·보도 {html.escape(ann)}</span></div>

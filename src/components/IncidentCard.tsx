@@ -58,6 +58,7 @@ function getCta(linkType: BreachIncident['linkType']) {
 
 export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
   const [expanded, setExpanded] = useState(false);
+  const [copied, setCopied] = useState(false);
   const cta = getCta(incident.linkType);
 
   const primaryDate = sortBy === 'occurred' ? incident.occurredDate : incident.announcedDate;
@@ -192,6 +193,29 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
               <Icon name="link-45deg" size={13} />
               요약 페이지
             </a>
+            <button
+              type="button"
+              className="nr-cta is-ghost"
+              onClick={() => {
+                const shareUrl = `https://leakedtoday.com/breach/${incident.id}/?utm_source=share&utm_medium=copy`;
+                trackEvent('share_click', {
+                  method: 'copy_incident',
+                  placement: 'card',
+                  incident_id: incident.id,
+                });
+                trackRtdbEvents(['share:copy', 'share:copy_card']);
+                navigator.clipboard
+                  ?.writeText(shareUrl)
+                  .then(() => {
+                    setCopied(true);
+                    window.setTimeout(() => setCopied(false), 2000);
+                  })
+                  .catch(() => {});
+              }}
+            >
+              <Icon name={copied ? 'check2' : 'share'} size={12} />
+              {copied ? '링크 복사됨' : '링크 복사'}
+            </button>
           </div>
 
           <div className="nr-details">
