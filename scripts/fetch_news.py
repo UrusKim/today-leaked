@@ -46,6 +46,7 @@ GOOGLE_QUERIES = [
 DIRECT_FEEDS = [
     ("보안뉴스", "https://www.boannews.com/rss/allArticle.xml"),
     ("데일리시큐", "https://www.dailysecu.com/rss/allArticle.xml"),
+    ("내외경제TV", "https://www.nbntv.co.kr/rss/allArticle.xml"),
 ]
 
 PIPC_PRESS_URL = "https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000"
@@ -156,7 +157,7 @@ def fetch_direct_feed(name: str, url: str, limit: int = 120) -> list[dict]:
         title = (item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()
         pub_date = (item.findtext("pubDate") or "").strip()
-        if any(k in title for k in ("유출", "랜섬웨어", "해킹", "침해사고")):
+        if any(k in title for k in ("유출", "랜섬웨어", "해킹", "침해사고", "공격 당해", "정보 노출", "회원 정보")):
             items.append(make_item(title, link, pub_date, name, f"rss:{name}"))
     return items
 
@@ -285,6 +286,7 @@ def build_known_tokens(incidents: list[dict]) -> list[tuple[str, re.Pattern[str]
         "NH투자증권", "NH증권", "나무증권", "미래에셋증권", "한양증권", "GS건설", "자이", "태광네트웍정보",
         "에스큐아이소프트", "엘리가오더", "더존비즈온", "퀀티파이드이에스지", "QESG",
         "국민건강보험공단", "건보공단", "KT스카이라이프", "스카이라이프", "LG에너지솔루션", "LG전자", "LG화학",
+        "마캉스", "뷰리드", "리드앤톡", "이민정책연구원", "H&M", "에이치앤엠", "하이타이", "앱튜브",
     ]
     for a in extra_aliases:
         tokens.add(a.lower())
