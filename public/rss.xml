@@ -6,7 +6,7 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 21 Dec 2026 19:02:27 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 19:18:13 +0900</lastBuildDate>
     <item>
       <title>[스마트카라] 스마트카라 (음식물처리기 A/S 접수 시스템) 개인정보 유출 (2022.01~2026.09 A/S 신청 고객 (규모 비공개))</title>
       <link>https://leakedtoday.com/breach/smartcara-2026-12/</link>
@@ -46,6 +46,14 @@
       <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
       <category>솔루션·공급망</category>
       <description>메가존(주)이 운영하는 도메인·호스팅 서비스 호스팅케이알(Hosting.kr)에 12월 17일 외부의 불법적인 접근 시도가 발생해 도메인 소유자·관리자 변경을 신청한 일부 고객의 이름, 이메일, 도메인 명이 유출되었습니다. 전화번호·계좌번호·비밀번호 등 기타 개인정보는 수집하지 않아 유출되지 않았으며, 접속 경로 차단·긴급 보안 패치 적용과 함께 피해 대상자 이메일 개별 안내 및 전용 유출 여부 조회 페이지(privacy.hosting.kr)를 운영하고 있습니다. / 유출 항목: 이름, 이메일, 도메인 명 / 확인 방법: 호스팅케이알 전용 유출 조회 페이지(privacy.hosting.kr)에서 이름·이메일 입력으로 대상 여부 직접 확인 및 고객센터(1644-7378)·온라인 1:1 문의 이용</description>
+    </item>
+    <item>
+      <title>[업스테이지] 업스테이지 (Upstage AI · 솔라 API) 개인정보 유출 (업스테이지 고객·고객사 일부 (규모 비공개))</title>
+      <link>https://leakedtoday.com/breach/upstage-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/upstage-2026-12/</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>솔루션·공급망</category>
+      <description>국내 인공지능(AI) 기업 업스테이지에서 신원 미상의 해커가 사내 운영용 사이트를 통해 내부 시스템에 침입하면서 12월 11일 내부 업무용 로그에 저장된 고객 개인정보 일부가 외부로 유출되었습니다. 유출 항목에는 고객 이메일, 결제 내역, 카드번호 마지막 4자리와 유효기간이 포함되었으며 일부 고객의 소속과 회원 아이디(ID)도 유출되었습니다. 업스테이지는 12월 15일 침입 사실을 인지한 직후 침입 경로와 공격자 접근 권한을 차단하고 KISA와 개인정보보호위원회에 신고했으며, 피해 고객사 대상 개별 통지 및 재발 방지 보안 강화 조치를 진행하고 있습니다. / 유출 항목: 이메일 주소, 결제 내역, 카드번호 마지막 4자리, 카드 유효기간, 소속(일부), 회원 아이디(ID·일부) / 확인 방법: 피해 대상 고객사·이용자 개별 안내 메일 확인 및 업스테이지 공식 고객지원 센터(support.upstage.ai) 문의</description>
     </item>
     <item>
       <title>[크릭앤리버엔터테인먼트] 크릭앤리버엔터테인먼트 · 미디어DB 개인정보 유출 (방송·콘텐츠 구직자·파견직 (규모 조사 중))</title>
@@ -856,6 +864,14 @@
       <description>인터넷우체국의 비회원 로그인 경로를 악용한 대량 비정상 접근으로 약 73만 명 규모의 배송·수취인 정보가 유출되었습니다. / 유출 항목: 수취인 성명, 휴대전화번호, 배송지 주소, 우편물 배송 정보 / 확인 방법: 인터넷우체국(epost.go.kr) 공지사항 및 우체국 고객센터(1588-1300) 확인</description>
     </item>
     <item>
+      <title>[커넥트웨이브] 다나와 (Danawa) 개인정보 유출 (다나와 일부 회원·협력사 (규모 조사 중))</title>
+      <link>https://leakedtoday.com/breach/danawa-2026-11/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/danawa-2026-11/</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>커넥트웨이브가 운영하는 가격비교 플랫폼 다나와(Danawa)에서 2026년 11월 25일경 외부의 불법적인 접근으로 시스템 침해 사고가 발생해 26일 새벽부터 서비스가 전면 일시 중단되었고, 조사 과정에서 일부 회원의 성명·아이디·휴대전화번호·전화번호 유출이 확인되었습니다. 비밀번호와 카드 결제정보는 유출되지 않았으나, 결제 이용 고객의 주문내역·결제금액, 설치대행·이사 서비스 고객의 주소·상담내용, 협력사 정산계좌 및 암호화된 신분증 사본 파일 등의 유출 가능성에 대해서도 추가 조사가 진행되었습니다. 회사는 관계기관 신고, 시스템 격리 및 순차 복구와 함께 11월 28일 공식 사과 공지 및 피해 회원 개별 안내를 실시했습니다. / 유출 항목: 성명, 아이디(ID), 휴대전화번호, 전화번호, 주문·결제내역(유출 가능성 조사 중), 설치·이사 주소 및 상담내역(조사 중), 협력사 정산계좌·암호화 신분증 사본(조사 중) / 확인 방법: 다나와 고객센터 공식 공지(help.danawa.com), 피해 대상자 개별 안내 및 고객센터(1688-2470, cs@cowave.kr) 문의</description>
+    </item>
+    <item>
       <title>[삼성증권] 삼성증권 개인정보 유출 (1만 2,168명 (추가 확대))</title>
       <link>https://leakedtoday.com/breach/samsung-pop-2026-11/</link>
       <guid isPermaLink="true">https://leakedtoday.com/breach/samsung-pop-2026-11/</guid>
@@ -886,6 +902,14 @@
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
       <category>솔루션·공급망</category>
       <description>코스닥 상장 반도체 장비업체 팸텍(PAMTEK)이 랜섬웨어 공격을 받아 주주(성명·주소·보유주식수) 및 과거 임직원(주민등록번호·사번·연락처 등)의 개인정보 유출 가능성이 제기되어 KISA·개인정보위에 신고하고 안내문을 게시했습니다. / 유출 항목: 주주 성명·주소·보유 주식 수, 과거 임직원 성명·사번·주민등록번호, 임직원 주소·휴대전화번호·이메일 / 확인 방법: 팸텍 공식 홈페이지 공지사항 및 전담 문의 창구 확인</description>
+    </item>
+    <item>
+      <title>[CJ올리브영] CJ올리브영 (올리브영) 개인정보 유출 (790명 (고객 45·임직원 639·협력사 106 / 관리번호 240만건+ 노출))</title>
+      <link>https://leakedtoday.com/breach/cjoliveyoung-2026-11/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/cjoliveyoung-2026-11/</guid>
+      <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>CJ올리브영 내부 업무 시스템에 2026년 11월 23일 외부의 비인가 접근(해킹)이 발생해 일반 고객 45명, 임직원 639명, 협력사 관계자 106명 등 총 790명의 개인정보(회원번호·아이디·이름·전화번호·생년월일·이메일·접속 IP 등, 개인별 상이)가 유출되었으며 내부 회원 관리용 일련번호 관련 자료도 240만 건 이상 노출되었습니다. 비밀번호와 신용카드 등 결제 정보는 유출되지 않았으며, 회사는 해당 시스템 네트워크 격리, 침입 경로 차단, 공격자 사용 계정 비활성화 및 내부 인증 절차 강화 조치 후 관계기관 신고와 11월 26일 공식 사과 공지·개별 안내를 진행했습니다. / 유출 항목: 회원번호, 회원 아이디(ID), 성명(일부), 전화번호, 생년월일, 이메일 주소, 접속 IP / 확인 방법: CJ올리브영 공식 공지(corp.oliveyoung.com), 피해 대상자 개별 통지 및 전용 고객센터(080-120-0882, 09:00~18:00)·앱 1:1 문의 확인</description>
     </item>
     <item>
       <title>[KIS정보통신] KIS정보통신 (VAN 업무지원 웹서비스) 개인정보 유출 (862건 (가맹점·대리점 208·임직원 654명))</title>

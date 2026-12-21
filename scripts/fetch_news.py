@@ -61,8 +61,9 @@ WEB_NOTICE_QUERIES = [
 WEB_NOISE_DOMAINS = (
     "search.naver.com", "help.naver.com", "nid.naver.com", "www.naver.com", "m.naver.com",
     "tv.naver.com", "policy.naver.com", "s.pstatic.net", "ssl.pstatic.net", "adcr.naver.com",
-    "cr.shopping.naver.com", "namu.wiki", "ko.wikipedia.org", "leakedtoday.com",
+    "ader.naver.com", "cr.shopping.naver.com", "namu.wiki", "ko.wikipedia.org", "leakedtoday.com",
     "today-leaked.web.app", "youtube.com", "youtu.be", "gall.dcinside.com", "m.dcinside.com",
+    "fmkorea.com", "www.fmkorea.com", "m.fmkorea.com",
 )
 
 BREACH_KEYWORDS = ("유출", "해킹", "랜섬웨어", "침해사고", "개인정보", "신용정보")
@@ -280,6 +281,7 @@ def build_known_tokens(incidents: list[dict]) -> list[tuple[str, re.Pattern[str]
         "팸텍", "NHN KCP", "웰컴페이먼츠", "KIS정보통신", "보람상조",
         "삼양그룹", "OK저축은행", "KB국민은행", "국민은행", "하나은행", "예가람저축은행",
         "스마트카라", "크릭앤리버", "투어비스", "에어스메디컬", "현대차증권", "호스팅케이알", "한경닷컴", "마통",
+        "업스테이지", "다나와", "CJ올리브영", "올리브영",
     ]
     for a in extra_aliases:
         tokens.add(a.lower())
