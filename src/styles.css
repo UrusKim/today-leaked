@@ -290,6 +290,93 @@ button {
 }
 
 /* ==========================================================================
+   Top Report CTA Bar (PC & Mobile)
+   ========================================================================== */
+.report-top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.14) 0%, rgba(25, 29, 39, 0.96) 65%);
+  border: 1px solid rgba(239, 68, 68, 0.34);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+
+.report-top-bar:hover {
+  border-color: rgba(239, 68, 68, 0.6);
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.2) 0%, rgba(30, 35, 48, 0.98) 65%);
+}
+
+.rtb-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.rtb-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: var(--red-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rtb-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.rtb-copy strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.rtb-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rtb-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--red);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.rtb-cnt {
+  background: rgba(0, 0, 0, 0.24);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* ==========================================================================
    Hero Bento (Left: BREAKING Hero | Right: 3 KPIs + Monthly Spike Chart)
    ========================================================================== */
 .hero-bento {
@@ -2018,6 +2105,33 @@ button {
 
   .nr-brand-sub {
     font-size: 11.5px;
+  }
+
+  .report-top-bar {
+    padding: 9px 11px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    gap: 8px;
+  }
+
+  .rtb-left {
+    gap: 8px;
+  }
+
+  .rtb-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+
+  .rtb-copy strong {
+    font-size: 12.5px;
+  }
+
+  .rtb-cta {
+    font-size: 12px;
+    padding: 6px 10px;
+    gap: 4px;
   }
 
   .breaking-card {

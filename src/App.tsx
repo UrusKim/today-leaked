@@ -156,10 +156,10 @@ export default function App() {
     window.setTimeout(() => setShareToast(null), 2800);
   };
 
-  const openBoard = (placement: 'header' | 'dock') => {
+  const openBoard = (placement: 'header' | 'dock' | 'top_banner') => {
     setShowBoard(true);
     trackEvent('board_open', { placement });
-    trackRtdbEvents(['board:open']);
+    trackRtdbEvents(['board:open', `board:open:${placement}`]);
   };
 
   const focusSearch = () => {
@@ -358,15 +358,6 @@ export default function App() {
           </div>
 
           <div className="nr-header-actions">
-            <button
-              type="button"
-              className="nr-hbtn hide-sm"
-              onClick={() => openBoard('header')}
-            >
-              <Icon name="megaphone" size={14} />
-              유출 제보
-              {boardCount > 0 && <span className="nr-hcnt">{boardCount}</span>}
-            </button>
             {!isStandaloneApp && (
               <button
                 type="button"
@@ -396,6 +387,31 @@ export default function App() {
             </button>
           </div>
         </header>
+
+        {/* Top Report CTA Bar (PC & Mobile) */}
+        <button
+          type="button"
+          className="report-top-bar"
+          onClick={() => openBoard('top_banner')}
+          aria-label="유출 안내 문자·메일 제보하기"
+        >
+          <span className="rtb-left">
+            <span className="rtb-badge" aria-hidden="true">
+              <Icon name="megaphone" size={14} />
+            </span>
+            <span className="rtb-copy">
+              <strong>방금 유출 안내 문자·메일을 받으셨나요?</strong>
+              <span className="rtb-sub hide-sm">
+                목록에 없는 사건을 제보해 주시면 공식 공지 확인 후 바로 반영합니다
+              </span>
+            </span>
+          </span>
+          <span className="rtb-cta">
+            제보하기
+            {boardCount > 0 && <span className="rtb-cnt mono">{boardCount}</span>}
+            <Icon name="chevron-right" size={12} />
+          </span>
+        </button>
 
         {/* Hero Bento: Left = Recent 3d Top 3 BREAKING | Right = 3 KPIs + Spike Chart */}
         <section className="hero-bento" aria-label="최근 3일 주요 유출 속보 및 통계 요약">

@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """
-오늘도 털렸어? — 고도화 개인정보 유출 뉴스 수집 & 미등록 사건 탐지기 v3
+오늘도 털렸어? — 고도화 개인정보 유출 뉴스·공식 공지 수집 & 미등록 사건 탐지기 v4
 사용법: python scripts/fetch_news.py
 
 수집 소스:
-1. 보안 전문 매체 직접 RSS (보안뉴스 · 데일리시큐 — 신규 CMS RSS URL 반영)
-2. Google News RSS (최근 48시간·7일 속보 쿼리 + 30~180일 확장 키워드)
-3. 기존 src/data/incidents.json 과 정밀 대조(불용어 제거 + 영문 단어 경계 매칭)
-4. 발행 시각(pubDate) 기준 최신순 정렬 + 최근 72시간 미등록 후보 전량 출력
+1. 보안 전문 매체 직접 RSS (보안뉴스 · 데일리시큐)
+2. 개인정보보호위원회(pipc.go.kr) 보도자료 직접 수집 (제재·처분·유출 발표)
+3. 기업 법정 공지 상용구 웹문서 탐색 (네이버 웹문서 최신순 — 기사 보도 전 공식 공지 포착)
+4. Google News RSS (최근 48시간·7일 속보 쿼리 + 30~180일 확장 키워드)
+5. 기존 src/data/incidents.json 과 정밀 대조(불용어 제거 + 영문 단어 경계 매칭)
 """
 from __future__ import annotations
 
 import email.utils
+import html as html_lib
 import json
 import re
+import ssl
 import time
 import urllib.parse
 import urllib.request
@@ -45,8 +48,25 @@ DIRECT_FEEDS = [
     ("데일리시큐", "https://www.dailysecu.com/rss/allArticle.xml"),
 ]
 
+PIPC_PRESS_URL = "https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000"
+PIPC_KEYWORDS = ("유출", "해킹", "과징금", "과태료", "침해", "시정명령", "처분", "제재")
+
+WEB_NOTICE_QUERIES = [
+    '"개인정보 유출 사실 안내"',
+    '"개인정보 유출 사고에 대해 진심으로 사과드립니다"',
+    '"개인정보 유출 여부 조회"',
+    '"개인정보 유출 가능성 안내"',
+]
+
+WEB_NOISE_DOMAINS = (
+    "search.naver.com", "help.naver.com", "nid.naver.com", "www.naver.com", "m.naver.com",
+    "tv.naver.com", "policy.naver.com", "s.pstatic.net", "ssl.pstatic.net", "adcr.naver.com",
+    "cr.shopping.naver.com", "namu.wiki", "ko.wikipedia.org", "leakedtoday.com",
+    "today-leaked.web.app", "youtube.com", "youtu.be", "gall.dcinside.com", "m.dcinside.com",
+)
+
 BREACH_KEYWORDS = ("유출", "해킹", "랜섬웨어", "침해사고", "개인정보", "신용정보")
-EXCLUDE_KEYWORDS = ("모의훈련", "컨퍼런스", "세미나", "채용", "보안주", "주가", "신고가", "사설", "기자수첩", "칼럼")
+EXCLUDE_KEYWORDS = ("모의훈련", "컨퍼런스", "세미나", "채용", "보안주", "주가", "신고가", "사설", "기자수첩", "칼럼", "부업사기", "팀미션사기")
 
 # 기업·서비스명 분할 시 다른 사건을 오탐(false positive)시키는 일반어/약어 제외 목록
 STOPWORD_TOKENS = {
@@ -140,6 +160,102 @@ def fetch_direct_feed(name: str, url: str, limit: int = 120) -> list[dict]:
     return items
 
 
+def fetch_text(url: str) -> str:
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+            "Accept-Language": "ko-KR,ko;q=0.9",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def fetch_pipc_press(pages: int = 2) -> list[dict]:
+    """개인정보보호위원회 보도자료(BS074)에서 유출·과징금·처분 관련 발표 수집."""
+    items: list[dict] = []
+    seen_ids: set[str] = set()
+    for page in range(1, pages + 1):
+        url = f"{PIPC_PRESS_URL}&pageIndex={page}"
+        html_text = fetch_text(url)
+        for m in re.finditer(r"<tr[^>]*>(.*?)</tr>", html_text, re.S):
+            tr = m.group(1)
+            nm = re.search(r"nttId=(\d+)[^>]*>(.*?)</a>", tr, re.S)
+            if not nm:
+                continue
+            ntt_id = nm.group(1)
+            if ntt_id in seen_ids:
+                continue
+            seen_ids.add(ntt_id)
+            title = re.sub(r"<[^>]+>|\s+", " ", html_lib.unescape(nm.group(2))).strip()
+            title = re.sub(r"\s+N$", "", title).strip()
+            if not title or not any(k in title for k in PIPC_KEYWORDS):
+                continue
+            dm = re.search(r"(20\d{2}-\d{2}-\d{2})", tr)
+            pub_date = dm.group(1) if dm else ""
+            link = (
+                f"https://www.pipc.go.kr/np/cop/bbs/selectBoardArticle.do"
+                f"?nttId={ntt_id}&bbsId=BS074&mCode=C020010000"
+            )
+            items.append(make_item(title, link, pub_date, "개인정보보호위원회", "pipc:press"))
+        time.sleep(0.3)
+    return items
+
+
+def fetch_naver_web_notices(limit_per_query: int = 12) -> list[dict]:
+    """네이버 웹문서 최신순(1주)에서 기업 공식 유출 공지·조회 페이지 상용구 탐색."""
+    items: list[dict] = []
+    seen_urls: set[str] = set()
+    now_str = datetime.now(KST).strftime("%Y-%m-%d")
+
+    for phrase in WEB_NOTICE_QUERIES:
+        url = (
+            "https://search.naver.com/search.naver?where=web&query="
+            + urllib.parse.quote(phrase)
+            + "&nso=so:dd,p:1w"
+        )
+        try:
+            html_text = fetch_text(url)
+        except Exception as exc:
+            print(f"[WARN] Naver Web '{phrase}' 실패: {exc}")
+            continue
+
+        count = 0
+        for m in re.finditer(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', html_text, re.S):
+            href = html_lib.unescape(m.group(1)).strip()
+            host = urllib.parse.urlparse(href).netloc.lower()
+            if not host or any(nd in host for nd in WEB_NOISE_DOMAINS):
+                continue
+            if href in seen_urls:
+                continue
+            raw_inner = m.group(2)
+            if "<img" in raw_inner.lower():
+                continue
+            title = re.sub(r"<[^>]+>|\s+", " ", html_lib.unescape(raw_inner)).strip()
+            title = re.sub(r"\s*새 창 열림$", "", title).strip()
+            if len(title) < 10 or len(title) > 160:
+                continue
+            # 개인정보/유출 관련 공지·조회 문구가 실제 포함된 링크만 통과
+            if "유출" not in title and "침해" not in title:
+                continue
+            # 블로그/카페 일반 잡글 노이즈 필터: 공지·사과·조회 키워드 없으면 제외
+            if ("blog.naver.com" in host or "cafe.naver.com" in host or "tistory.com" in host) and not any(
+                k in title for k in ("공지", "사과", "유출 사실", "유출 안내", "유출 여부")
+            ):
+                continue
+            seen_urls.add(href)
+            items.append(make_item(title, href, now_str, f"웹공지({host})", f"web_notice:{phrase}"))
+            count += 1
+            if count >= limit_per_query:
+                break
+        time.sleep(0.5)
+    return items
+
+
 def build_known_tokens(incidents: list[dict]) -> list[tuple[str, re.Pattern[str] | None]]:
     tokens: set[str] = set()
     extra_aliases = [
@@ -163,6 +279,7 @@ def build_known_tokens(incidents: list[dict]) -> list[tuple[str, re.Pattern[str]
         "엠로클라우드", "SOOP", "순천제일대", "극동대", "아이스크림미디어",
         "팸텍", "NHN KCP", "웰컴페이먼츠", "KIS정보통신", "보람상조",
         "삼양그룹", "OK저축은행", "KB국민은행", "국민은행", "하나은행", "예가람저축은행",
+        "스마트카라", "크릭앤리버", "투어비스", "에어스메디컬", "현대차증권", "호스팅케이알", "한경닷컴", "마통",
     ]
     for a in extra_aliases:
         tokens.add(a.lower())
@@ -217,7 +334,33 @@ def main() -> None:
         except Exception as exc:
             print(f"[WARN] RSS '{name}' 실패: {exc}")
 
-    # 2. Google News RSS 확장 수집 (429 방지 딜레이·재시도 포함)
+    # 2. 개인정보보호위원회(pipc.go.kr) 보도자료 수집
+    pipc_items: list[dict] = []
+    try:
+        for r in fetch_pipc_press(pages=2):
+            norm = re.sub(r"\s+", " ", r["title"])
+            if norm in seen_titles or any(ex in norm for ex in EXCLUDE_KEYWORDS):
+                continue
+            seen_titles.add(norm)
+            all_items.append(r)
+            pipc_items.append(r)
+    except Exception as exc:
+        print(f"[WARN] PIPC 보도자료 수집 실패: {exc}")
+
+    # 3. 기업 법정 공지 상용구 웹문서 탐색 (기사 보도 전 공식 공지 포착)
+    web_notice_items: list[dict] = []
+    try:
+        for r in fetch_naver_web_notices(limit_per_query=12):
+            norm = re.sub(r"\s+", " ", r["title"])
+            if norm in seen_titles or any(ex in norm for ex in EXCLUDE_KEYWORDS):
+                continue
+            seen_titles.add(norm)
+            all_items.append(r)
+            web_notice_items.append(r)
+    except Exception as exc:
+        print(f"[WARN] 웹문서 공지 탐색 실패: {exc}")
+
+    # 4. Google News RSS 확장 수집 (429 방지 딜레이·재시도 포함)
     for q, limit in GOOGLE_QUERIES:
         for attempt in range(2):
             try:
@@ -261,12 +404,18 @@ def main() -> None:
             if ts >= cutoff_72h:
                 recent_72h_unregistered.append(item)
 
+    official_non_news = [
+        it for it in unregistered if it.get("origin", "").startswith(("pipc:", "web_notice:"))
+    ]
+
     payload = {
         "fetchedAt": now_kst.isoformat(),
         "totalCount": len(all_items),
         "registeredCount": len(registered),
         "unregisteredCount": len(unregistered),
         "recent72hUnregisteredCount": len(recent_72h_unregistered),
+        "officialNonNewsCount": len(official_non_news),
+        "officialNonNews": official_non_news,
         "recent72hUnregistered": recent_72h_unregistered,
         "recent48hRegistered": recent_48h_registered,
         "unregistered": unregistered,
@@ -276,8 +425,15 @@ def main() -> None:
 
     print(
         f"[OK] 총 {len(all_items)}건 수집 "
-        f"(기존 매칭 {len(registered)}건 / 미등록 후보 {len(unregistered)}건 / 최근 72시간 미등록 {len(recent_72h_unregistered)}건)"
+        f"(기존 매칭 {len(registered)}건 / 미등록 후보 {len(unregistered)}건 / "
+        f"최근 72시간 미등록 {len(recent_72h_unregistered)}건 / 개보위·웹공지 미등록 {len(official_non_news)}건)"
     )
+
+    if official_non_news:
+        print(f"\n=== 개보위 보도자료 · 기업 웹공지 미등록 후보 ({len(official_non_news)}건) ===")
+        for idx, u in enumerate(official_non_news, 1):
+            ts_str = u["publishedAt"][:10] if u["publishedAt"] else u["pubDate"]
+            print(f"{idx:2d}. [{ts_str}] [{u['source']}] {u['title']} -> {u['link']}")
 
     print(f"\n=== 최근 72시간 미등록 후보 전량 ({len(recent_72h_unregistered)}건, 최신순) ===")
     for idx, u in enumerate(recent_72h_unregistered, 1):
