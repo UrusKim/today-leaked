@@ -282,6 +282,7 @@ def build_known_tokens(incidents: list[dict]) -> list[tuple[str, re.Pattern[str]
         "삼양그룹", "OK저축은행", "KB국민은행", "국민은행", "하나은행", "예가람저축은행",
         "스마트카라", "크릭앤리버", "투어비스", "에어스메디컬", "현대차증권", "호스팅케이알", "한경닷컴", "마통",
         "업스테이지", "다나와", "CJ올리브영", "올리브영",
+        "NH투자증권", "NH증권", "나무증권", "미래에셋증권", "한양증권", "GS건설", "자이", "태광네트웍정보",
     ]
     for a in extra_aliases:
         tokens.add(a.lower())
