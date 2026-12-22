@@ -175,6 +175,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/polpoll-2026-12/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/ardian-korea-2026-12/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -199,6 +205,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/najudaschool-2026-12/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/upstage-2026-12/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -221,6 +233,12 @@
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/inswave-homepage-2026-12/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/turnitin-korea-2026-12/</loc>
@@ -494,6 +512,12 @@
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/fitamin-2026-12/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/mypool-2026-12/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -848,6 +872,18 @@
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/trost-2026-12/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/staircrusher-2026-12/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/taxrobot-2026-12/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
