@@ -241,7 +241,12 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     <meta name="twitter:title" content="{html.escape(page_title)}" />
     <meta name="twitter:description" content="{html.escape(meta_desc)}" />
     <meta name="twitter:image" content="{SITE_URL}/og-image.png" />
-    <link rel="icon" type="image/png" href="/icons/app-icon-192.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/app-icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icons/app-icon-192.png" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EG6KWL5T0"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-6EG6KWL5T0');</script>
     <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
