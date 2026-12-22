@@ -260,7 +260,7 @@ def render_shell(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="naver-site-verification" content="73e4e7d7618ac99ca876aec3123660967b0440bf" />
+    <meta name="naver-site-verification" content="e645c7f3ca685d83a38488fa282579abb02d736e" />
     <meta name="google-adsense-account" content="ca-pub-2137890452718527" />
     {HOST_REDIRECT_SCRIPT}
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2137890452718527" crossorigin="anonymous"></script>
