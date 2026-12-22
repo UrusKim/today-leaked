@@ -6,7 +6,7 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 22 Dec 2026 15:10:28 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:10:06 +0900</lastBuildDate>
     <item>
       <title>[온라인팜] 온라인팜 (HMP몰 · 한미약품그룹 의약품 유통) 개인정보 유출 (약국·거래처 고객 (규모 조사 중 · 추가 유출 확인))</title>
       <link>https://leakedtoday.com/breach/onlinepharm-2026-12/</link>
@@ -1272,6 +1272,22 @@
       <description>GS건설의 아파트 브랜드 ‘자이(Xi)’ 커뮤니티 시설 예약 관리 시스템(구 FMCS)에서 10월 28일 오후 10시 15분경 외부 비인가 접근(해킹)이 발생해 입주민 등의 개인정보 최대 15개 항목(이름·닉네임·생년월일·성별·휴대전화번호·이메일·주소·회원번호·거주 유형·세대주 여부·암호화된 비밀번호·현관 출입 RF카드 번호·최종 로그인 IP 등)이 유출되었습니다. 주민등록번호와 계좌·카드번호 등 금융정보는 해당 시스템에서 수집하지 않아 유출되지 않았으며, GS건설은 비정상 접근 차단과 KISA·개인정보위 신고 후 전용 유출 여부 조회 페이지(privacy.xi.co.kr)와 자이통합고객센터 상담 창구를 운영하고 있습니다. / 유출 항목: 이름·닉네임, 생년월일·성별, 휴대전화번호·이메일·주소, 회원번호·거주 유형·세대주 여부, 비밀번호(일방향 암호화), 현관 출입 RF카드 번호, 회원가입 일시·최종 로그인 IP·관리자 ID / 확인 방법: GS건설 자이 전용 유출 여부 조회 페이지(privacy.xi.co.kr)에서 PASS 본인인증·이메일 확인으로 개별 유출 항목 조회 및 자이통합고객센터(1577-4254 / privacy@gsenc.com) 문의</description>
     </item>
     <item>
+      <title>[국기원] 국기원 (더존비즈온 ERP·APO 백업서버) 개인정보 유출 (직원·임명 및 상훈 대상자·기타 및 사업소득자 (유출 가능성 조사 중))</title>
+      <link>https://leakedtoday.com/breach/kukkiwon-2026-10/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/kukkiwon-2026-10/</guid>
+      <pubDate>Fri, 30 Oct 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>세계태권도본부 국기원이 행정업무 처리를 위해 이용하던 외부 시스템(더존비즈온 ERP)의 백업서비스(APO) 서버에서 외부 비정상 접근을 통해 일부 암호화된 자료가 반출된 정황이 확인돼 2026년 10월 28일 통보받고, 10월 30일 공식 홈페이지에 &#x27;개인정보 유출 가능성 안내 및 사과의 말씀&#x27;을 공지했습니다. 백업자료에 포함되었을 수 있는 항목은 직원 정보, 각종 임명 및 상훈 정보, 기타·사업소득자 정보 중 성명·생년월일 또는 주민등록번호·연락처·주소와 일부 소득자의 은행명·계좌번호 등이며, 더존비즈온 측에 따르면 해당 자료는 암호화 보관되어 있었고 암호화 키 유출 정황은 발견되지 않았습니다. 국기원은 실제 반출 포함 여부와 범위를 확인 중이며 정보팀(02-567-1058, privacy@kukkiwon.or.kr)을 통해 피해 신고 및 구제 절차를 안내하고 있습니다. / 유출 항목: 성명, 생년월일·주민등록번호, 연락처·주소, 직원·임명 및 상훈 정보, 은행명·계좌번호 (일부 기타·사업소득자) / 확인 방법: 국기원 공식 홈페이지 공지사항 원문 확인 및 국기원 정보팀(02-567-1058 / privacy@kukkiwon.or.kr) 문의, 조사 결과 확정 시 추가 안내 예정</description>
+    </item>
+    <item>
+      <title>[진에어] 진에어 (Jin Air · 회원정보 조회 API) 개인정보 유출 (1,454명 (진에어 회원))</title>
+      <link>https://leakedtoday.com/breach/jinair-2026-10/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/jinair-2026-10/</guid>
+      <pubDate>Thu, 29 Oct 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>저비용항공사(LCC) 진에어의 내부 회원정보 조회 응용프로그램 인터페이스(API)에 외부의 비정상적인 공격이 발생해 총 1,454명의 회원 개인정보가 유출되었습니다. 유출 항목은 아이디·성명·생년월일·성별·국적·휴대전화번호·이메일 주소·최근 로그인 일시 등 8개 항목이며, 비밀번호와 금융·결제 정보는 유출되지 않았습니다. 진에어는 2026년 10월 28일 이상 접근을 인지해 공격 IP를 차단하고 공격 통로로 확인된 시스템을 전면 차단·삭제했으며, 개인정보보호위원회 신고 및 10월 29일 공식 홈페이지 공지와 피해 고객 대상 개별 이메일 통지를 진행했습니다. / 유출 항목: 아이디(ID), 성명, 생년월일, 성별, 국적, 휴대전화번호, 이메일 주소, 최근 로그인 일시 / 확인 방법: 피해 대상 회원 개별 안내 이메일, 진에어 공식 앱·홈페이지(jinair.com) 공지사항 및 고객서비스센터(1600-6200) 확인</description>
+    </item>
+    <item>
       <title>[대신증권] 대신증권 (비대면 계좌개설 API) 개인정보 유출 (3만 8,490명)</title>
       <link>https://leakedtoday.com/breach/daishin-2026-10/</link>
       <guid isPermaLink="true">https://leakedtoday.com/breach/daishin-2026-10/</guid>
@@ -1318,6 +1334,14 @@
       <pubDate>Fri, 02 Oct 2026 09:00:00 +0900</pubDate>
       <category>금융·결제</category>
       <description>하나은행의 영업지원시스템(ODS)이 10월 2일 외부 해킹 공격을 받아 고객 89명의 주민등록번호·성명·주소·연락처·이메일·직장명이 유출되었습니다. 인터넷·모바일뱅킹 거래망과는 분리되어 자산 피해는 없으며 피해 시 전액 보상 방침을 밝혔습니다. / 유출 항목: 주민등록번호, 성명·주소·직장명, 전화번호·휴대전화번호·이메일 / 확인 방법: 하나은행 공식 새소식 게시판 및 유출 대상 고객 개별 통지 확인</description>
+    </item>
+    <item>
+      <title>[BNK부산은행] BNK부산은행 (직원용 모바일 영업지원 웹) 개인정보 유출 (11명 (외주 개발직원))</title>
+      <link>https://leakedtoday.com/breach/bnk-busanbank-2026-10/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/bnk-busanbank-2026-10/</guid>
+      <pubDate>Fri, 02 Oct 2026 09:00:00 +0900</pubDate>
+      <category>금융·결제</category>
+      <description>BNK부산은행 내부 직원용 모바일 영업지원시스템 등을 노린 AI 에이전트 기반 외부 웹서버 침해 시도가 2026년 10월 1일 오후 9시경 발생해, 후속 점검 과정(10월 2일 오전 4시 30분경)에서 세션 검증이 미흡했던 일부 웹페이지를 통해 외주 개발직원 11명의 성명·전화번호·생년월일·이메일 주소가 노출·유출된 정황이 확인되었습니다. 일반 금융 고객 정보 유출은 발생하지 않았으며, 부산은행은 해당 웹페이지의 외부 접속을 즉시 차단하고 금융당국과 개인정보보호위원회에 신고한 뒤 외부 공개용 웹페이지 전반에 대한 공격표면관리(ASM) 점검과 모니터링을 강화했습니다. / 유출 항목: 성명, 전화번호, 생년월일, 이메일 주소 / 확인 방법: BNK부산은행 공식 홈페이지 공지사항 게시판 및 고객센터(1588-6200) 확인 (외주 개발직원 대상 사건으로 일반 고객 정보 유출 없음)</description>
     </item>
     <item>
       <title>[신한은행] 신한은행 (대출모집 간편조회) 개인정보 유출 (2만 5,729명)</title>

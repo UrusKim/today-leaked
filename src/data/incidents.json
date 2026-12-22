@@ -5934,6 +5934,88 @@
     ]
   },
   {
+    "id": "kukkiwon-2026-10",
+    "company": "국기원",
+    "service": "국기원 (더존비즈온 ERP·APO 백업서버)",
+    "occurredDate": "2026-10-28",
+    "announcedDate": "2026-10-30",
+    "incidentPeriod": "2026-10-28 더존비즈온 통보 / 10-30 공식 공지 / 11-02 보도",
+    "category": "공공·인프라",
+    "severity": "critical",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "직원·임명 및 상훈 대상자·기타 및 사업소득자 (유출 가능성 조사 중)",
+    "leakedItems": [
+      "성명",
+      "생년월일·주민등록번호",
+      "연락처·주소",
+      "직원·임명 및 상훈 정보",
+      "은행명·계좌번호 (일부 기타·사업소득자)"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "더존비즈온 ERP 백업서비스(APO) 서버 외부 비정상 접근에 따른 암호화 자료 반출 정황(공급망 해킹)",
+    "summary": "세계태권도본부 국기원이 행정업무 처리를 위해 이용하던 외부 시스템(더존비즈온 ERP)의 백업서비스(APO) 서버에서 외부 비정상 접근을 통해 일부 암호화된 자료가 반출된 정황이 확인돼 2026년 10월 28일 통보받고, 10월 30일 공식 홈페이지에 '개인정보 유출 가능성 안내 및 사과의 말씀'을 공지했습니다. 백업자료에 포함되었을 수 있는 항목은 직원 정보, 각종 임명 및 상훈 정보, 기타·사업소득자 정보 중 성명·생년월일 또는 주민등록번호·연락처·주소와 일부 소득자의 은행명·계좌번호 등이며, 더존비즈온 측에 따르면 해당 자료는 암호화 보관되어 있었고 암호화 키 유출 정황은 발견되지 않았습니다. 국기원은 실제 반출 포함 여부와 범위를 확인 중이며 정보팀(02-567-1058, privacy@kukkiwon.or.kr)을 통해 피해 신고 및 구제 절차를 안내하고 있습니다.",
+    "officialCheckUrl": "https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=2&boardNo=4163&menuLevel=2&menuNo=18",
+    "officialCheckLabel": "국기원 공식 개인정보 유출 가능성 안내 및 사과문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "국기원 공식 홈페이지 공지사항 원문 확인 및 국기원 정보팀(02-567-1058 / privacy@kukkiwon.or.kr) 문의, 조사 결과 확정 시 추가 안내 예정",
+    "hotline": "02-567-1058",
+    "articleTitle": "국기원, 더존비즈온 해킹으로 개인정보 유출 가능성 공지…주민번호·계좌정보 포함 우려",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=209269",
+    "actionTips": [
+      "국기원이나 태권도 심사·임명·상훈·수당 지급을 사칭해 개인정보·금융정보 입력이나 출처 불명 링크 클릭을 유도하는 문자·전화·이메일에 응하지 마세요.",
+      "주민등록번호 유출 가능성에 대비해 엠세이퍼(명의도용방지서비스) 가입 제한 및 금융결제원 어카운트인포 계좌 이상 거래 점검을 권장합니다."
+    ]
+  },
+  {
+    "id": "jinair-2026-10",
+    "company": "진에어",
+    "service": "진에어 (Jin Air · 회원정보 조회 API)",
+    "occurredDate": "2026-10-28",
+    "announcedDate": "2026-10-29",
+    "incidentPeriod": "2026-10-28 인지·차단 / 10-29 공식 공지·보도",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": 1454,
+    "affectedLabel": "1,454명 (진에어 회원)",
+    "leakedItems": [
+      "아이디(ID)",
+      "성명",
+      "생년월일",
+      "성별",
+      "국적",
+      "휴대전화번호",
+      "이메일 주소",
+      "최근 로그인 일시"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "내부 회원정보 조회 API 대상 외부 비정상 접근 및 해킹 공격",
+    "summary": "저비용항공사(LCC) 진에어의 내부 회원정보 조회 응용프로그램 인터페이스(API)에 외부의 비정상적인 공격이 발생해 총 1,454명의 회원 개인정보가 유출되었습니다. 유출 항목은 아이디·성명·생년월일·성별·국적·휴대전화번호·이메일 주소·최근 로그인 일시 등 8개 항목이며, 비밀번호와 금융·결제 정보는 유출되지 않았습니다. 진에어는 2026년 10월 28일 이상 접근을 인지해 공격 IP를 차단하고 공격 통로로 확인된 시스템을 전면 차단·삭제했으며, 개인정보보호위원회 신고 및 10월 29일 공식 홈페이지 공지와 피해 고객 대상 개별 이메일 통지를 진행했습니다.",
+    "officialCheckUrl": "https://play.google.com/store/apps/details?id=com.jinair.android&hl=ko",
+    "officialCheckLabel": "진에어 공식 앱 페이지 (공지·고객지원 안내)",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "피해 대상 회원 개별 안내 이메일, 진에어 공식 앱·홈페이지(jinair.com) 공지사항 및 고객서비스센터(1600-6200) 확인",
+    "hotline": "1600-6200",
+    "articleTitle": "진에어, 해킹공격으로 회원 1454명 개인정보 유출",
+    "articleSource": "한국경제",
+    "articleUrl": "https://www.hankyung.com/article/2026102946367",
+    "actionTips": [
+      "진에어나 항공권 예약·결제·환불·수하물을 사칭해 출처가 불분명한 링크 클릭이나 첨부파일 다운로드, 개인정보 입력을 요구하는 스미싱·피싱에 주의하세요.",
+      "비밀번호는 유출되지 않았으나 안전을 위해 진에어 및 동일 아이디를 사용하는 타 서비스의 비밀번호 점검을 권장합니다."
+    ]
+  },
+  {
     "id": "daishin-2026-10",
     "company": "대신증권",
     "service": "대신증권 (비대면 계좌개설 API)",
@@ -6239,6 +6321,42 @@
     "articleUrl": "https://www.boannews.com/news/articleView.html?idxno=146769",
     "actionTips": [
       "KB국민은행 PB·지점 담당자를 사칭해 계좌 이체·인증번호·앱 설치를 요구하는 보이스피싱에 각별히 주의하세요."
+    ]
+  },
+  {
+    "id": "bnk-busanbank-2026-10",
+    "company": "BNK부산은행",
+    "service": "BNK부산은행 (직원용 모바일 영업지원 웹)",
+    "occurredDate": "2026-10-01",
+    "announcedDate": "2026-10-02",
+    "incidentPeriod": "2026-10-01 21:00 발생 / 10-02 04:30 인지·차단·신고",
+    "category": "금융·결제",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": 11,
+    "affectedLabel": "11명 (외주 개발직원)",
+    "leakedItems": [
+      "성명",
+      "전화번호",
+      "생년월일",
+      "이메일 주소"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "AI 에이전트 악용 외부 웹서버 침해 시도 및 세션 검증 미흡 웹페이지 노출",
+    "summary": "BNK부산은행 내부 직원용 모바일 영업지원시스템 등을 노린 AI 에이전트 기반 외부 웹서버 침해 시도가 2026년 10월 1일 오후 9시경 발생해, 후속 점검 과정(10월 2일 오전 4시 30분경)에서 세션 검증이 미흡했던 일부 웹페이지를 통해 외주 개발직원 11명의 성명·전화번호·생년월일·이메일 주소가 노출·유출된 정황이 확인되었습니다. 일반 금융 고객 정보 유출은 발생하지 않았으며, 부산은행은 해당 웹페이지의 외부 접속을 즉시 차단하고 금융당국과 개인정보보호위원회에 신고한 뒤 외부 공개용 웹페이지 전반에 대한 공격표면관리(ASM) 점검과 모니터링을 강화했습니다.",
+    "officialCheckUrl": "https://www.busanbank.co.kr/ib20/mnu/BHPBKI392002003",
+    "officialCheckLabel": "BNK부산은행 공식 공지사항 게시판",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "BNK부산은행 공식 홈페이지 공지사항 게시판 및 고객센터(1588-6200) 확인 (외주 개발직원 대상 사건으로 일반 고객 정보 유출 없음)",
+    "hotline": "1588-6200",
+    "articleTitle": "BNK부산은행도 해킹 사고…\"외주 직원 11명 개인정보 유출\"",
+    "articleSource": "노컷뉴스",
+    "articleUrl": "https://www.nocutnews.co.kr/news/6586767",
+    "actionTips": [
+      "BNK부산은행이나 내부 개발·IT 담당자를 사칭해 업무 계정 정보나 인증번호 입력을 요구하는 스피어피싱 이메일·문자에 각별히 주의하세요."
     ]
   },
   {
