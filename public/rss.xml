@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 23 Dec 2026 06:50:24 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 07:06:36 +0900</lastBuildDate>
+    <item>
+      <title>[집에어 도쿄 (ZIPAIR Tokyo)] 집에어 (ZIPAIR · 한국어 등 채팅 상담) 개인정보 유출 (약 9만 7,000건 (한국어·일본어·태국어·중국어 채팅 상담 합산))</title>
+      <link>https://leakedtoday.com/breach/zipair-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/zipair-2026-12/</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>일본항공(JAL) 계열 저비용항공사 집에어 도쿄(ZIPAIR Tokyo)가 이용하는 외부 채팅 상담 시스템에 제3자가 무단 접근해 고객 개인정보 약 9만 7,000건이 유출되었습니다. 집에어는 2026년 12월 18일 한국어 공식 홈페이지 공지를 통해 2024년 6월 3일부터 2026년 11월 14일까지 한국어·태국어·중국어(간체·번체) 채팅 상담 창구를 이용한 고객(일본어 창구는 2022년 7월 17일부터) 중 일부의 성명, 이메일 주소, 예약 번호 등 3개 항목이 유출됐다고 밝혔으며, 12월 23일 국내에 보도되었습니다. 여권 정보와 신용카드 번호, 각종 비밀번호의 유출은 확인되지 않았습니다. 인천~도쿄(나리타) 노선 등을 운항하는 집에어는 원인 파악과 운영 체계 재정비를 위해 한국어를 포함한 모든 언어의 채팅 상담 창구 운영을 일시 중단했으며, 대상 고객에게 순차적으로 개별 안내를 진행하고 전용 온라인 문의 양식(zipair.net/ko/contact)을 통해 문의를 접수하고 있습니다. / 유출 항목: 성명, 이메일 주소, 예약 번호 / 확인 방법: 집에어(ZIPAIR) 공식 한국어 공지(zipair.net/ko/important/470) 및 대상 고객 개별 이메일 안내 확인, 공식 온라인 문의 양식(zipair.net/ko/contact) 문의</description>
+    </item>
     <item>
       <title>[와드] 캐치테이블 (CATCH TABLE) 개인정보 유출 (마케팅 메시지 등록 고객 (규모 비공개 · 조사 중))</title>
       <link>https://leakedtoday.com/breach/catchtable-2026-12/</link>
