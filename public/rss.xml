@@ -6,7 +6,7 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:11:51 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:30:43 +0900</lastBuildDate>
     <item>
       <title>[뷰리드] 마캉스 (Makangs) 개인정보 유출 (마캉스 일부 회원 (규모 비공개))</title>
       <link>https://leakedtoday.com/breach/makangs-2026-12/</link>
@@ -230,6 +230,14 @@
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <category>커머스·유통</category>
       <description>포스코이앤씨 아파트 브랜드 ‘더샵’ 공식 홈페이지가 외부 해킹을 당해 회원의 ID·이름·생년월일·휴대전화번호·암호화된 비밀번호 등 5종이 유출되었습니다. KISA 신고 후 특별 고객센터를 운영 중입니다. / 유출 항목: 암호화된 비밀번호, 회원 ID, 이름, 생년월일, 휴대전화번호 / 확인 방법: 더샵 공식 홈페이지 공지사항 및 개별 통지 문자·이메일 확인</description>
+    </item>
+    <item>
+      <title>[아이닉스소프트] 아이닉스소프트 (칼온라인 등) 개인정보 유출 (홈페이지·서비스 회원 (유출 가능성 조사 중))</title>
+      <link>https://leakedtoday.com/breach/inixsoft-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/inixsoft-2026-12/</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>통신·플랫폼</category>
+      <description>온라인 게임 ‘칼온라인’ 등을 운영하는 (주)아이닉스소프트가 2026년 12월 16일 회사 홈페이지 서버에 외부의 비인가 접근 정황을 확인해 12월 18일 공식 홈페이지 안내문을 게시하고 12월 22일 확인 대상 항목 보완 및 회원 개별 이메일 안내를 진행했습니다. 회사는 접근 경로 차단 등 보안 조치를 완료하고 한국인터넷진흥원(KISA) 및 개인정보보호위원회 등 관계기관에 신고해 조사를 진행 중입니다. 현재까지 개인정보가 외부로 유출된 정황은 확인되지 않았으나, 조사 중인 시스템과 관련해 확인이 필요한 항목은 계정 ID, 이름, 생년월일, 이메일 주소, 연락처, 암호화된 비밀번호, 결제 이력 등입니다. 회사는 주민등록번호 등 고유식별정보를 수집하지 않으며, 결제는 외부 PG사를 통해 처리되어 신용카드 번호 등 결제 수단 정보는 보관하지 않는다고 밝혔습니다. / 유출 항목: 계정 ID (확인 대상), 이름 (확인 대상), 생년월일 (확인 대상), 이메일 주소 (확인 대상), 연락처 (확인 대상), 암호화된 비밀번호 (확인 대상), 결제 이력 (확인 대상) / 확인 방법: 아이닉스소프트 공식 홈페이지 안내문(inixsoft.co.kr) 및 회원 개별 이메일 안내 확인, 문의는 고객센터(02-857-4922 / cs@inixsoft.co.kr)</description>
     </item>
     <item>
       <title>[싸토리우스코리아바이오텍] 싸토리우스코리아바이오텍 (거래처 시스템) 개인정보 유출 (거래처 담당자 (규모 조사 중))</title>
