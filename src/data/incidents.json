@@ -1,5 +1,43 @@
 [
   {
+    "id": "rolex-korea-2026-12",
+    "company": "한국로렉스",
+    "service": "롤렉스 (ROLEX · 한국로렉스)",
+    "occurredDate": "2026-12-01",
+    "announcedDate": "2026-12-22",
+    "incidentPeriod": "2026년 12월 초 발생 / 12-18 해외 보도 / 12-22 국내 고객 안내·보도",
+    "category": "커머스·유통",
+    "severity": "medium",
+    "tier": "major",
+    "popular": true,
+    "affectedCount": null,
+    "affectedLabel": "국내 고객 (규모 비공개 · 조사 중)",
+    "leakedItems": [
+      "성명",
+      "생년월일",
+      "전화번호",
+      "주소",
+      "이메일 주소"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "한국로렉스 위탁 스위스 본사(Rolex SA) 일부 IT 시스템 외부 무단 접근(해킹)",
+    "summary": "스위스 명품 시계 브랜드 롤렉스(ROLEX)의 글로벌 사이버 침해사고로 한국 고객 개인정보도 유출 영향권에 포함된 사실이 2026년 12월 22일 확인되었습니다. 한국로렉스가 고객에게 발송한 '롤렉스 정보 침해사고 안내문'에 따르면 2026년 12월 초 한국로렉스의 위탁을 받아 스위스 본사(Rolex SA)가 운영하는 일부 IT 시스템에 신원 미상의 제3자가 무단 접근해 정보를 외부로 유출했습니다. 유출 가능성이 안내된 항목은 성명, 생년월일, 전화번호, 주소, 이메일 주소 등 5개 항목(고객별 상이)이며, 비밀번호와 은행 계좌·결제 정보에는 접근이 이뤄지지 않았습니다. 회사는 관련 시스템을 격리하고 접근 인증정보를 교체했으며 외부 보안 전문업체와 협력해 조사 중이고 개인정보보호위원회 등 감독기관에 사고 사실을 신고했습니다.",
+    "officialCheckUrl": "https://www.rolex.com/ko/legal-notices/privacy-notice",
+    "officialCheckLabel": "롤렉스 공식 개인정보 고지 및 안내 (Rolex)",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "한국로렉스 개별 발송 '롤렉스 정보 침해사고 안내문' 이메일 및 롤렉스 공식 개인정보 고지(rolex.com/ko/legal-notices/privacy-notice · privacy@rolex.com) 확인",
+    "articleTitle": "명품시계 롤렉스, 해킹에 털렸다…한국 고객도 피해 대상",
+    "articleSource": "디지털데일리",
+    "articleUrl": "https://www.ddaily.co.kr/page/view/2026122216315575616",
+    "actionTips": [
+      "유출된 성명·생년월일·주소·연락처를 악용해 롤렉스나 한국로렉스를 사칭하며 인기 시계 구매 기회, 고객 초청 행사, 피해 보상 등을 빙자하는 피싱 메일·문자·전화에 각별히 주의하세요.",
+      "한국로렉스는 이번 사고와 관련해 비밀번호·은행 계좌 정보·결제를 절대 요구하지 않으므로, 의심스러운 요청은 수신 메시지의 연락처가 아닌 공식 경로로 별도 확인하고 증거로 보관하세요."
+    ]
+  },
+  {
     "id": "sonostation-imready-2026-12",
     "company": "소노스테이션",
     "service": "소노스테이션 · 소노아임레디 · 아임레디몰",
