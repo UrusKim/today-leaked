@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 22 Dec 2026 10:08:30 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 11:09:12 +0900</lastBuildDate>
+    <item>
+      <title>[온라인팜] 온라인팜 (HMP몰 · 한미약품그룹 의약품 유통) 개인정보 유출 (약국·거래처 고객 (규모 조사 중 · 추가 유출 확인))</title>
+      <link>https://leakedtoday.com/breach/onlinepharm-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/onlinepharm-2026-12/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>한미약품그룹 의약품 유통 계열사이자 약국 전용 온라인몰 HMP몰을 운영하는 온라인팜에서 2026년 12월 10일 오전 3시경 외부 비인가자가 비정상적인 시스템 호출로 무단 접근해 개인정보가 포함된 문서를 외부로 유출한 사실이 12월 11일 확인되었습니다. 12월 14일 공식 사과문을 통해 성명·휴대전화번호·세금계산서 발행용 이메일 주소·생년월일·성별·사업장 주소·계좌번호 등의 유출 가능성을 공지한 데 이어, 후속 조사 과정에서 명절선물·축하화분 발송용 문서(성명·주소·휴대전화번호·이메일·회사명·직급)의 추가 유출 대상자가 확인되어 12월 22일 피해 고객 대상 추가 통지가 진행되었습니다. 회사는 공격 IP 및 불법 로그인을 차단하고 관계기관에 신고했으며, 전용 상담센터(080-802-7777)와 이메일(onlinepharm.privacy@hanmi.co.kr)을 통해 피해 신고 및 상담을 접수하고 있습니다. / 유출 항목: 성명, 휴대전화번호, 이메일 주소 (세금계산서 발행용 포함), 생년월일·성별, 사업장 주소·주소, 계좌번호, 회사명·직급 (명절선물·축하화분 발송 문서) / 확인 방법: 온라인팜 공식 홈페이지 개인정보 유출 사과문 및 피해 고객 개별 통지 확인, 전용 상담센터(080-802-7777, 평일 09:00~12:00 / 13:00~18:00) 및 이메일(onlinepharm.privacy@hanmi.co.kr) 문의</description>
+    </item>
     <item>
       <title>[뷰리드] 마캉스 (Makangs) 개인정보 유출 (마캉스 일부 회원 (규모 비공개))</title>
       <link>https://leakedtoday.com/breach/makangs-2026-12/</link>
