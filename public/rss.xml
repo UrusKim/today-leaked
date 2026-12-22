@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 22 Dec 2026 17:09:25 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 18:06:29 +0900</lastBuildDate>
+    <item>
+      <title>[와드] 캐치테이블 (CATCH TABLE) 개인정보 유출 (마케팅 메시지 등록 고객 (규모 비공개 · 조사 중))</title>
+      <link>https://leakedtoday.com/breach/catchtable-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/catchtable-2026-12/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <category>커머스·유통</category>
+      <description>레스토랑 예약·웨이팅 플랫폼 캐치테이블(운영사 와드)에서 2026년 12월 19일 밤 외부 공격자가 매장 관리자 계정에 비밀번호를 무작위로 대입해 무단 로그인한 뒤, 캐치테이블 마케팅 메시지 서비스에 등록된 고객 명단을 다운로드해 개인정보가 유출되었습니다. 캐치테이블은 12월 22일 대상 고객에게 개인정보 유출 안내 메시지를 발송했으며, 유출 항목에는 이름, 전화번호, 매장 방문 횟수, 고객 등급이 포함됐고 현재까지 비밀번호와 결제 정보 유출은 확인되지 않았습니다. 회사는 비정상 접근을 확인한 직후 접근 경로를 차단하고 도용된 매장 계정의 비밀번호 변경·접속 차단과 로그인 시도 횟수 제한 등 보안 조치를 완료했으며, 관계기관에 신고하고 추가 피해 예방을 위한 모니터링 및 보안 강화 작업을 진행하고 있습니다. / 유출 항목: 이름, 전화번호, 매장 방문 횟수, 고객 등급 / 확인 방법: 캐치테이블 개별 발송 개인정보 유출 안내 메시지 및 공식 앱·웹 공지사항(app.catchtable.co.kr/ct/alert/notice) 확인, 고객센터(1800-5895) 문의</description>
+    </item>
     <item>
       <title>[온라인팜] 온라인팜 (HMP몰 · 한미약품그룹 의약품 유통) 개인정보 유출 (약국·거래처 고객 (규모 조사 중 · 추가 유출 확인))</title>
       <link>https://leakedtoday.com/breach/onlinepharm-2026-12/</link>
