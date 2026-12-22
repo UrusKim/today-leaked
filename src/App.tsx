@@ -101,6 +101,7 @@ function formatTotalAffected(total: number): { num: string; unit: string } {
 }
 
 const shortName = (service: string) => service.split(' (')[0];
+const PAGE_SIZE = 30;
 
 export default function App() {
   const [search, setSearch] = useState(() => {
@@ -111,9 +112,10 @@ export default function App() {
     if (typeof window === 'undefined') return 'major';
     return new URLSearchParams(window.location.search).get('q')?.trim() ? 'all' : 'major';
   });
-  const [sortBy, setSortBy] = useState<'occurred' | 'announced'>('occurred');
+  const [sortBy, setSortBy] = useState<'occurred' | 'announced'>('announced');
   const [selectedRisk, setSelectedRisk] = useState<RiskTag | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [visits, setVisits] = useState<VisitStats | null>(null);
 
   const [showBoard, setShowBoard] = useState(false);
@@ -316,16 +318,45 @@ export default function App() {
     });
   }, [sortedIncidents, dateField, search, tab, selectedRisk, selectedMonth]);
 
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [tab, sortBy, selectedRisk, selectedMonth, search]);
+
+  const handleChangeSortBy = (next: 'occurred' | 'announced') => {
+    if (next === sortBy) return;
+    setSortBy(next);
+    setSelectedMonth(null);
+    trackEvent('sort_change', { sort_by: next });
+  };
+
+  const monthTotalCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const inc of filteredIncidents) {
+      const ym = inc[dateField].slice(0, 7);
+      counts.set(ym, (counts.get(ym) ?? 0) + 1);
+    }
+    return counts;
+  }, [filteredIncidents, dateField]);
+
+  const shouldPaginate = !search.trim() && !selectedMonth;
+
+  const visibleIncidents = useMemo(
+    () => (shouldPaginate ? filteredIncidents.slice(0, visibleCount) : filteredIncidents),
+    [filteredIncidents, shouldPaginate, visibleCount]
+  );
+
+  const remainingCount = filteredIncidents.length - visibleIncidents.length;
+
   const groupedByMonth = useMemo(() => {
     const map = new Map<string, BreachIncident[]>();
-    for (const inc of filteredIncidents) {
+    for (const inc of visibleIncidents) {
       const ym = inc[dateField].slice(0, 7);
       const list = map.get(ym) ?? [];
       list.push(inc);
       map.set(ym, list);
     }
     return Array.from(map.entries());
-  }, [filteredIncidents, dateField]);
+  }, [visibleIncidents, dateField]);
 
   const hasActiveFilter = Boolean(search.trim() || selectedRisk || selectedMonth || tab !== 'major');
 
@@ -636,11 +667,7 @@ export default function App() {
             <MonthlyChart
               incidents={INCIDENTS}
               sortBy={sortBy}
-              onChangeSortBy={(next) => {
-                setSortBy(next);
-                setSelectedMonth(null);
-                trackEvent('sort_change', { sort_by: next });
-              }}
+              onChangeSortBy={handleChangeSortBy}
               selectedMonth={selectedMonth}
               onSelectMonth={(ym) => {
                 setSelectedMonth(ym);
@@ -749,6 +776,39 @@ export default function App() {
 
         {/* Main Newsroom Timeline */}
         <main className="nr-timeline" aria-label="개인정보 유출 타임라인">
+          <div className="nr-list-bar">
+            <span className="nr-list-count">
+              {remainingCount > 0 ? (
+                <>
+                  <strong className="mono">{visibleIncidents.length}</strong> /{' '}
+                  <span className="mono">{filteredIncidents.length}</span>건 표시
+                </>
+              ) : (
+                <>
+                  총 <strong className="mono">{filteredIncidents.length}</strong>건
+                </>
+              )}
+              <span className="nr-list-hint hide-sm"> · 행 클릭 시 상세·공식조회</span>
+            </span>
+
+            <div className="nr-sort-seg" role="group" aria-label="타임라인 정렬 기준">
+              <button
+                type="button"
+                className={sortBy === 'announced' ? 'on' : ''}
+                onClick={() => handleChangeSortBy('announced')}
+              >
+                공지·보도순
+              </button>
+              <button
+                type="button"
+                className={sortBy === 'occurred' ? 'on' : ''}
+                onClick={() => handleChangeSortBy('occurred')}
+              >
+                발생일순
+              </button>
+            </div>
+          </div>
+
           {(search.trim() || selectedMonth) && (
             <div className="nr-filter-banner">
               <span>
@@ -781,6 +841,9 @@ export default function App() {
           ) : (
             groupedByMonth.map(([ym, items], idx) => {
               const [y, m] = ym.split('-');
+              const totalInMonth = monthTotalCounts.get(ym) ?? items.length;
+              const countLabel =
+                items.length < totalInMonth ? `${items.length}/${totalInMonth}건` : `${items.length}건`;
               return (
                 <section key={ym} className="nr-month-group">
                   <div className="nr-month-head">
@@ -788,8 +851,7 @@ export default function App() {
                       {y}.{m}
                     </span>
                     <span className="nr-month-meta">
-                      {items.length}건 · {sortBy === 'occurred' ? '발생일' : '보도일'} 기준
-                      {idx === 0 ? ' (행 클릭 시 상세·공식조회)' : ''}
+                      {countLabel} · {sortBy === 'occurred' ? '발생일' : '공지·보도일'} 기준
                     </span>
                   </div>
                   <div className="nr-list">
@@ -800,6 +862,39 @@ export default function App() {
                 </section>
               );
             })
+          )}
+
+          {remainingCount > 0 && (
+            <div className="nr-more-wrap">
+              <button
+                type="button"
+                className="nr-more-btn"
+                onClick={() => {
+                  const next = Math.min(filteredIncidents.length, visibleCount + PAGE_SIZE);
+                  setVisibleCount(next);
+                  trackEvent('timeline_load_more', {
+                    visible: next,
+                    total: filteredIncidents.length,
+                  });
+                }}
+              >
+                <span>더보기 (+{Math.min(PAGE_SIZE, remainingCount)}건)</span>
+                <span className="nr-more-meta mono">
+                  {visibleIncidents.length} / {filteredIncidents.length}
+                </span>
+                <Icon name="chevron-down" size={13} />
+              </button>
+              <button
+                type="button"
+                className="nr-more-all"
+                onClick={() => {
+                  setVisibleCount(filteredIncidents.length);
+                  trackEvent('timeline_show_all', { total: filteredIncidents.length });
+                }}
+              >
+                전체 보기
+              </button>
+            </div>
           )}
         </main>
       </div>

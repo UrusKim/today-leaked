@@ -40,17 +40,17 @@ export function MonthlyChart({
         <div className="bc-ch-seg" role="group" aria-label="집계 기준">
           <button
             type="button"
-            className={sortBy === 'occurred' ? 'on' : ''}
-            onClick={() => onChangeSortBy('occurred')}
-          >
-            발생일
-          </button>
-          <button
-            type="button"
             className={sortBy === 'announced' ? 'on' : ''}
             onClick={() => onChangeSortBy('announced')}
           >
             보도일
+          </button>
+          <button
+            type="button"
+            className={sortBy === 'occurred' ? 'on' : ''}
+            onClick={() => onChangeSortBy('occurred')}
+          >
+            발생일
           </button>
         </div>
       </div>
