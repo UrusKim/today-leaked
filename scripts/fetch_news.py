@@ -290,6 +290,7 @@ def build_known_tokens(incidents: list[dict]) -> list[tuple[str, re.Pattern[str]
         "사랑의열매", "사회복지공동모금회", "식품의약품안전처", "식약처", "식의약 데이터포털", "의약품안전나라", "법원행정처", "사법정보공개포털",
         "부산디자인진흥원", "아시아디자인플랫폼", "부산시설공단", "스펙트라",
         "국기원", "진에어", "BNK부산은행", "부산은행",
+        "한국생산성본부", "ONKPC", "에듀테크센터", "다크에덴", "소프톤엔터테인먼트", "소프톤",
     ]
     for a in extra_aliases:
         tokens.add(a.lower())
