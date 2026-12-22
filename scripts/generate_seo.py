@@ -1,4 +1,5 @@
-"""Generate static SEO landing pages (/breach/<id>/), sitemap.xml, rss.xml, robots.txt, IndexNow key, and index.html JSON-LD."""
+"""Generate static SEO pages (/breach/<id>/, /check/, /category/<slug>/, /monthly/<ym>/),
+sitemap.xml, rss.xml, robots.txt, IndexNow key, and index.html JSON-LD."""
 
 from __future__ import annotations
 
@@ -6,6 +7,7 @@ import datetime as dt
 import html
 import json
 import re
+from collections import Counter
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -13,6 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 INCIDENTS_PATH = ROOT / "src" / "data" / "incidents.json"
 PUBLIC_DIR = ROOT / "public"
 BREACH_DIR = PUBLIC_DIR / "breach"
+CATEGORY_DIR = PUBLIC_DIR / "category"
+MONTHLY_DIR = PUBLIC_DIR / "monthly"
+CHECK_DIR = PUBLIC_DIR / "check"
 INDEX_HTML = ROOT / "index.html"
 
 SITE_URL = "https://leakedtoday.com"
@@ -23,6 +28,140 @@ DANGER_KEYWORDS = [
     "공동현관", "주민등록번호", "카드번호", "CVC", "계좌",
     "비밀번호", "인증키", "신분증", "여권", "통관", "CI", "소액결제",
 ]
+
+CATEGORIES: list[tuple[str, str, str, str]] = [
+    (
+        "금융·결제",
+        "finance",
+        "금융·은행·증권·카드 개인정보 유출 총정리",
+        "은행·증권·카드·저축은행·간편결제 등 국내 금융권 개인정보 유출 사건과 공식 유출 여부 조회 링크를 최신순으로 정리했습니다.",
+    ),
+    (
+        "커머스·유통",
+        "commerce",
+        "커머스·쇼핑몰·유통 개인정보 유출 총정리",
+        "이커머스·온라인몰·배달·여행·프랜차이즈 등 국내 커머스·유통 분야 개인정보 유출 사건과 공식 확인 페이지를 모았습니다.",
+    ),
+    (
+        "통신·플랫폼",
+        "telecom",
+        "통신·플랫폼·게임 개인정보 유출 총정리",
+        "통신사·OTT·게임·SNS·모바일 앱 등 국내 통신·플랫폼 분야 개인정보 유출 사건과 피해 예방 대응 방법을 정리했습니다.",
+    ),
+    (
+        "공공·인프라",
+        "public",
+        "공공기관·지자체·병원 개인정보 유출 총정리",
+        "정부 부처·공기업·지자체·병원 등 국내 공공·인프라 분야 개인정보 유출 사건과 공식 공지 안내를 최신순으로 정리했습니다.",
+    ),
+    (
+        "교육·채용",
+        "education",
+        "대학·교육·채용 개인정보 유출 총정리",
+        "대학교·어학시험·에듀테크·채용 플랫폼 등 국내 교육·채용 분야 개인정보 유출 사건과 공식 확인 경로를 모았습니다.",
+    ),
+    (
+        "솔루션·공급망",
+        "supply",
+        "솔루션·클라우드·공급망 연쇄 개인정보 유출 총정리",
+        "ERP·PG·클라우드·쇼핑몰 통합관리 솔루션 등 IT 공급망 침해로 인한 국내 연쇄 개인정보 유출 사건을 정리했습니다.",
+    ),
+]
+CATEGORY_SLUG_MAP = {name: slug for name, slug, _, _ in CATEGORIES}
+
+OFFICIAL_HUBS = [
+    ("털린 내 정보 찾기 (KISA·개보위)", "다크웹·음성화 사이트 계정 유출 여부 무료 통합 조회", "https://kidc.eprivacy.go.kr", "kidc.eprivacy.go.kr"),
+    ("명의도용방지 엠세이퍼", "내 명의 휴대폰 개통 현황 조회 및 신규 가입 제한 설정", "https://www.msafer.or.kr", "msafer.or.kr"),
+    ("개인정보 포털 (e프라이버시)", "본인확인 내역 조회 및 가입 웹사이트 일괄 탈퇴 지원", "https://www.privacy.go.kr", "privacy.go.kr"),
+    ("어카운트인포 (계좌정보통합관리)", "내 명의 계좌·카드 일괄 확인 및 비대면 계좌개설 안심차단", "https://www.payinfo.or.kr", "payinfo.or.kr"),
+    ("개인통관고유부호 재발급 (유니패스)", "쇼핑몰·해외직구 유출 시 개인통관고유부호 즉시 재발급", "https://unipass.customs.go.kr/csp/persIndex.do", "unipass.customs.go.kr"),
+]
+
+HOST_REDIRECT_SCRIPT = (
+    "<script>(function(){var h=location.hostname;"
+    "if(h==='today-leaked.web.app'||h==='today-leaked.firebaseapp.com'){"
+    "var qs=location.search;var has=/(?:^|[?&])(utm_source|_r|_from)=/i.test(qs);"
+    "try{if(document.referrer&&!has){var rh='';"
+    "try{rh=new URL(document.referrer).hostname.toLowerCase();}"
+    "catch(e1){var m=document.referrer.match(/^[a-z0-9+.-]+:\\/\\/([^/?#:]+)/i);rh=m?m[1].toLowerCase():'';}"
+    "if(rh&&rh!==h&&rh!=='leakedtoday.com'&&rh!=='www.leakedtoday.com'){"
+    "qs=(qs?qs+'&':'?')+'_r='+encodeURIComponent(rh);has=true;}}}catch(e){}"
+    "if(!has){qs=(qs?qs+'&':'?')+'_from=webapp';}"
+    "location.replace('https://leakedtoday.com'+location.pathname+qs+location.hash);return;}"
+    "try{var sp=new URLSearchParams(location.search);"
+    "if(sp.has('_r')||sp.has('_from')){"
+    "window.__tlAttr={r:sp.get('_r')||'',from:sp.get('_from')||''};"
+    "sp.delete('_r');sp.delete('_from');var cq=sp.toString();"
+    "history.replaceState(null,'',location.pathname+(cq?'?'+cq:'')+location.hash);}}catch(e){}})();</script>"
+)
+
+FAVICON_TAGS = (
+    '    <link rel="icon" href="/favicon.ico" sizes="48x48" />\n'
+    '    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />\n'
+    '    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png" />\n'
+    '    <link rel="icon" type="image/png" sizes="192x192" href="/icons/app-icon-192.png" />\n'
+    '    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n'
+    '    <link rel="apple-touch-icon" sizes="192x192" href="/icons/app-icon-192.png" />'
+)
+
+COMMON_STYLES = """      *{box-sizing:border-box;margin:0;padding:0}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+      a{color:inherit;text-decoration:none}
+      .wrap{max-width:780px;margin:0 auto;padding:24px 18px 60px}
+      .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:20px;gap:12px}
+      .brand{font-size:20px;font-weight:900;letter-spacing:-0.03em}
+      .brand span{color:#ef4444}
+      .back{font-size:12.5px;font-weight:700;color:#fca5a5;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);padding:6px 12px;border-radius:8px;white-space:nowrap}
+      .crumb{font-size:12px;color:#8b93a6;margin-bottom:10px}
+      .crumb a:hover{color:#e5e7eb;text-decoration:underline}
+      h1{font-size:27px;font-weight:900;letter-spacing:-0.03em;line-height:1.28;margin-bottom:8px;color:#fff}
+      .lead{font-size:14.5px;color:#b4bccf;margin-bottom:18px;line-height:1.7}
+      .scale{font-size:19px;font-weight:800;color:#f87171;margin-bottom:14px}
+      .card{background:#13161d;border:1px solid #222633;border-radius:14px;padding:18px;margin-bottom:16px}
+      .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+      .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
+      .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
+      .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
+      .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
+      .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
+      .btn.ghost{background:#1b1f2a;border:1px solid #2e3445;color:#e5e7eb}
+      .meta{border-top:1px solid #212532;padding-top:12px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:#9ca3af}
+      .meta-row{display:flex;gap:10px}
+      .meta-row strong{color:#e5e7eb;width:44px;flex-shrink:0}
+      h2{font-size:15.5px;font-weight:800;color:#fff;margin-bottom:10px}
+      ul.tips,ol.steps{padding-left:18px;color:#d1d5db;font-size:13.8px;display:flex;flex-direction:column;gap:7px;line-height:1.65}
+      .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
+      .stat{background:#13161d;border:1px solid #222633;border-radius:10px;padding:12px 14px}
+      .stat span{display:block;font-size:11.5px;color:#8b93a6;margin-bottom:3px}
+      .stat strong{font-size:20px;font-weight:900;color:#fff}
+      .stat strong.red{color:#f87171}
+      .list{display:flex;flex-direction:column;gap:8px}
+      .item{background:#13161d;border:1px solid #222633;border-radius:11px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+      .item:hover{border-color:#3a4258;background:#171b24}
+      .item-main{min-width:0;flex:1}
+      .item-title{font-size:14.5px;font-weight:800;color:#fff;margin-bottom:3px}
+      .item-meta{font-size:12px;color:#9aa3b8}
+      .item-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+      .item-scale{font-size:12.5px;font-weight:700;color:#f87171;text-align:right}
+      .tag-sm{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+      .tag-sm.muted{background:#1b1f2a;color:#9aa3b8;border-color:#2c3345}
+      .rels{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+      .rel{background:#13161d;border:1px solid #222633;border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:3px}
+      .rel:hover{border-color:#3a4258}
+      .rel strong{font-size:13.5px;color:#fff}
+      .rel span{font-size:11.5px;color:#8b93a6}
+      .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      .chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#13161d;border:1px solid #262c3b;color:#d1d5db}
+      .chip:hover,.chip.on{border-color:rgba(239,68,68,.45);color:#fca5a5;background:rgba(239,68,68,.12)}
+      .faq-item{padding:10px 0;border-top:1px solid #212532}
+      .faq-item:first-of-type{border-top:none;padding-top:0}
+      .faq-q{font-size:14px;font-weight:800;color:#fff;margin-bottom:4px}
+      .faq-a{font-size:13.5px;color:#c7cddb;line-height:1.68}
+      .foot{margin-top:26px;padding-top:14px;border-top:1px solid #1f2430;font-size:12px;color:#6b7280;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+      @media(max-width:600px){h1{font-size:22px}.item{flex-direction:column;align-items:flex-start}.item-right{flex-direction:row;align-items:center}}"""
 
 
 def is_danger(item: str) -> bool:
@@ -40,6 +179,29 @@ def parse_date(date_str: str | None) -> dt.datetime:
 
 def xml_escape(text: str) -> str:
     return html.escape(text or "", quote=True)
+
+
+def short_service_name(service: str, company: str) -> str:
+    base = (service or company or "").strip()
+    stripped = re.sub(r"\s*\([^)]*\)\s*$", "", base).strip()
+    if len(stripped) >= 2:
+        base = stripped
+    if " · " in base and len(base) > 22:
+        first = base.split(" · ")[0].strip()
+        if len(first) >= 2:
+            base = first
+    return base[:24].strip()
+
+
+def trim_description(text: str, limit: int = 152) -> str:
+    clean = re.sub(r"\s+", " ", (text or "").strip())
+    if len(clean) <= limit:
+        return clean
+    cut = clean[: limit - 1]
+    sp = cut.rfind(" ")
+    if sp > limit * 0.65:
+        cut = cut[:sp]
+    return cut.rstrip(".,· ") + "…"
 
 
 CLAUSE_BREAK_RE = re.compile(
@@ -81,21 +243,101 @@ def split_summary_paragraphs(text: str) -> list[str]:
     return blocks
 
 
-def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
+def render_shell(
+    *,
+    title: str,
+    page_url: str,
+    meta_desc: str,
+    keywords: str,
+    og_type: str,
+    ld: dict,
+    body_html: str,
+    extra_meta: str = "",
+) -> str:
+    return f"""<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="naver-site-verification" content="73e4e7d7618ac99ca876aec3123660967b0440bf" />
+    <meta name="google-adsense-account" content="ca-pub-2137890452718527" />
+    {HOST_REDIRECT_SCRIPT}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2137890452718527" crossorigin="anonymous"></script>
+    <script defer src="/static-visit.js"></script>
+    <title>{html.escape(title)}</title>
+    <link rel="canonical" href="{html.escape(page_url)}" />
+    <link rel="alternate" type="application/rss+xml" title="오늘도 털렸어? 개인정보 유출 타임라인 RSS" href="{SITE_URL}/rss.xml" />
+    <meta name="description" content="{html.escape(meta_desc)}" />
+    <meta name="keywords" content="{html.escape(keywords)}" />
+    <meta name="theme-color" content="#0b0c0f" />
+    <meta property="og:site_name" content="오늘도 털렸어?" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="{html.escape(og_type)}" />
+    <meta property="og:url" content="{html.escape(page_url)}" />
+    <meta property="og:title" content="{html.escape(title)}" />
+    <meta property="og:description" content="{html.escape(meta_desc)}" />
+    <meta property="og:image" content="{SITE_URL}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+{extra_meta}    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{html.escape(title)}" />
+    <meta name="twitter:description" content="{html.escape(meta_desc)}" />
+    <meta name="twitter:image" content="{SITE_URL}/og-image.png" />
+{FAVICON_TAGS}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EG6KWL5T0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-6EG6KWL5T0');</script>
+    <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+{COMMON_STYLES}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+{body_html}
+      <footer class="foot">
+        <span>오늘도 털렸어? · Made by 407 Lab · 개인정보 입력·수집 0%</span>
+        <span>
+          <a href="/check/" style="color:#9aa3b8;margin-right:10px">유출 조회 가이드</a>
+          <a href="/about/" style="color:#9aa3b8;margin-right:10px">서비스 소개</a>
+          <a href="/privacy/" style="color:#9aa3b8;margin-right:10px">개인정보처리방침</a>
+          <a href="mailto:407figma@gmail.com" style="color:#d1d5db;margin-right:10px">407figma@gmail.com</a>
+          <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer" style="color:#fca5a5">KISA 털린 내 정보 찾기 ↗</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
+"""
+
+
+def render_breach_page(
+    inc: dict,
+    related: list[dict],
+    total_count: int,
+    valid_months: set[str],
+) -> str:
     inc_id = inc["id"]
     company = inc.get("company") or ""
     service = inc.get("service") or company
+    short_svc = short_service_name(service, company)
     scale = inc.get("affectedLabel") or "규모 확인 중"
     occ = inc.get("occurredDate") or ""
     ann = inc.get("announcedDate") or occ
+    ym = ann[:7] if len(ann) >= 7 else ""
+    ym_dot = ym.replace("-", ".")
     cat = inc.get("category") or "개인정보 유출"
+    cat_slug = CATEGORY_SLUG_MAP.get(cat)
+    cat_url = f"{SITE_URL}/category/{cat_slug}/" if cat_slug else f"{SITE_URL}/"
+    cat_href = f"/category/{cat_slug}/" if cat_slug else "/"
     summary = inc.get("summary") or ""
     cause = inc.get("cause") or ""
     guide = inc.get("checkGuide") or ""
     official_url = inc.get("officialCheckUrl") or SITE_URL
     official_label = inc.get("officialCheckLabel") or f"{company} 공식 확인 페이지"
+    link_type = inc.get("linkType") or "notice"
     article_url = inc.get("articleUrl") or ""
-    article_title = inc.get("articleTitle") or ""
     article_source = inc.get("articleSource") or "원문 기사"
     hotline = inc.get("hotline") or ""
     penalty = inc.get("penalty") or ""
@@ -104,18 +346,22 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     risk_tags = inc.get("riskTags") or []
 
     page_url = f"{SITE_URL}/breach/{inc_id}/"
-    page_title = f"{service} 개인정보 유출 확인·조회 방법 ({scale}) — 오늘도 털렸어?"
+    action_kw = "조회·확인" if link_type == "lookup" else "확인·대응"
+    ym_part = f" ({ym_dot})" if ym_dot else ""
+    page_title = f"{short_svc} 개인정보 유출 {action_kw}{ym_part} — 오늘도 털렸어?"
     leaked_str = ", ".join(items[:5])
-    meta_desc = (
-        f"{service}({company}) 개인정보 유출 사건 정리({occ} 발생 · {ann} 보도 · {scale}). "
-        f"유출 항목: {leaked_str}. 공식 유출 확인 페이지 바로가기 및 대응 방법."
-    )[:158]
+    meta_desc = trim_description(
+        f"{short_svc}({company}) 개인정보 유출({occ} 발생 · {ann} 보도 · {scale}). "
+        f"유출 항목: {leaked_str}. 공식 유출 확인 페이지 바로가기 및 피해 예방 방법.",
+        152,
+    )
 
     keywords = ", ".join(
         dict.fromkeys(
             [
+                f"{short_svc} 개인정보 유출",
+                f"{short_svc} 유출 확인",
                 f"{company} 개인정보 유출",
-                f"{service} 유출 확인",
                 f"{company} 유출 조회",
                 "개인정보 유출 확인",
                 "오늘도 털렸어",
@@ -132,8 +378,8 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "오늘도 털렸어?", "item": f"{SITE_URL}/"},
-                    {"@type": "ListItem", "position": 2, "name": cat, "item": f"{SITE_URL}/"},
-                    {"@type": "ListItem", "position": 3, "name": f"{service} 개인정보 유출", "item": page_url},
+                    {"@type": "ListItem", "position": 2, "name": cat, "item": cat_url},
+                    {"@type": "ListItem", "position": 3, "name": f"{short_svc} 개인정보 유출", "item": page_url},
                 ],
             },
             {
@@ -142,25 +388,16 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
                 "description": meta_desc,
                 "datePublished": f"{ann}T09:00:00+09:00",
                 "dateModified": f"{ann}T09:00:00+09:00",
+                "articleSection": cat,
                 "inLanguage": "ko-KR",
-                "mainEntityOfPage": {
-                    "@type": "WebPage",
-                    "@id": page_url,
-                },
+                "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
                 "image": [f"{SITE_URL}/og-image.png"],
-                "author": {
-                    "@type": "Organization",
-                    "name": "오늘도 털렸어?",
-                    "url": f"{SITE_URL}/",
-                },
+                "author": {"@type": "Organization", "name": "오늘도 털렸어?", "url": f"{SITE_URL}/"},
                 "publisher": {
                     "@type": "Organization",
                     "name": "오늘도 털렸어?",
                     "url": f"{SITE_URL}/",
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": f"{SITE_URL}/icons/app-icon-512.png",
-                    },
+                    "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/icons/app-icon-512.png"},
                 },
             },
             {
@@ -168,36 +405,45 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
                 "mainEntity": [
                     {
                         "@type": "Question",
-                        "name": f"{service} 개인정보 유출 여부는 어떻게 확인하나요?",
-                        "acceptedAnswer": {"@type": "Answer", "text": guide or f"{official_label}에서 직접 확인할 수 있습니다."},
+                        "name": f"{short_svc} 개인정보 유출 여부는 어떻게 확인하나요?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": guide or f"{official_label}에서 직접 확인할 수 있습니다.",
+                        },
                     },
                     {
                         "@type": "Question",
-                        "name": f"{service}에서 어떤 개인정보가 유출되었나요?",
-                        "acceptedAnswer": {"@type": "Answer", "text": f"{scale} 규모로 {leaked_str} 등이 유출되었거나 유출 가능성이 확인되었습니다."},
+                        "name": f"{short_svc}에서 어떤 개인정보가 유출되었나요?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": f"{scale} 규모로 {leaked_str} 등이 유출되었거나 유출 가능성이 확인되었습니다.",
+                        },
                     },
                 ],
             },
         ],
     }
 
+    extra_meta = (
+        f'    <meta property="article:published_time" content="{html.escape(ann)}T09:00:00+09:00" />\n'
+        f'    <meta property="article:modified_time" content="{html.escape(ann)}T09:00:00+09:00" />\n'
+        f'    <meta property="article:section" content="{html.escape(cat)}" />\n'
+    )
+
     pills_html = "".join(
         f'<span class="pill{" danger" if is_danger(it) else ""}">{html.escape(it)}</span>'
         for it in items
     )
-    summary_html = "".join(
-        f"<p>{html.escape(p)}</p>" for p in split_summary_paragraphs(summary)
-    )
+    summary_html = "".join(f"<p>{html.escape(p)}</p>" for p in split_summary_paragraphs(summary))
     penalty_html = f'<span class="pill penalty">{html.escape(penalty)}</span>' if penalty else ""
     tips_html = "".join(f"<li>{html.escape(t)}</li>" for t in tips)
     related_html = "".join(
         f'<a class="rel" href="/breach/{html.escape(r["id"])}/">'
         f'<strong>{html.escape(r.get("service") or r.get("company") or "")}</strong>'
-        f'<span>{html.escape(r.get("occurredDate") or "")} · {html.escape(r.get("affectedLabel") or "")}</span>'
+        f'<span>{html.escape(r.get("announcedDate") or r.get("occurredDate") or "")} · {html.escape(r.get("affectedLabel") or "")}</span>'
         f"</a>"
         for r in related
     )
-
     article_btn = (
         f'<a class="btn ghost" href="{html.escape(article_url)}" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">'
         f"{html.escape(article_source)} 원문 기사 ↗</a>"
@@ -210,90 +456,17 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
         if hotline
         else ""
     )
+    month_chip = (
+        f'<a class="chip" href="/monthly/{html.escape(ym)}/">{html.escape(ym_dot)}월 유출 전체 보기 →</a>'
+        if ym in valid_months
+        else ""
+    )
 
-    return f"""<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="naver-site-verification" content="73e4e7d7618ac99ca876aec3123660967b0440bf" />
-    <meta name="google-adsense-account" content="ca-pub-2137890452718527" />
-    <script>(function(){{var h=location.hostname;if(h==='today-leaked.web.app'||h==='today-leaked.firebaseapp.com'){{var qs=location.search;var has=/(?:^|[?&])(utm_source|_r|_from)=/i.test(qs);try{{if(document.referrer&&!has){{var rh='';try{{rh=new URL(document.referrer).hostname.toLowerCase();}}catch(e1){{var m=document.referrer.match(/^[a-z0-9+.-]+:\\/\\/([^/?#:]+)/i);rh=m?m[1].toLowerCase():'';}}if(rh&&rh!==h&&rh!=='leakedtoday.com'&&rh!=='www.leakedtoday.com'){{qs=(qs?qs+'&':'?')+'_r='+encodeURIComponent(rh);has=true;}}}}}}catch(e){{}}if(!has){{qs=(qs?qs+'&':'?')+'_from=webapp';}}location.replace('https://leakedtoday.com'+location.pathname+qs+location.hash);return;}}try{{var sp=new URLSearchParams(location.search);if(sp.has('_r')||sp.has('_from')){{window.__tlAttr={{r:sp.get('_r')||'',from:sp.get('_from')||''}};sp.delete('_r');sp.delete('_from');var cq=sp.toString();history.replaceState(null,'',location.pathname+(cq?'?'+cq:'')+location.hash);}}}}catch(e){{}}}})();</script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2137890452718527" crossorigin="anonymous"></script>
-    <script defer src="/static-visit.js"></script>
-    <title>{html.escape(page_title)}</title>
-    <link rel="canonical" href="{html.escape(page_url)}" />
-    <link rel="alternate" type="application/rss+xml" title="오늘도 털렸어? 개인정보 유출 타임라인 RSS" href="{SITE_URL}/rss.xml" />
-    <meta name="description" content="{html.escape(meta_desc)}" />
-    <meta name="keywords" content="{html.escape(keywords)}" />
-    <meta name="theme-color" content="#0b0c0f" />
-    <meta property="og:site_name" content="오늘도 털렸어?" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="{html.escape(page_url)}" />
-    <meta property="og:title" content="{html.escape(page_title)}" />
-    <meta property="og:description" content="{html.escape(meta_desc)}" />
-    <meta property="og:image" content="{SITE_URL}/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{html.escape(page_title)}" />
-    <meta name="twitter:description" content="{html.escape(meta_desc)}" />
-    <meta name="twitter:image" content="{SITE_URL}/og-image.png" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/app-icon-192.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="192x192" href="/icons/app-icon-192.png" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EG6KWL5T0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-6EG6KWL5T0');</script>
-    <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <style>
-      *{{box-sizing:border-box;margin:0;padding:0}}
-      body{{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}}
-      a{{color:inherit;text-decoration:none}}
-      .wrap{{max-width:760px;margin:0 auto;padding:24px 18px 60px}}
-      .top{{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}}
-      .brand{{font-size:20px;font-weight:900;letter-spacing:-0.03em}}
-      .brand span{{color:#ef4444}}
-      .back{{font-size:12.5px;font-weight:700;color:#fca5a5;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);padding:6px 12px;border-radius:8px}}
-      .crumb{{font-size:12px;color:#8b93a6;margin-bottom:10px}}
-      h1{{font-size:28px;font-weight:900;letter-spacing:-0.03em;line-height:1.25;margin-bottom:8px;color:#fff}}
-      .scale{{font-size:20px;font-weight:800;color:#f87171;margin-bottom:14px}}
-      .card{{background:#13161d;border:1px solid #222633;border-radius:14px;padding:18px;margin-bottom:16px}}
-      .pills{{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}}
-      .pill{{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}}
-      .pill.danger{{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}}
-      .pill.penalty{{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}}
-      .summary{{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}}
-      .summary p{{margin:0}}
-      .btns{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}}
-      .btn{{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}}
-      .btn.red{{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}}
-      .btn.ghost{{background:#1b1f2a;border:1px solid #2e3445;color:#e5e7eb}}
-      .meta{{border-top:1px solid #212532;padding-top:12px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:#9ca3af}}
-      .meta-row{{display:flex;gap:10px}}
-      .meta-row strong{{color:#e5e7eb;width:44px;flex-shrink:0}}
-      h2{{font-size:15px;font-weight:800;color:#fff;margin-bottom:10px}}
-      ul.tips{{padding-left:18px;color:#d1d5db;font-size:13.5px;display:flex;flex-direction:column;gap:6px}}
-      .rels{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}}
-      .rel{{background:#13161d;border:1px solid #222633;border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:3px}}
-      .rel:hover{{border-color:#3a4258}}
-      .rel strong{{font-size:13.5px;color:#fff}}
-      .rel span{{font-size:11.5px;color:#8b93a6}}
-      .foot{{margin-top:26px;font-size:12px;color:#6b7280;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}}
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <header class="top">
+    body_html = f"""      <header class="top">
         <a class="brand" href="/">오늘도 털렸어<span>?</span></a>
-        <a class="back" href="/">전체 {total_count}건 타임라인 보기 →</a>
+        <a class="back" href="/">전체 {total_count}건 타임라인 →</a>
       </header>
-      <div class="crumb"><a href="/">홈</a> › {html.escape(cat)} › {html.escape(company)}</div>
+      <div class="crumb"><a href="/">홈</a> › <a href="{html.escape(cat_href)}">{html.escape(cat)}</a> › {html.escape(company)}</div>
       <h1>{html.escape(service)} 개인정보 유출 확인</h1>
       <div class="scale">{html.escape(scale)}</div>
       <section class="card">
@@ -312,23 +485,376 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
         </div>
       </section>
       {f'<section class="card"><h2>피해 예방 대응 요령</h2><ul class="tips">{tips_html}</ul></section>' if tips else ''}
-      <section style="margin-top:22px">
-        <h2>최근 다른 개인정보 유출 사건</h2>
+      <section style="margin-top:20px">
+        <h2>관련 개인정보 유출 사건</h2>
         <div class="rels">{related_html}</div>
+        <div class="chips" style="margin-top:12px">
+          <a class="chip" href="{html.escape(cat_href)}">{html.escape(cat)} 유출 전체 보기 →</a>
+          {month_chip}
+          <a class="chip" href="/check/">내 개인정보 유출 통합 조회 방법 →</a>
+        </div>
+      </section>"""
+
+    return render_shell(
+        title=page_title,
+        page_url=page_url,
+        meta_desc=meta_desc,
+        keywords=keywords,
+        og_type="article",
+        ld=ld,
+        body_html=body_html,
+        extra_meta=extra_meta,
+    )
+
+
+def render_incident_rows(items: list[dict]) -> str:
+    rows: list[str] = []
+    for inc in items:
+        svc = inc.get("service") or inc.get("company") or ""
+        occ = inc.get("occurredDate") or ""
+        ann = inc.get("announcedDate") or occ
+        cat = inc.get("category") or ""
+        scale = inc.get("affectedLabel") or "규모 확인 중"
+        lt = inc.get("linkType") or "notice"
+        badge = (
+            '<span class="tag-sm">직접 조회</span>'
+            if lt == "lookup"
+            else '<span class="tag-sm muted">공식 공지</span>'
+            if lt == "notice"
+            else '<span class="tag-sm muted">안내</span>'
+        )
+        rows.append(
+            f'<a class="item" href="/breach/{html.escape(inc["id"])}/">'
+            f'<div class="item-main">'
+            f'<div class="item-title">{html.escape(svc)}</div>'
+            f'<div class="item-meta">보도 {html.escape(ann)} · 발생 {html.escape(occ)} · {html.escape(cat)}</div>'
+            f"</div>"
+            f'<div class="item-right"><span class="item-scale">{html.escape(scale)}</span>{badge}</div>'
+            f"</a>"
+        )
+    return "\n          ".join(rows)
+
+
+def render_category_page(
+    cat_name: str,
+    slug: str,
+    heading: str,
+    lead: str,
+    cat_incidents: list[dict],
+    total_count: int,
+) -> str:
+    page_url = f"{SITE_URL}/category/{slug}/"
+    page_title = f"{heading} ({len(cat_incidents)}건) — 오늘도 털렸어?"
+    meta_desc = trim_description(
+        f"{lead} 총 {len(cat_incidents)}건의 국내 {cat_name} 유출 사건 발생일·유출 항목·공식 조회 페이지를 한눈에 확인하세요.",
+        152,
+    )
+    keywords = f"{cat_name} 개인정보 유출, {heading}, 개인정보 유출 확인, 개인정보 유출 조회, 오늘도 털렸어"
+
+    lookup_cnt = sum(1 for x in cat_incidents if x.get("linkType") == "lookup")
+    notice_cnt = sum(1 for x in cat_incidents if x.get("linkType") == "notice")
+    top_risks = [tag for tag, _ in Counter(t for x in cat_incidents for t in (x.get("riskTags") or [])).most_common(4)]
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘도 털렸어?", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": cat_name, "item": page_url},
+                ],
+            },
+            {
+                "@type": "CollectionPage",
+                "name": heading,
+                "url": page_url,
+                "description": meta_desc,
+                "inLanguage": "ko-KR",
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "numberOfItems": len(cat_incidents),
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": i,
+                            "name": f"{x.get('service') or x.get('company')} 개인정보 유출",
+                            "url": f"{SITE_URL}/breach/{x['id']}/",
+                        }
+                        for i, x in enumerate(cat_incidents[:50], start=1)
+                    ],
+                },
+            },
+        ],
+    }
+
+    cat_chips = "".join(
+        f'<a class="chip{" on" if s == slug else ""}" href="/category/{s}/">{html.escape(n)}</a>'
+        for n, s, _, _ in CATEGORIES
+    )
+    risk_pills = "".join(f'<span class="pill danger">{html.escape(r)}</span>' for r in top_risks)
+
+    body_html = f"""      <header class="top">
+        <a class="brand" href="/">오늘도 털렸어<span>?</span></a>
+        <a class="back" href="/">전체 {total_count}건 타임라인 →</a>
+      </header>
+      <div class="crumb"><a href="/">홈</a> › 업종별 유출 › {html.escape(cat_name)}</div>
+      <h1>{html.escape(heading)}</h1>
+      <p class="lead">{html.escape(lead)}</p>
+      <div class="stats">
+        <div class="stat"><span>{html.escape(cat_name)} 유출 건수</span><strong class="red">{len(cat_incidents)}건</strong></div>
+        <div class="stat"><span>전용 조회 페이지</span><strong>{lookup_cnt}건</strong></div>
+        <div class="stat"><span>공식 공지 원문</span><strong>{notice_cnt}건</strong></div>
+      </div>
+      {f'<div class="pills">{risk_pills}</div>' if risk_pills else ''}
+      <section style="margin-bottom:22px">
+        <h2>{html.escape(cat_name)} 최신 유출 목록 ({len(cat_incidents)}건)</h2>
+        <div class="list">
+          {render_incident_rows(cat_incidents)}
+        </div>
       </section>
-      <footer class="foot">
-        <span>오늘도 털렸어? · Made by 407 Lab · 개인정보 입력·수집 0%</span>
-        <span>
-          <a href="/about/" style="color:#9aa3b8;margin-right:10px">서비스 소개</a>
-          <a href="/privacy/" style="color:#9aa3b8;margin-right:10px">개인정보처리방침</a>
-          <a href="mailto:407figma@gmail.com" style="color:#d1d5db;margin-right:10px">407figma@gmail.com</a>
-          <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer" style="color:#fca5a5">KISA 털린 내 정보 찾기 ↗</a>
-        </span>
-      </footer>
-    </div>
-  </body>
-</html>
-"""
+      <section class="card">
+        <h2>다른 업종별 개인정보 유출 보기</h2>
+        <div class="chips">{cat_chips}<a class="chip" href="/check/">통합 유출 조회 가이드</a></div>
+      </section>"""
+
+    return render_shell(
+        title=page_title,
+        page_url=page_url,
+        meta_desc=meta_desc,
+        keywords=keywords,
+        og_type="website",
+        ld=ld,
+        body_html=body_html,
+    )
+
+
+def render_monthly_page(
+    ym: str,
+    month_incidents: list[dict],
+    all_months: list[str],
+    total_count: int,
+) -> str:
+    y, m = ym.split("-")
+    m_int = int(m)
+    page_url = f"{SITE_URL}/monthly/{ym}/"
+    heading = f"{y}년 {m_int}월 국내 개인정보 유출 총정리"
+    page_title = f"{heading} ({len(month_incidents)}건) — 오늘도 털렸어?"
+    sample_names = ", ".join(short_service_name(x.get("service", ""), x.get("company", "")) for x in month_incidents[:5])
+    meta_desc = trim_description(
+        f"{y}년 {m_int}월 공지·보도된 국내 개인정보 유출 사건 {len(month_incidents)}건({sample_names} 등)을 최신순으로 정리했습니다. 기업별 공식 유출 조회 링크 제공.",
+        152,
+    )
+    keywords = f"{y}년 {m_int}월 개인정보 유출, {y}년 개인정보 유출 목록, 개인정보 유출 정리, 개인정보 유출 확인, 오늘도 털렸어"
+
+    lookup_cnt = sum(1 for x in month_incidents if x.get("linkType") == "lookup")
+    major_cnt = sum(1 for x in month_incidents if x.get("tier") == "major")
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘도 털렸어?", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": f"{y}년 {m_int}월 유출 정리", "item": page_url},
+                ],
+            },
+            {
+                "@type": "CollectionPage",
+                "name": heading,
+                "url": page_url,
+                "description": meta_desc,
+                "inLanguage": "ko-KR",
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "numberOfItems": len(month_incidents),
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": i,
+                            "name": f"{x.get('service') or x.get('company')} 개인정보 유출",
+                            "url": f"{SITE_URL}/breach/{x['id']}/",
+                        }
+                        for i, x in enumerate(month_incidents[:60], start=1)
+                    ],
+                },
+            },
+        ],
+    }
+
+    month_chips = "".join(
+        f'<a class="chip{" on" if mo == ym else ""}" href="/monthly/{mo}/">{mo.replace("-", ".")}월</a>'
+        for mo in all_months
+    )
+    cat_chips = "".join(
+        f'<a class="chip" href="/category/{s}/">{html.escape(n)}</a>'
+        for n, s, _, _ in CATEGORIES
+    )
+
+    body_html = f"""      <header class="top">
+        <a class="brand" href="/">오늘도 털렸어<span>?</span></a>
+        <a class="back" href="/">전체 {total_count}건 타임라인 →</a>
+      </header>
+      <div class="crumb"><a href="/">홈</a> › 월별 유출 정리 › {html.escape(y)}년 {m_int}월</div>
+      <h1>{html.escape(heading)}</h1>
+      <p class="lead">{html.escape(y)}년 {m_int}월 기준 공지·보도된 국내 주요 개인정보 유출 사건 {len(month_incidents)}건을 최신순으로 모았습니다. 각 기업을 누르면 유출 항목과 공식 조회 페이지로 바로 이동합니다.</p>
+      <div class="stats">
+        <div class="stat"><span>{m_int}월 유출 건수</span><strong class="red">{len(month_incidents)}건</strong></div>
+        <div class="stat"><span>주요 사건</span><strong>{major_cnt}건</strong></div>
+        <div class="stat"><span>전용 조회 제공</span><strong>{lookup_cnt}건</strong></div>
+      </div>
+      <section style="margin-bottom:22px">
+        <h2>{html.escape(y)}.{html.escape(m)} 유출 타임라인 ({len(month_incidents)}건)</h2>
+        <div class="list">
+          {render_incident_rows(month_incidents)}
+        </div>
+      </section>
+      <section class="card">
+        <h2>다른 월별 유출 총정리</h2>
+        <div class="chips">{month_chips}</div>
+        <h2 style="margin-top:16px">업종별 개인정보 유출 보기</h2>
+        <div class="chips">{cat_chips}<a class="chip" href="/check/">통합 유출 조회 가이드</a></div>
+      </section>"""
+
+    return render_shell(
+        title=page_title,
+        page_url=page_url,
+        meta_desc=meta_desc,
+        keywords=keywords,
+        og_type="website",
+        ld=ld,
+        body_html=body_html,
+    )
+
+
+def render_check_guide_page(incidents_sorted: list[dict], all_months: list[str]) -> str:
+    page_url = f"{SITE_URL}/check/"
+    lookup_list = [x for x in incidents_sorted if x.get("linkType") == "lookup"]
+    notice_list = [x for x in incidents_sorted if x.get("linkType") == "notice"][:30]
+
+    page_title = "내 개인정보 유출 확인·조회 방법 총정리 (공식 링크 모음) — 오늘도 털렸어?"
+    meta_desc = trim_description(
+        f"개인정보 입력 없이 내 정보 유출 여부를 안전하게 확인하는 방법. KISA 털린 내 정보 찾기·엠세이퍼·어카운트인포 및 전용 조회 페이지 운영 기업 {len(lookup_list)}곳 바로가기.",
+        152,
+    )
+    keywords = "개인정보 유출 확인, 개인정보 유출 조회 방법, 털린 내 정보 찾기, 내 정보 유출 확인, 엠세이퍼, 어카운트인포, 스미싱 구별, 오늘도 털렸어"
+
+    faqs = [
+        (
+            "내 개인정보가 유출되었는지 가장 안전하게 확인하는 방법은 무엇인가요?",
+            "문자·이메일에 포함된 단축 URL은 누르지 말고, 해당 기업 공식 앱·홈페이지의 유출 여부 조회 페이지나 KISA '털린 내 정보 찾기(kidc.eprivacy.go.kr)'에서 직접 확인해야 합니다.",
+        ),
+        (
+            "오늘도 털렸어?에 내 이름이나 전화번호를 입력해야 하나요?",
+            "아니요. 오늘도 털렸어?는 2차 유출 우려를 없애기 위해 어떠한 개인정보도 입력받지 않으며, 검증된 각 기업의 공식 조회·공지 페이지와 정부 공식 서비스로만 연결합니다.",
+        ),
+        (
+            "유출이 확인되면 가장 먼저 무엇을 해야 하나요?",
+            "① 해당 서비스와 같은 비밀번호를 쓰는 타 사이트 비밀번호 즉시 변경 및 2단계 인증 설정, ② 주민번호·신분증 유출 시 엠세이퍼(휴대폰 가입 제한)·어카운트인포(비대면 계좌개설 차단) 신청, ③ 카드·계좌 정보 유출 시 카드 재발급 및 비밀번호 변경을 권장합니다.",
+        ),
+        (
+            "유출 안내 문자나 보상금 안내 링크를 받았는데 눌러도 되나요?",
+            "대규모 유출 사고 직후에는 기업·금융기관·수사기관을 사칭한 스미싱 문자가 급증합니다. 문자 속 링크로 앱을 설치하거나 인증번호·계좌 비밀번호를 입력하는 요구는 100% 사기이므로 절대 응하지 마세요.",
+        ),
+    ]
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘도 털렸어?", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "내 개인정보 유출 확인·조회 방법", "item": page_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faqs
+                ],
+            },
+        ],
+    }
+
+    hubs_html = "".join(
+        f'<a class="rel" href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">'
+        f"<strong>{html.escape(name)} ↗</strong>"
+        f"<span>{html.escape(desc)} ({html.escape(dom)})</span></a>"
+        for name, desc, url, dom in OFFICIAL_HUBS
+    )
+    faq_html = "".join(
+        f'<div class="faq-item"><div class="faq-q">Q. {html.escape(q)}</div><div class="faq-a">{html.escape(a)}</div></div>'
+        for q, a in faqs
+    )
+    cat_chips = "".join(
+        f'<a class="chip" href="/category/{s}/">{html.escape(n)}</a>'
+        for n, s, _, _ in CATEGORIES
+    )
+    latest_month_chip = (
+        f'<a class="chip" href="/monthly/{all_months[0]}/">{all_months[0].replace("-", ".")}월 유출 총정리</a>'
+        if all_months
+        else ""
+    )
+
+    body_html = f"""      <header class="top">
+        <a class="brand" href="/">오늘도 털렸어<span>?</span></a>
+        <a class="back" href="/">전체 {len(incidents_sorted)}건 타임라인 →</a>
+      </header>
+      <div class="crumb"><a href="/">홈</a> › 내 개인정보 유출 확인·조회 방법</div>
+      <h1>내 개인정보 유출 확인·조회 방법 총정리</h1>
+      <p class="lead">개인정보를 직접 입력하지 않고 안전하게 내 정보 유출 여부를 점검하는 3단계 방법과, 정부 공식 통합 점검 서비스 및 전용 조회 페이지를 운영하는 국내 기업 {len(lookup_list)}곳을 한곳에 모았습니다.</p>
+
+      <section class="card">
+        <h2>안전한 유출 확인 3단계 원칙</h2>
+        <ol class="steps">
+          <li><strong>문자·메일 링크 클릭 금지:</strong> 유출 안내·보상금 단축 URL은 스미싱일 수 있으므로 반드시 공식 앱이나 아래 검증된 공식 페이지로 직접 접속하세요.</li>
+          <li><strong>기업 전용 조회 → 정부 통합 점검 순서로 확인:</strong> 자주 쓰는 서비스의 전용 유출 조회 페이지에서 먼저 확인한 뒤, KISA ‘털린 내 정보 찾기’에서 다크웹 계정 유출 여부를 추가 점검하세요.</li>
+          <li><strong>유출 항목별 즉시 차단:</strong> 비밀번호 유출 시 동일 비밀번호 변경, 주민번호·신분증 유출 시 엠세이퍼·어카운트인포 차단, 통관부호 유출 시 유니패스 재발급을 바로 진행하세요.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:22px">
+        <h2>정부·공공 공식 무료 통합 점검 서비스 5선</h2>
+        <div class="rels">{hubs_html}</div>
+      </section>
+
+      <section style="margin-bottom:22px">
+        <h2>전용 유출 여부 조회 페이지 운영 기업 ({len(lookup_list)}곳)</h2>
+        <p class="lead" style="margin-bottom:12px">아래 기업들은 공식 사이트에 개별 유출 여부 조회 기능을 제공하고 있습니다. 항목을 누르면 조회 방법과 공식 링크로 바로 연결됩니다.</p>
+        <div class="list">
+          {render_incident_rows(lookup_list)}
+        </div>
+      </section>
+
+      <section style="margin-bottom:22px">
+        <h2>최근 공식 공지 원문 확인 가능 주요 기업 ({len(notice_list)}곳)</h2>
+        <div class="list">
+          {render_incident_rows(notice_list)}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        {faq_html}
+      </section>
+
+      <section class="card">
+        <h2>업종별 · 월별 개인정보 유출 모아보기</h2>
+        <div class="chips">{latest_month_chip}{cat_chips}</div>
+      </section>"""
+
+    return render_shell(
+        title=page_title,
+        page_url=page_url,
+        meta_desc=meta_desc,
+        keywords=keywords,
+        og_type="website",
+        ld=ld,
+        body_html=body_html,
+    )
 
 
 def main() -> None:
@@ -340,15 +866,30 @@ def main() -> None:
     )
 
     latest_date = max(
-        (x.get("announcedDate") or x.get("occurredDate") or "2026-12-20" for x in incidents_sorted),
-        default="2026-12-20",
+        (x.get("announcedDate") or x.get("occurredDate") or "2026-12-22" for x in incidents_sorted),
+        default="2026-12-22",
     )
     now_kst = dt.datetime.now(KST)
+    total_inc = len(incidents_sorted)
 
-    # 1. robots.txt
+    # Group by announced month (generate rich monthly hub pages for months with >= 3 incidents)
+    month_buckets: dict[str, list[dict]] = {}
+    for inc in incidents_sorted:
+        ym = (inc.get("announcedDate") or inc.get("occurredDate") or "")[:7]
+        if re.match(r"^20\d{2}-\d{2}$", ym):
+            month_buckets.setdefault(ym, []).append(inc)
+    valid_months_list = sorted(
+        [ym for ym, rows in month_buckets.items() if len(rows) >= 3],
+        reverse=True,
+    )
+    valid_months_set = set(valid_months_list)
+
+    # 1. robots.txt (explicitly exclude /boadmin)
     robots_txt = (
         "User-agent: *\n"
         "Allow: /\n"
+        "Disallow: /boadmin\n"
+        "Disallow: /boadmin/\n"
         "\n"
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
     )
@@ -357,14 +898,12 @@ def main() -> None:
     # 2. IndexNow key file
     (PUBLIC_DIR / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8", newline="\n")
 
-    # 3. Static SEO landing pages (/breach/<id>/index.html) with category + adjacent internal link mesh
+    # 3. Static SEO landing pages (/breach/<id>/index.html)
     BREACH_DIR.mkdir(parents=True, exist_ok=True)
-    total_inc = len(incidents_sorted)
     for idx, inc in enumerate(incidents_sorted):
         seen_ids = {inc["id"]}
         related: list[dict] = []
 
-        # Prev & next in timeline so crawlers can traverse all 116 pages in a chain
         for neighbor_idx in (idx - 1, idx + 1):
             if 0 <= neighbor_idx < total_inc:
                 cand = incidents_sorted[neighbor_idx]
@@ -372,7 +911,6 @@ def main() -> None:
                     related.append(cand)
                     seen_ids.add(cand["id"])
 
-        # Same-category incidents for topical relevance
         same_cat = [
             x for x in incidents_sorted
             if x["id"] not in seen_ids and x.get("category") == inc.get("category")
@@ -381,7 +919,6 @@ def main() -> None:
             related.append(cand)
             seen_ids.add(cand["id"])
 
-        # Fill up to 6 with latest major incidents
         for cand in incidents_sorted:
             if len(related) >= 6:
                 break
@@ -392,12 +929,66 @@ def main() -> None:
         out_dir = BREACH_DIR / inc["id"]
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(
-            render_breach_page(inc, related, total_inc),
+            render_breach_page(inc, related, total_inc, valid_months_set),
             encoding="utf-8",
             newline="\n",
         )
 
-    # 4. sitemap.xml (root + /about/ + /privacy/ + all breach landing pages)
+    # 4. Category hub pages (/category/<slug>/index.html)
+    CATEGORY_DIR.mkdir(parents=True, exist_ok=True)
+    cat_sitemap_entries: list[str] = []
+    for cat_name, slug, heading, lead in CATEGORIES:
+        cat_rows = [x for x in incidents_sorted if x.get("category") == cat_name]
+        if not cat_rows:
+            continue
+        out_dir = CATEGORY_DIR / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(
+            render_category_page(cat_name, slug, heading, lead, cat_rows, total_inc),
+            encoding="utf-8",
+            newline="\n",
+        )
+        cat_lm = cat_rows[0].get("announcedDate") or latest_date
+        cat_sitemap_entries.append(
+            "  <url>\n"
+            f"    <loc>{SITE_URL}/category/{slug}/</loc>\n"
+            f"    <lastmod>{xml_escape(cat_lm)}</lastmod>\n"
+            "    <changefreq>daily</changefreq>\n"
+            "    <priority>0.85</priority>\n"
+            "  </url>"
+        )
+
+    # 5. Monthly hub pages (/monthly/<YYYY-MM>/index.html)
+    MONTHLY_DIR.mkdir(parents=True, exist_ok=True)
+    month_sitemap_entries: list[str] = []
+    for ym in valid_months_list:
+        m_rows = month_buckets[ym]
+        out_dir = MONTHLY_DIR / ym
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(
+            render_monthly_page(ym, m_rows, valid_months_list, total_inc),
+            encoding="utf-8",
+            newline="\n",
+        )
+        m_lm = m_rows[0].get("announcedDate") or latest_date
+        month_sitemap_entries.append(
+            "  <url>\n"
+            f"    <loc>{SITE_URL}/monthly/{ym}/</loc>\n"
+            f"    <lastmod>{xml_escape(m_lm)}</lastmod>\n"
+            "    <changefreq>daily</changefreq>\n"
+            "    <priority>0.8</priority>\n"
+            "  </url>"
+        )
+
+    # 6. Master check guide page (/check/index.html)
+    CHECK_DIR.mkdir(parents=True, exist_ok=True)
+    (CHECK_DIR / "index.html").write_text(
+        render_check_guide_page(incidents_sorted, valid_months_list),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    # 7. sitemap.xml
     sitemap_entries = [
         "  <url>\n"
         f"    <loc>{SITE_URL}/</loc>\n"
@@ -405,6 +996,14 @@ def main() -> None:
         "    <changefreq>daily</changefreq>\n"
         "    <priority>1.0</priority>\n"
         "  </url>",
+        "  <url>\n"
+        f"    <loc>{SITE_URL}/check/</loc>\n"
+        f"    <lastmod>{latest_date}</lastmod>\n"
+        "    <changefreq>daily</changefreq>\n"
+        "    <priority>0.9</priority>\n"
+        "  </url>",
+        *cat_sitemap_entries,
+        *month_sitemap_entries,
         "  <url>\n"
         f"    <loc>{SITE_URL}/about/</loc>\n"
         f"    <lastmod>{latest_date}</lastmod>\n"
@@ -437,7 +1036,7 @@ def main() -> None:
     )
     (PUBLIC_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8", newline="\n")
 
-    # 5. rss.xml pointing to canonical /breach/<id>/ pages
+    # 8. rss.xml pointing to canonical /breach/<id>/ pages
     rss_items: list[str] = []
     for inc in incidents_sorted:
         company = inc.get("company") or ""
@@ -482,7 +1081,7 @@ def main() -> None:
     )
     (PUBLIC_DIR / "rss.xml").write_text(rss_xml, encoding="utf-8", newline="\n")
 
-    # 6. JSON-LD + <noscript> internal links in index.html
+    # 9. Organization + WebSite + ItemList + FAQPage JSON-LD & <noscript> in index.html
     top_items = [
         {
             "@type": "ListItem",
@@ -497,12 +1096,32 @@ def main() -> None:
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "WebSite",
+                "@type": "Organization",
+                "@id": f"{SITE_URL}/#organization",
                 "name": "오늘도 털렸어?",
-                "alternateName": "Today Leaked",
+                "alternateName": ["오늘도 털렸어", "Today Leaked", "407 Lab"],
+                "url": f"{SITE_URL}/",
+                "email": "407figma@gmail.com",
+                "logo": {
+                    "@type": "ImageObject",
+                    "@id": f"{SITE_URL}/#logo",
+                    "url": f"{SITE_URL}/icons/app-icon-512.png",
+                    "contentUrl": f"{SITE_URL}/icons/app-icon-512.png",
+                    "width": 512,
+                    "height": 512,
+                    "caption": "오늘도 털렸어?",
+                },
+                "image": {"@id": f"{SITE_URL}/#logo"},
+            },
+            {
+                "@type": "WebSite",
+                "@id": f"{SITE_URL}/#website",
+                "name": "오늘도 털렸어?",
+                "alternateName": ["오늘도 털렸어", "Today Leaked"],
                 "url": f"{SITE_URL}/",
                 "inLanguage": "ko-KR",
-                "description": f"2025년부터 현재까지 국내 주요 개인정보 유출 사건 {len(incidents_sorted)}건을 최신순으로 정리하고 각 기업 공식 확인 페이지와 정부 통합 점검 서비스로 연결하는 웹서비스입니다.",
+                "publisher": {"@id": f"{SITE_URL}/#organization"},
+                "description": f"2025년부터 현재까지 국내 주요 개인정보 유출 사건 {total_inc}건을 최신순으로 정리하고 각 기업 공식 확인 페이지와 정부 통합 점검 서비스로 연결하는 웹서비스입니다.",
                 "potentialAction": {
                     "@type": "SearchAction",
                     "target": f"{SITE_URL}/?q={{search_term_string}}",
@@ -512,7 +1131,7 @@ def main() -> None:
             {
                 "@type": "ItemList",
                 "name": "국내 주요 개인정보 유출 최신 타임라인",
-                "numberOfItems": len(incidents_sorted),
+                "numberOfItems": total_inc,
                 "itemListElement": top_items,
             },
             {
@@ -531,7 +1150,7 @@ def main() -> None:
                         "name": "2025~2026년 국내 개인정보 유출 사건에는 어떤 기업들이 포함되나요?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": f"SKT, 쿠팡, 롯데온, 페이코, 스마일게이트, 메이크샵, 티빙, 예스24 등 총 {len(incidents_sorted)}건의 국내 주요 기업·기관 개인정보 유출 사건의 발생일, 공지일, 유출 항목 및 대응 요령을 최신순으로 정리해 제공합니다.",
+                            "text": f"SKT, 쿠팡, 롯데온, 페이코, 스마일게이트, 메이크샵, 티빙, 예스24 등 총 {total_inc}건의 국내 주요 기업·기관 개인정보 유출 사건의 발생일, 공지일, 유출 항목 및 대응 요령을 최신순으로 정리해 제공합니다.",
                         },
                     },
                 ],
@@ -547,6 +1166,12 @@ def main() -> None:
         "    <!-- SEO_AUTO_HEAD_END -->"
     )
 
+    hub_nav_links = (
+        '          <a href="/check/">내 개인정보 유출 확인·조회 방법</a> · '
+        + " · ".join(f'<a href="/category/{s}/">{html.escape(n)} 유출</a>' for n, s, _, _ in CATEGORIES)
+        + (" · " + " · ".join(f'<a href="/monthly/{mo}/">{mo.replace("-", ".")}월 정리</a>' for mo in valid_months_list[:4]) if valid_months_list else "")
+    )
+
     li_html = "\n".join(
         f'          <li><a href="/breach/{html.escape(inc["id"])}/"><strong>{html.escape(inc.get("company", ""))}</strong> '
         f"({html.escape(inc.get('service', ''))}) — {html.escape(inc.get('announcedDate', ''))} · "
@@ -559,7 +1184,8 @@ def main() -> None:
         "    <noscript>\n"
         '      <main style="max-width:760px;margin:2rem auto;padding:1rem;font-family:sans-serif;line-height:1.6;">\n'
         "        <h1>오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 &amp; 공식 확인 허브</h1>\n"
-        f"        <p>국내 주요 개인정보 유출 사건 {len(incidents_sorted)}건을 최신순으로 정리하고, 개인정보 입력 없이 각 기업 공식 확인 페이지와 KISA 털린 내 정보 찾기·엠세이퍼로 바로 연결합니다.</p>\n"
+        f"        <p>국내 주요 개인정보 유출 사건 {total_inc}건을 최신순으로 정리하고, 개인정보 입력 없이 각 기업 공식 확인 페이지와 KISA 털린 내 정보 찾기·엠세이퍼로 바로 연결합니다.</p>\n"
+        f"        <nav>{hub_nav_links}</nav>\n"
         "        <ul>\n"
         f"{li_html}\n"
         "        </ul>\n"
@@ -583,7 +1209,11 @@ def main() -> None:
     )
     INDEX_HTML.write_text(index_text, encoding="utf-8", newline="\n")
 
-    print(f"Generated {len(incidents_sorted)} breach SEO pages + {len(incidents_sorted) + 1}-URL sitemap + RSS (latest={latest_date}).")
+    print(
+        f"Generated {total_inc} breach pages + {len(cat_sitemap_entries)} category hubs + "
+        f"{len(month_sitemap_entries)} monthly hubs + /check/ guide "
+        f"({len(sitemap_entries)} sitemap URLs, latest={latest_date})."
+    )
 
 
 if __name__ == "__main__":

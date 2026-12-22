@@ -940,6 +940,35 @@ export default function App() {
               <strong>스미싱 주의:</strong> 문자 속 유출 조회·보상금 단축 URL은 누르지 말고 공식 앱이나 도메인으로 직접 접속하세요.
             </div>
           </div>
+          <nav className="seo-hub-nav" aria-label="유출 조회 가이드 및 업종·월별 총정리">
+            <a href="/check/" className="seo-hub-pill is-accent">
+              내 개인정보 유출 조회 방법
+            </a>
+            <a href="/monthly/2026-12/" className="seo-hub-pill">
+              2026년 12월 총정리
+            </a>
+            <a href="/monthly/2026-11/" className="seo-hub-pill">
+              2026년 11월 총정리
+            </a>
+            <a href="/category/finance/" className="seo-hub-pill">
+              금융·결제 유출
+            </a>
+            <a href="/category/commerce/" className="seo-hub-pill">
+              커머스·유통 유출
+            </a>
+            <a href="/category/telecom/" className="seo-hub-pill">
+              통신·플랫폼 유출
+            </a>
+            <a href="/category/public/" className="seo-hub-pill">
+              공공·인프라 유출
+            </a>
+            <a href="/category/education/" className="seo-hub-pill">
+              교육·채용 유출
+            </a>
+            <a href="/category/supply/" className="seo-hub-pill">
+              솔루션·공급망 유출
+            </a>
+          </nav>
           <details className="seo-index">
             <summary>
               <span>전체 {INCIDENTS.length}건 기업·서비스별 개인정보 유출 상세 안내 페이지</span>

@@ -1525,6 +1525,36 @@ button {
   color: var(--red-pale);
 }
 
+.seo-hub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.seo-hub-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.seo-hub-pill:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.seo-hub-pill.is-accent {
+  color: var(--red-pale);
+  border-color: var(--red-border);
+  background: var(--red-bg);
+}
+
 .seo-index {
   margin-bottom: 16px;
   border: 1px solid #1b1f2a;

@@ -95,11 +95,42 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebSite",
+      "@type": "Organization",
+      "@id": "https://leakedtoday.com/#organization",
       "name": "오늘도 털렸어?",
-      "alternateName": "Today Leaked",
+      "alternateName": [
+        "오늘도 털렸어",
+        "Today Leaked",
+        "407 Lab"
+      ],
+      "url": "https://leakedtoday.com/",
+      "email": "407figma@gmail.com",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://leakedtoday.com/#logo",
+        "url": "https://leakedtoday.com/icons/app-icon-512.png",
+        "contentUrl": "https://leakedtoday.com/icons/app-icon-512.png",
+        "width": 512,
+        "height": 512,
+        "caption": "오늘도 털렸어?"
+      },
+      "image": {
+        "@id": "https://leakedtoday.com/#logo"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://leakedtoday.com/#website",
+      "name": "오늘도 털렸어?",
+      "alternateName": [
+        "오늘도 털렸어",
+        "Today Leaked"
+      ],
       "url": "https://leakedtoday.com/",
       "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://leakedtoday.com/#organization"
+      },
       "description": "2025년부터 현재까지 국내 주요 개인정보 유출 사건 201건을 최신순으로 정리하고 각 기업 공식 확인 페이지와 정부 통합 점검 서비스로 연결하는 웹서비스입니다.",
       "potentialAction": {
         "@type": "SearchAction",
@@ -541,6 +572,7 @@
       <main style="max-width:760px;margin:2rem auto;padding:1rem;font-family:sans-serif;line-height:1.6;">
         <h1>오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 &amp; 공식 확인 허브</h1>
         <p>국내 주요 개인정보 유출 사건 201건을 최신순으로 정리하고, 개인정보 입력 없이 각 기업 공식 확인 페이지와 KISA 털린 내 정보 찾기·엠세이퍼로 바로 연결합니다.</p>
+        <nav>          <a href="/check/">내 개인정보 유출 확인·조회 방법</a> · <a href="/category/finance/">금융·결제 유출</a> · <a href="/category/commerce/">커머스·유통 유출</a> · <a href="/category/telecom/">통신·플랫폼 유출</a> · <a href="/category/public/">공공·인프라 유출</a> · <a href="/category/education/">교육·채용 유출</a> · <a href="/category/supply/">솔루션·공급망 유출</a> · <a href="/monthly/2026-12/">2026.12월 정리</a> · <a href="/monthly/2026-11/">2026.11월 정리</a> · <a href="/monthly/2026-10/">2026.10월 정리</a> · <a href="/monthly/2026-06/">2026.06월 정리</a></nav>
         <ul>
           <li><a href="/breach/catchtable-2026-12/"><strong>와드</strong> (캐치테이블 (CATCH TABLE)) — 2026-12-22 · 마케팅 메시지 등록 고객 (규모 비공개 · 조사 중)</a>: 레스토랑 예약·웨이팅 플랫폼 캐치테이블(운영사 와드)에서 2026년 12월 19일 밤 외부 공격자가 매장 관리자 계정에 비밀번호를 무작위로 대입해 무단 로그인한 뒤, 캐치테이블 마케팅 메시지 서비스에 등록된 고객 명단을 다운로드해 개인정보가 유출되었습니다. 캐치테이블은 12월 22일 대상 고객에게 개인정보 유출 안내 메시지를 발송했으며, 유출 항목에는 이름, 전화번호, 매장 방문 횟수, 고객 등급이 포함됐고 현재까지 비밀번호와 결제 정보 유출은 확인되지 않았습니다. 회사는 비정상 접근을 확인한 직후 접근 경로를 차단하고 도용된 매장 계정의 비밀번호 변경·접속 차단과 로그인 시도 횟수 제한 등 보안 조치를 완료했으며, 관계기관에 신고하고 추가 피해 예방을 위한 모니터링 및 보안 강화 작업을 진행하고 있습니다.</li>
           <li><a href="/breach/niied-studyinkorea-2026-12/"><strong>국립국제교육원</strong> (한국유학종합시스템 (Study in Korea)) — 2026-12-22 · 한국유학종합시스템 일부 회원 (규모 비공개 · 개인별 조회 운영)</a>: 교육부 소속 국립국제교육원이 운영하는 외국인 유학생·정부초청 장학사업 포털 한국유학종합시스템(Study in Korea)에서 2026년 12월 18일 비정상적인 외부 공격으로 일부 회원의 개인정보가 유출된 사실이 확인되었습니다. 국립국제교육원 한국유학지원팀은 유출이 확인된 회원에게 12월 21일 가입 이메일로 개별 통지문을 발송했으며, 12월 22일 공식 사과문을 게시하고 오후 1시부터 등록 이메일 인증으로 본인 유출 항목을 확인할 수 있는 전용 조회 페이지(studyinkorea.go.kr/leaks/check.do)를 운영하고 있습니다. 전체 피해 회원 수와 세부 항목 목록은 통지문에 공개되지 않았으며, 기관은 공격 접근 경로 차단·취약점 보완·전체 홈페이지 보안 점검 및 회원 비밀번호 초기화 조치를 진행하고 교육부와 개인정보보호위원회에 사고를 신고했습니다.</li>
