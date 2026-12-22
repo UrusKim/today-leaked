@@ -725,7 +725,7 @@ export default function App() {
                 className={`nr-tab ${tab === 'delayed' ? 'on' : ''}`}
                 onClick={() => setTab('delayed')}
               >
-                늦장 공지 <small>{delayedCount}</small>
+                늑장 공지 <small>{delayedCount}</small>
               </button>
             </div>
 
