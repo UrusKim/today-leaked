@@ -1,9 +1,45 @@
-const RTDB_BASE =
-  'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/visits';
+const RTDB_ROOT =
+  'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked';
+const RTDB_BASE = `${RTDB_ROOT}/visits`;
 
 export interface VisitStats {
   today: number;
   total: number;
+}
+
+function formatKstTimestamp(ms: number): string {
+  const kst = new Date(ms + 9 * 60 * 60 * 1000).toISOString();
+  return `${kst.slice(0, 10).replace(/-/g, '.')} ${kst.slice(11, 16)}`;
+}
+
+function normalizeKstDisplay(raw: unknown): string | null {
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw > 1_700_000_000_000) {
+    return formatKstTimestamp(raw);
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    const directMatch = trimmed.match(/^(\d{4})[.-](\d{2})[.-](\d{2})[ T](\d{2}):(\d{2})/);
+    if (directMatch && !/[zZ]|[+-]\d{2}:?\d{2}$/.test(trimmed)) {
+      const [, y, mo, d, hh, mm] = directMatch;
+      return `${y}.${mo}.${d} ${hh}:${mm}`;
+    }
+    const parsed = Date.parse(trimmed);
+    if (!Number.isNaN(parsed)) {
+      return formatKstTimestamp(parsed);
+    }
+  }
+  return null;
+}
+
+export async function fetchLastCheckedAt(): Promise<string | null> {
+  try {
+    const res = await fetch(`${RTDB_ROOT}/meta/lastCheckedAt.json`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const data: unknown = await res.json();
+    return normalizeKstDisplay(data);
+  } catch {
+    return null;
+  }
 }
 
 function getKstDateString(): string {

@@ -6,11 +6,10 @@ import { MonthlyChart } from './components/MonthlyChart';
 import { IncidentCard } from './components/IncidentCard';
 import { InstallPrompt } from './components/InstallPrompt';
 import { BoardModal } from './components/BoardModal';
-import { trackAndFetchVisits, VisitStats } from './utils/visitCounter';
+import { fetchLastCheckedAt, trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 import { trackEvent, trackRtdbEvents } from './utils/analytics';
 
 declare const __LAST_UPDATED__: string;
-declare const __LAST_UPDATED_DATE__: string;
 
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])];
 
@@ -117,6 +116,7 @@ export default function App() {
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [visits, setVisits] = useState<VisitStats | null>(null);
+  const [lastUpdated, setLastUpdated] = useState<string>(__LAST_UPDATED__);
 
   const [showBoard, setShowBoard] = useState(false);
   const [boardCount, setBoardCount] = useState(0);
@@ -129,6 +129,11 @@ export default function App() {
   useEffect(() => {
     trackAndFetchVisits().then((res) => {
       if (res) setVisits(res);
+    });
+    fetchLastCheckedAt().then((checked) => {
+      if (checked && checked > __LAST_UPDATED__) {
+        setLastUpdated(checked);
+      }
     });
   }, []);
 
@@ -409,7 +414,7 @@ export default function App() {
             </div>
             <p className="nr-brand-sub">
               <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
-              Last update <strong className="mono">{__LAST_UPDATED__}</strong>
+              Last updated <strong className="mono">{lastUpdated}</strong>
             </p>
           </div>
 
@@ -957,7 +962,7 @@ export default function App() {
                 문의·제안: 407figma@gmail.com
               </a>
               <span className="footer-sep">·</span>
-              <span>기준일 {__LAST_UPDATED_DATE__} · 언론 보도·기업 공지·개보위 발표 기반</span>
+              <span>기준일 {lastUpdated.slice(0, 10)} · 언론 보도·기업 공지·개보위 발표 기반</span>
             </span>
           </div>
         </div>

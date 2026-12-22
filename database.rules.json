@@ -3,6 +3,10 @@
     ".read": false,
     ".write": false,
     "today_leaked": {
+      "meta": {
+        ".read": true,
+        ".write": false
+      },
       "visits": {
         "days": {
           "$date": {
