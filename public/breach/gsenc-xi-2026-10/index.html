@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">자이 아파트 커뮤니티 시스템 이용 입주민 등 (규모 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">이름·닉네임</span><span class="pill">생년월일·성별</span><span class="pill">휴대전화번호·이메일·주소</span><span class="pill">회원번호·거주 유형·세대주 여부</span><span class="pill danger">비밀번호(일방향 암호화)</span><span class="pill">현관 출입 RF카드 번호</span><span class="pill">회원가입 일시·최종 로그인 IP·관리자 ID</span></div>
-        <p class="summary">GS건설의 아파트 브랜드 ‘자이(Xi)’ 커뮤니티 시설 예약 관리 시스템(구 FMCS)에서 10월 28일 오후 10시 15분경 외부 비인가 접근(해킹)이 발생해 입주민 등의 개인정보 최대 15개 항목(이름·닉네임·생년월일·성별·휴대전화번호·이메일·주소·회원번호·거주 유형·세대주 여부·암호화된 비밀번호·현관 출입 RF카드 번호·최종 로그인 IP 등)이 유출되었습니다. 주민등록번호와 계좌·카드번호 등 금융정보는 해당 시스템에서 수집하지 않아 유출되지 않았으며, GS건설은 비정상 접근 차단과 KISA·개인정보위 신고 후 전용 유출 여부 조회 페이지(privacy.xi.co.kr)와 자이통합고객센터 상담 창구를 운영하고 있습니다.</p>
+        <div class="summary"><p>GS건설의 아파트 브랜드 ‘자이(Xi)’ 커뮤니티 시설 예약 관리 시스템(구 FMCS)에서 10월 28일 오후 10시 15분경 외부 비인가 접근(해킹)이 발생해 입주민 등의 개인정보 최대 15개 항목(이름·닉네임·생년월일·성별·휴대전화번호·이메일·주소·회원번호·거주 유형·세대주 여부·암호화된 비밀번호·현관 출입 RF카드 번호·최종 로그인 IP 등)이 유출되었습니다.</p><p>주민등록번호와 계좌·카드번호 등 금융정보는 해당 시스템에서 수집하지 않아 유출되지 않았으며, GS건설은 비정상 접근 차단과 KISA·개인정보위 신고 후 전용 유출 여부 조회 페이지(privacy.xi.co.kr)와 자이통합고객센터 상담 창구를 운영하고 있습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://privacy.xi.co.kr/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">GS건설 자이 개인정보 유출 여부 조회 바로가기 →</a>
           <a class="btn ghost" href="https://www.donga.com/news/Society/article/all/20261030/134940162/2" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">동아일보 원문 기사 ↗</a>

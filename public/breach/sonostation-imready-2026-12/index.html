@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">협력사 임직원 및 일반 회원 (규모 비공개 · 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill danger">회원 아이디·일방향 암호화 비밀번호·회원번호</span><span class="pill">회원 이름·생년월일·성별</span><span class="pill">회원 이메일 주소·휴대전화번호·주소</span><span class="pill danger">회원 연계정보(CI)</span><span class="pill">협력사 사업자번호·법인번호·대표자명·담당자 연락처·배송지 및 PO/BO 계정 정보</span></div>
-        <p class="summary">상조·라이프케어 기업 소노스테이션(브랜드 소노아임레디·아임레디몰)의 정보시스템에 2026년 11월 14일 발생한 것으로 추정되는 외부 비인가 접근(12월 3일 인지)으로 협력사 임직원 정보에 이어 일반 회원 개인정보까지 유출된 사실이 12월 22일 공식 확인되었습니다. 회사는 12월 9일·11일 1·2차 공지에서 협력사 사업자·담당자 정보와 PO/BO 사용자 계정 유출을 안내했으나, 추가 조사 결과 일부 일반 회원의 아이디·일방향 암호화된 비밀번호·회원번호·이름·생년월일·성별·이메일 주소·휴대전화번호·주소·회원 연계정보(CI) 등 10개 항목이 유출되거나 유출 가능성이 있는 것으로 파악돼 공지를 변경했습니다. 소노스테이션은 아임레디몰 관리자 서비스를 중단하고 포렌식 조사·EDR 설치·API 키 변경을 진행했으며, 개인정보보호위원회·KISA 신고 및 유출 확인 회원 대상 개별 문자 안내를 완료했습니다.</p>
+        <div class="summary"><p>상조·라이프케어 기업 소노스테이션(브랜드 소노아임레디·아임레디몰)의 정보시스템에 2026년 11월 14일 발생한 것으로 추정되는 외부 비인가 접근(12월 3일 인지)으로 협력사 임직원 정보에 이어 일반 회원 개인정보까지 유출된 사실이 12월 22일 공식 확인되었습니다.</p><p>회사는 12월 9일·11일 1·2차 공지에서 협력사 사업자·담당자 정보와 PO/BO 사용자 계정 유출을 안내했으나,</p><p>추가 조사 결과 일부 일반 회원의 아이디·일방향 암호화된 비밀번호·회원번호·이름·생년월일·성별·이메일 주소·휴대전화번호·주소·회원 연계정보(CI) 등 10개 항목이 유출되거나 유출 가능성이 있는 것으로 파악돼 공지를 변경했습니다.</p><p>소노스테이션은 아임레디몰 관리자 서비스를 중단하고 포렌식 조사·EDR 설치·API 키 변경을 진행했으며, 개인정보보호위원회·KISA 신고 및 유출 확인 회원 대상 개별 문자 안내를 완료했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.sonoimready.com/front/customer/noticeList" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">소노아임레디 공식 공지사항 (개인정보 유출 안내) 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=210430" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

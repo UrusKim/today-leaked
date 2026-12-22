@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">9,490명 (콴다 회원 · 미특정 추가 유출 정황 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">이름·닉네임·성별·학교·학년</span><span class="pill">이메일 주소·휴대전화번호·보호자 휴대전화번호·주소</span><span class="pill">시험지 이미지·과목·시험 대비 자료</span><span class="pill">AI 튜터 대화 내용·문제 풀이·사진·이용권·코인 잔액</span><span class="pill">로그인 토큰·앱 알림 토큰·IP 주소·기기 정보</span><span class="pill">과외 수업 피드백·숙제·수업 파일·녹음 파일 주소</span></div>
-        <p class="summary">AI 학습 플랫폼 &#x27;콴다(QANDA)&#x27;를 운영하는 매스프레소에서 2026년 12월 5일부터 14일까지 외부 공격자가 접근권한 검증 결함, 외부에 노출된 내부 점검 프로그램, 일부 로그인 인증 우회 취약점 등을 악용해 회원 9,490명의 개인정보를 무단 조회·유출했습니다. 서비스 영역별로 시험 대비(6,261명), 서비스 이용 기록(2,717명), AI 튜터·이용권(482명), 본인 확인 없는 직접 계정 로그인(37명), 과외 선생님 소개(32명), 맞춤수업(8명) 등이 노출되었으며(중복 포함), 비밀번호·카드번호·계좌번호·주민등록번호는 유출되지 않았습니다. 회사는 공격 경로 차단·취약점 조치 및 12월 15일 기준 노출 로그인 토큰 전면 만료 후 KISA·개인정보보호위원회에 신고하고 12월 17일부터 이메일·문자·앱 알림으로 개별 통지를 진행 중이며, 정보주체가 특정되지 않은 추가 유출 정황에 대해서도 조사를 이어가고 있습니다.</p>
+        <div class="summary"><p>AI 학습 플랫폼 &#x27;콴다(QANDA)&#x27;를 운영하는 매스프레소에서 2026년 12월 5일부터 14일까지 외부 공격자가 접근권한 검증 결함, 외부에 노출된 내부 점검 프로그램, 일부 로그인 인증 우회 취약점 등을 악용해 회원 9,490명의 개인정보를 무단 조회·유출했습니다.</p><p>서비스 영역별로 시험 대비(6,261명), 서비스 이용 기록(2,717명), AI 튜터·이용권(482명), 본인 확인 없는 직접 계정 로그인(37명), 과외 선생님 소개(32명), 맞춤수업(8명) 등이 노출되었으며(중복 포함), 비밀번호·카드번호·계좌번호·주민등록번호는 유출되지 않았습니다.</p><p>회사는 공격 경로 차단·취약점 조치 및 12월 15일 기준 노출 로그인 토큰 전면 만료 후 KISA·개인정보보호위원회에 신고하고 12월 17일부터 이메일·문자·앱 알림으로 개별 통지를 진행 중이며, 정보주체가 특정되지 않은 추가 유출 정황에 대해서도 조사를 이어가고 있습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://mathpresso.com/ko/newsroom" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">매스프레소 공식 뉴스룸 (콴다 회원 개인정보 유출 안내) 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=210314" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

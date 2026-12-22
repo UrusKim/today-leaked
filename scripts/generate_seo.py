@@ -42,6 +42,45 @@ def xml_escape(text: str) -> str:
     return html.escape(text or "", quote=True)
 
 
+CLAUSE_BREAK_RE = re.compile(
+    r"(?:했으며|였으며|됐으며|었으며|았으며|했으나|였으나|됐으나|었으나|았으나|됐고|였고|했고|었고|았고),\s+"
+)
+
+
+def split_summary_paragraphs(text: str) -> list[str]:
+    normalized = (text or "").strip()
+    if not normalized:
+        return []
+    blocks: list[str] = []
+    for raw_block in re.split(r"\n+", normalized):
+        parts = re.split(r"(?<=[다요음함됨임중]\.)\s+", raw_block.strip())
+        for part in parts:
+            s = part.strip()
+            if not s:
+                continue
+            if len(s) > 165:
+                mid = len(s) / 2
+                best_idx = -1
+                best_dist = float("inf")
+                for m in CLAUSE_BREAK_RE.finditer(s):
+                    pos = m.end()
+                    if pos >= 55 and (len(s) - pos) >= 55:
+                        dist = abs(pos - mid)
+                        if dist < best_dist:
+                            best_dist = dist
+                            best_idx = pos
+                if best_idx != -1:
+                    left = s[:best_idx].strip()
+                    right = s[best_idx:].strip()
+                    if left:
+                        blocks.append(left)
+                    if right:
+                        blocks.append(right)
+                    continue
+            blocks.append(s)
+    return blocks
+
+
 def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     inc_id = inc["id"]
     company = inc.get("company") or ""
@@ -146,6 +185,9 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
         f'<span class="pill{" danger" if is_danger(it) else ""}">{html.escape(it)}</span>'
         for it in items
     )
+    summary_html = "".join(
+        f"<p>{html.escape(p)}</p>" for p in split_summary_paragraphs(summary)
+    )
     penalty_html = f'<span class="pill penalty">{html.escape(penalty)}</span>' if penalty else ""
     tips_html = "".join(f"<li>{html.escape(t)}</li>" for t in tips)
     related_html = "".join(
@@ -206,7 +248,7 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{{box-sizing:border-box;margin:0;padding:0}}
-      body{{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}}
+      body{{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}}
       a{{color:inherit;text-decoration:none}}
       .wrap{{max-width:760px;margin:0 auto;padding:24px 18px 60px}}
       .top{{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}}
@@ -221,7 +263,8 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
       .pill{{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}}
       .pill.danger{{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}}
       .pill.penalty{{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}}
-      .summary{{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}}
+      .summary{{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}}
+      .summary p{{margin:0}}
       .btns{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}}
       .btn{{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}}
       .btn.red{{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}}
@@ -250,7 +293,7 @@ def render_breach_page(inc: dict, related: list[dict], total_count: int) -> str:
       <div class="scale">{html.escape(scale)}</div>
       <section class="card">
         <div class="pills">{penalty_html}{pills_html}</div>
-        <p class="summary">{html.escape(summary)}</p>
+        <div class="summary">{summary_html}</div>
         <div class="btns">
           <a class="btn red" href="{html.escape(official_url)}" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">{html.escape(official_label)} 바로가기 →</a>
           {article_btn}

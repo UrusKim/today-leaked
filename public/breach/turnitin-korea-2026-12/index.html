@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">고려대 학생 981명 확인 (서울대·연세대 등 추가 확인 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">이름</span><span class="pill">이메일 주소</span><span class="pill">논문·과제 문서 제목 (일부)</span></div>
-        <p class="summary">전 세계 대학과 연구기관이 학위논문·과제 표절 검사에 이용하는 미국 솔루션 &#x27;턴잇인(Turnitin)&#x27;의 일부 애플리케이션 취약점이 악용돼 2026년 10월 1일부터 11월 23일까지 외부 비인가 접근이 발생했으며, 12월 21일 국내 고려대학교 학생 981명의 개인정보가 유출된 사실이 확인되었습니다. 유출 항목은 이용자 이름·이메일 주소 및 일부 이용자가 업로드 시 입력한 논문·과제 제목이며, 턴잇인 측은 학위논문 원문 파일과 비밀번호·금융정보는 유출되지 않았다고 밝혔습니다. 서울대·연세대 등 국내 주요 대학들도 턴잇인 한국지사에 피해 여부를 문의·확인 중이며, 유출 이후 &#x27;Turnitin No Reply&#x27; 등을 사칭해 계정 탈취를 노리는 악성 피싱 메일이 국내 대학가에 유포되고 있어 각별한 주의가 필요합니다.</p>
+        <div class="summary"><p>전 세계 대학과 연구기관이 학위논문·과제 표절 검사에 이용하는 미국 솔루션 &#x27;턴잇인(Turnitin)&#x27;의 일부 애플리케이션 취약점이 악용돼 2026년 10월 1일부터 11월 23일까지 외부 비인가 접근이 발생했으며, 12월 21일 국내 고려대학교 학생 981명의 개인정보가 유출된 사실이 확인되었습니다.</p><p>유출 항목은 이용자 이름·이메일 주소 및 일부 이용자가 업로드 시 입력한 논문·과제 제목이며, 턴잇인 측은 학위논문 원문 파일과 비밀번호·금융정보는 유출되지 않았다고 밝혔습니다.</p><p>서울대·연세대 등 국내 주요 대학들도 턴잇인 한국지사에 피해 여부를 문의·확인 중이며, 유출 이후 &#x27;Turnitin No Reply&#x27; 등을 사칭해 계정 탈취를 노리는 악성 피싱 메일이 국내 대학가에 유포되고 있어 각별한 주의가 필요합니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://library.korea.ac.kr/about/notice/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">고려대학교 도서관 공식 공지사항 게시판 (Turnitin 안내) 바로가기 →</a>
           <a class="btn ghost" href="https://www.edaily.co.kr/News/Read?newsId=02361606645680816&amp;mediaCodeNo=257" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">이데일리 원문 기사 ↗</a>

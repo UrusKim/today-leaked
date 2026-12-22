@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">1건 확인 (추가 영향 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">성명·휴대전화번호·생년월일·성별·이메일</span><span class="pill">등록번호·검진일시·검진항목</span><span class="pill">건강 문진 정보(과거병력·가족력·복용약물·흡연/음주·현재 증상)</span><span class="pill">문진 동의 여부·식별번호</span></div>
-        <p class="summary">헬스케어 기업 메디에이지의 검진 예약 및 문진 조회 기능에 12월 9~15일 외부 비인가 접근이 발생해 이용자 인적·검진예약 정보와 과거병력·가족력·복용약물 등 민감 건강문진 정보가 유출되었습니다. 현재까지 1건이 확인되었으며 추가 영향 여부를 조사 중입니다.</p>
+        <div class="summary"><p>헬스케어 기업 메디에이지의 검진 예약 및 문진 조회 기능에 12월 9~15일 외부 비인가 접근이 발생해 이용자 인적·검진예약 정보와 과거병력·가족력·복용약물 등 민감 건강문진 정보가 유출되었습니다.</p><p>현재까지 1건이 확인되었으며 추가 영향 여부를 조사 중입니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://mediage.co.kr/news/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">메디에이지 공식 뉴스룸·공지사항 바로가기 →</a>
           <a class="btn ghost" href="https://www.globale.co.kr/news/articleView.html?idxno=42368" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">글로벌E 원문 기사 ↗</a>

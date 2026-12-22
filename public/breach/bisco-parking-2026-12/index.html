@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">약 2만 2,000명 (유출 가능성 통지 대상)</div>
       <section class="card">
         <div class="pills"><span class="pill">이름</span><span class="pill">차량번호</span><span class="pill">휴대전화번호</span><span class="pill">일부 신용카드 번호 (2011~2016년 수집 약 60건)</span></div>
-        <p class="summary">부산시설공단이 운영하던 공영주차장 구(舊) 주차정보시스템 서버가 악성코드에 감염돼 개인정보 유출 의심 정황이 확인되면서 정기권 이용자 등 약 2만 2,000명에게 유출 가능성이 통지되었습니다. 공단은 2023년 신규 주차정보시스템을 구축한 뒤 일부 기능 유지를 위해 구형 서버 1대를 병행 운영하던 중 2026년 12월 4일 이상 접속 징후와 악성코드 감염을 확인했습니다. 유출 가능 항목은 이용자 이름, 차량번호, 휴대전화번호와 함께 2011~2016년 수집돼 서버에 잔존하던 일부 신용카드 번호(약 60건)이며, 공단은 즉시 해당 서버의 네트워크를 격리하고 부산시 사이버침해대응센터·KISA 신고 및 경찰 수사를 의뢰한 뒤 통합주차포털 공지사항과 안내 문자를 통해 사과 및 피해 예방 수칙을 안내했습니다.</p>
+        <div class="summary"><p>부산시설공단이 운영하던 공영주차장 구(舊) 주차정보시스템 서버가 악성코드에 감염돼 개인정보 유출 의심 정황이 확인되면서 정기권 이용자 등 약 2만 2,000명에게 유출 가능성이 통지되었습니다.</p><p>공단은 2023년 신규 주차정보시스템을 구축한 뒤 일부 기능 유지를 위해 구형 서버 1대를 병행 운영하던 중 2026년 12월 4일 이상 접속 징후와 악성코드 감염을 확인했습니다.</p><p>유출 가능 항목은 이용자 이름, 차량번호, 휴대전화번호와 함께 2011~2016년 수집돼 서버에 잔존하던 일부 신용카드 번호(약 60건)이며, 공단은 즉시 해당 서버의 네트워크를 격리하고 부산시 사이버침해대응센터·KISA 신고 및 경찰 수사를 의뢰한 뒤 통합주차포털 공지사항과 안내 문자를 통해 사과 및 피해 예방 수칙을 안내했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://bsparking.bisco.or.kr/noticelist" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">부산시설공단 통합주차포털 공식 공지사항 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=210046" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

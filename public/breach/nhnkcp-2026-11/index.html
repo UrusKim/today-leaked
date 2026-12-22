@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">매출전표 160건 (마스킹 항목)</div>
       <section class="card">
         <div class="pills"><span class="pill">주문자명 (중간 자리 마스킹)</span><span class="pill">현금영수증 식별번호 (뒤 5자리 마스킹)</span></div>
-        <p class="summary">대형 전자지급결제대행(PG)사 NHN KCP의 대고객 조회서비스 페이지에 11월 17일 외부 비정상 접근이 발생해 매출전표 160건의 마스킹된 주문자명·현금영수증 식별번호가 조회·유출되었습니다. 즉시 공격 IP를 차단하고 금융당국·KISA에 신고했습니다.</p>
+        <div class="summary"><p>대형 전자지급결제대행(PG)사 NHN KCP의 대고객 조회서비스 페이지에 11월 17일 외부 비정상 접근이 발생해 매출전표 160건의 마스킹된 주문자명·현금영수증 식별번호가 조회·유출되었습니다.</p><p>즉시 공격 IP를 차단하고 금융당국·KISA에 신고했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.kcp.co.kr/customerCenter/notice/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">NHN KCP 공식 고객센터 공지사항 바로가기 →</a>
           <a class="btn ghost" href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=717809" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">디지털투데이 원문 기사 ↗</a>

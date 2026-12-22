@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">국내 고객 (규모 비공개 · 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">성명</span><span class="pill">생년월일</span><span class="pill">전화번호</span><span class="pill">주소</span><span class="pill">이메일 주소</span></div>
-        <p class="summary">스위스 명품 시계 브랜드 롤렉스(ROLEX)의 글로벌 사이버 침해사고로 한국 고객 개인정보도 유출 영향권에 포함된 사실이 2026년 12월 22일 확인되었습니다. 한국로렉스가 고객에게 발송한 &#x27;롤렉스 정보 침해사고 안내문&#x27;에 따르면 2026년 12월 초 한국로렉스의 위탁을 받아 스위스 본사(Rolex SA)가 운영하는 일부 IT 시스템에 신원 미상의 제3자가 무단 접근해 정보를 외부로 유출했습니다. 유출 가능성이 안내된 항목은 성명, 생년월일, 전화번호, 주소, 이메일 주소 등 5개 항목(고객별 상이)이며, 비밀번호와 은행 계좌·결제 정보에는 접근이 이뤄지지 않았습니다. 회사는 관련 시스템을 격리하고 접근 인증정보를 교체했으며 외부 보안 전문업체와 협력해 조사 중이고 개인정보보호위원회 등 감독기관에 사고 사실을 신고했습니다.</p>
+        <div class="summary"><p>스위스 명품 시계 브랜드 롤렉스(ROLEX)의 글로벌 사이버 침해사고로 한국 고객 개인정보도 유출 영향권에 포함된 사실이 2026년 12월 22일 확인되었습니다.</p><p>한국로렉스가 고객에게 발송한 &#x27;롤렉스 정보 침해사고 안내문&#x27;에 따르면 2026년 12월 초 한국로렉스의 위탁을 받아 스위스 본사(Rolex SA)가 운영하는 일부 IT 시스템에 신원 미상의 제3자가 무단 접근해 정보를 외부로 유출했습니다.</p><p>유출 가능성이 안내된 항목은 성명, 생년월일, 전화번호, 주소, 이메일 주소 등 5개 항목(고객별 상이)이며, 비밀번호와 은행 계좌·결제 정보에는 접근이 이뤄지지 않았습니다.</p><p>회사는 관련 시스템을 격리하고 접근 인증정보를 교체했으며 외부 보안 전문업체와 협력해 조사 중이고 개인정보보호위원회 등 감독기관에 사고 사실을 신고했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.rolex.com/ko/legal-notices/privacy-notice" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">롤렉스 공식 개인정보 고지 및 안내 (Rolex) 바로가기 →</a>
           <a class="btn ghost" href="https://www.ddaily.co.kr/page/view/2026122216315575616" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">디지털데일리 원문 기사 ↗</a>

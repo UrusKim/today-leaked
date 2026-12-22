@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">이전 그룹웨어 사용자·퇴직자 (규모 비공개)</div>
       <section class="card">
         <div class="pills"><span class="pill">로그인 ID</span><span class="pill">메일 ID</span><span class="pill">이름</span><span class="pill">전화번호·휴대전화번호</span><span class="pill">직급·직책</span><span class="pill danger">암호화된 비밀번호</span><span class="pill">부서·회사명</span><span class="pill">사원번호</span></div>
-        <p class="summary">이민정책연구원이 과거 사용하던 더존비즈온 그룹웨어 &#x27;Bizbox Alpha&#x27;에 2026년 6월 4일 신원불상자의 외부 공격이 발생해 이전 그룹웨어 사용자(퇴직자 포함)의 개인정보 11개 항목(로그인 ID·메일 ID·이름·전화번호·휴대전화번호·직급·직책·암호화된 패스워드·부서명·회사명·사원번호)이 유출됐을 가능성이 확인되었습니다. 더존비즈온은 공격자 IP 및 취약 API 호출을 차단한 뒤 8월 15일 KISA에 침해사고를 신고했으며, 연구원은 통지를 받아 12월 21일 공식 홈페이지에 개인정보 유출 가능성 통지 안내문을 게시했습니다.</p>
+        <div class="summary"><p>이민정책연구원이 과거 사용하던 더존비즈온 그룹웨어 &#x27;Bizbox Alpha&#x27;에 2026년 6월 4일 신원불상자의 외부 공격이 발생해 이전 그룹웨어 사용자(퇴직자 포함)의 개인정보 11개 항목(로그인 ID·메일 ID·이름·전화번호·휴대전화번호·직급·직책·암호화된 패스워드·부서명·회사명·사원번호)이 유출됐을 가능성이 확인되었습니다.</p><p>더존비즈온은 공격자 IP 및 취약 API 호출을 차단한 뒤 8월 15일 KISA에 침해사고를 신고했으며, 연구원은 통지를 받아 12월 21일 공식 홈페이지에 개인정보 유출 가능성 통지 안내문을 게시했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.mrtc.re.kr/community/01.php?admin_mode=read&amp;no=29818&amp;table_name=news&amp;page=1" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">이민정책연구원 공식 공지 원문 (Bizbox Alpha 침해사고) 바로가기 →</a>
           <a class="btn ghost" href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029475" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">내외경제TV 원문 기사 ↗</a>

@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">16만 3,743명 (고유 휴대전화번호 기준)</div>
       <section class="card">
         <div class="pills"><span class="pill">닉네임</span><span class="pill">휴대전화번호</span><span class="pill">예약 내역(제휴점명·이용금액·예약상태)</span><span class="pill">결제 연동 데이터(주문일시·거래ID·취소키)</span></div>
-        <p class="summary">마사지 예약·할인 플랫폼 하이타이(운영사 앱튜브)에서 2026년 9월 3일 오후 2시경 외부 공격자가 구버전 앱 지원을 위해 유지되던 API의 보안 취약점을 악용해 고유 휴대전화번호 기준 총 16만 3,743명의 개인정보(닉네임·휴대전화번호·제휴점 예약 내역·결제 연동 데이터)를 비인가 조회해 유출했습니다. 카드번호는 마스킹 처리되어 유출되지 않았으며 결제 연동 데이터만으로 외부 거래 조작은 불가능한 것으로 확인되었습니다. 회사는 9월 7일 인지 즉시 해당 API 및 접근 경로 차단, KISA 자진 신고, 피해 고객 개별 통지 및 사과문 게시 후 10월 23일 피해 고객 대상 2만 원 상당 할인쿠폰 보상안을 발표했습니다.</p>
+        <div class="summary"><p>마사지 예약·할인 플랫폼 하이타이(운영사 앱튜브)에서 2026년 9월 3일 오후 2시경 외부 공격자가 구버전 앱 지원을 위해 유지되던 API의 보안 취약점을 악용해 고유 휴대전화번호 기준 총 16만 3,743명의 개인정보(닉네임·휴대전화번호·제휴점 예약 내역·결제 연동 데이터)를 비인가 조회해 유출했습니다.</p><p>카드번호는 마스킹 처리되어 유출되지 않았으며 결제 연동 데이터만으로 외부 거래 조작은 불가능한 것으로 확인되었습니다.</p><p>회사는 9월 7일 인지 즉시 해당 API 및 접근 경로 차단, KISA 자진 신고, 피해 고객 개별 통지 및 사과문 게시 후 10월 23일 피해 고객 대상 2만 원 상당 할인쿠폰 보상안을 발표했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.hitai.co.kr/apology" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">하이타이 개인정보 유출 공식 안내 및 사과문 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=209241" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

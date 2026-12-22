@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">고객사 임직원·이용자 다수 (50여 개 이상 기업·기관 연쇄 통지)</div>
       <section class="card">
         <div class="pills"><span class="pill">이름·아이디(ID)</span><span class="pill">휴대전화번호·일반전화번호·이메일·주소</span><span class="pill">생년월일</span><span class="pill">소속(회사·부서)·직급·직책</span><span class="pill danger">계좌번호·사업자등록번호·거래 정보</span><span class="pill danger">Smart A 10 개발서버 주민등록번호(뒷 6자리 암호화)·계좌번호(암호화) 유출 가능성</span></div>
-        <p class="summary">국내 대표 ERP·기업용 소프트웨어 공급사 더존비즈온에서 2026년 10월부터 11월에 걸쳐 Smart A 10 개발서버(10월 15일 VPN 계정 도용), APO 백업서비스 서버(10월 백업 솔루션 취약점), DX 온라인 고객센터(10월), AI 챗봇 GEN AI DEWS(11월), 헬프더존(11월) 등 복수의 시스템에 연쇄적인 외부 침해사고가 발생했습니다. 10월 18일·23일 Smart A 10·APO 백업 침해 공지로 50여 개 이상 고객사·공공기관의 연쇄 유출 가능성 통지가 이어졌으며, 11월 23일 DX 온라인 고객센터 유출 조회 개설에 이어 12월 18일에는 GEN AI DEWS(이름·연락처·주소·계좌번호·사업자등록번호·거래정보)와 헬프더존(이름·아이디·소속·직위·연락처)의 개인정보 유출 사실을 추가 공지했습니다. 회사는 외부 접근 차단·인증키 교체·취약점 패치 후 과기정통부·KISA·개인정보보호위원회 신고 및 민관합동조사단 조사에 협조하고 있습니다.</p>
+        <div class="summary"><p>국내 대표 ERP·기업용 소프트웨어 공급사 더존비즈온에서 2026년 10월부터 11월에 걸쳐 Smart A 10 개발서버(10월 15일 VPN 계정 도용), APO 백업서비스 서버(10월 백업 솔루션 취약점), DX 온라인 고객센터(10월), AI 챗봇 GEN AI DEWS(11월), 헬프더존(11월) 등 복수의 시스템에 연쇄적인 외부 침해사고가 발생했습니다.</p><p>10월 18일·23일 Smart A 10·APO 백업 침해 공지로 50여 개 이상 고객사·공공기관의 연쇄 유출 가능성 통지가 이어졌으며, 11월 23일 DX 온라인 고객센터 유출 조회 개설에 이어 12월 18일에는 GEN AI DEWS(이름·연락처·주소·계좌번호·사업자등록번호·거래정보)와 헬프더존(이름·아이디·소속·직위·연락처)의 개인정보 유출 사실을 추가 공지했습니다.</p><p>회사는 외부 접근 차단·인증키 교체·취약점 패치 후 과기정통부·KISA·개인정보보호위원회 신고 및 민관합동조사단 조사에 협조하고 있습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://privacy.douzone.com/notice/incident-info.html" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">더존비즈온 개인정보 유출 사실 안내 및 조회 페이지 바로가기 →</a>
           <a class="btn ghost" href="https://it.chosun.com/news/articleView.html?idxno=3000000001797" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">IT조선 원문 기사 ↗</a>

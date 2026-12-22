@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">재학생·졸업생·교직원 등 (전용 조회 운영)</div>
       <section class="card">
         <div class="pills"><span class="pill danger">주민등록번호</span><span class="pill">외국인등록번호</span><span class="pill danger">성명·사용자 ID·암호화 비밀번호</span><span class="pill">교내 중복가입 확인정보(DI)</span><span class="pill">휴대전화·이메일·집/직장전화</span><span class="pill">학번/사번·소속·최근 로그인 IP</span></div>
-        <p class="summary">경희대학교 포털과 인포21 시스템에 12월 11일 외부인이 비정상 접근해 재학생·졸업생·교직원·외국인 유학생 등의 개인정보 17종이 유출되었습니다. 주민등록번호와 외국인등록번호까지 포함되어 있으며, 2027년 1월 17일까지 전용 조회 사이트에서 본인 유출 내역을 직접 확인할 수 있습니다.</p>
+        <div class="summary"><p>경희대학교 포털과 인포21 시스템에 12월 11일 외부인이 비정상 접근해 재학생·졸업생·교직원·외국인 유학생 등의 개인정보 17종이 유출되었습니다.</p><p>주민등록번호와 외국인등록번호까지 포함되어 있으며, 2027년 1월 17일까지 전용 조회 사이트에서 본인 유출 내역을 직접 확인할 수 있습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://checkleaks.khu.ac.kr/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">경희대학교 공식 개인정보 유출 조회 서비스 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=210355" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

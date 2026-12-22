@@ -8,6 +8,7 @@ import { InstallPrompt } from './components/InstallPrompt';
 import { BoardModal } from './components/BoardModal';
 import { fetchLastCheckedAt, trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 import { trackEvent, trackRtdbEvents } from './utils/analytics';
+import { formatSummaryParagraphs } from './utils/formatSummary';
 
 declare const __LAST_UPDATED__: string;
 
@@ -558,7 +559,11 @@ export default function App() {
                             </span>
                           ))}
                         </div>
-                        <p className="nr-summary">{item.summary}</p>
+                        <div className="nr-summary">
+                          {formatSummaryParagraphs(item.summary).map((para, pIdx) => (
+                            <p key={pIdx}>{para}</p>
+                          ))}
+                        </div>
                         <div className="nr-details">
                           <div className="nr-detail-line">
                             <strong>일시</strong>

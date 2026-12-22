@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from './Icon';
 import { BreachIncident } from '../types';
 import { trackEvent, trackRtdbEvents } from '../utils/analytics';
+import { formatSummaryParagraphs } from '../utils/formatSummary';
 
 interface IncidentCardProps {
   incident: BreachIncident;
@@ -142,7 +143,11 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
             ))}
           </div>
 
-          <p className="nr-summary">{incident.summary}</p>
+          <div className="nr-summary">
+            {formatSummaryParagraphs(incident.summary).map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
 
           <div className="nr-cta-row">
             <a

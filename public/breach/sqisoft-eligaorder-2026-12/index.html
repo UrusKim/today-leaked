@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">고객사 임직원·이용자 일부 (규모 비공개)</div>
       <section class="card">
         <div class="pills"><span class="pill">이메일 주소</span><span class="pill">한글·영문 이름</span><span class="pill danger">RFID 카드번호(사원증번호)</span><span class="pill">소속회사 구분 정보</span><span class="pill">주문번호·주문기록</span><span class="pill">결제금액·결제일시·결제수단</span><span class="pill danger">카드사명·카드번호 앞 6자리(나머지 마스킹)</span><span class="pill">승인번호·결제 바코드</span></div>
-        <p class="summary">에스큐아이소프트(주)가 운영하는 사내식당·사내카페 주문·결제 플랫폼 &#x27;엘리가오더&#x27;의 관리자 시스템과 키오스크에 2026년 12월 17일부터 외부 공격자의 비정상 접근이 발생했습니다. 공격자는 무단 생성한 관리자 계정으로 서버 내 임직원 연동 정보를 유출하고, 18~19일 키오스크에 원격 접속해 저장된 개인정보를 무단 복사했습니다. 유출 항목에는 이메일 주소, 한글·영문 이름, RFID 카드번호(사원증번호), 소속회사 구분 정보와 주문·결제 정보(주문번호·주문기록·결제금액·결제일시·결제수단·카드사명·카드번호 앞 6자리·승인번호·결제 바코드)가 포함되었으며 비밀번호·주민등록번호·전화번호·주소는 포함되지 않았습니다. 회사는 18일 14시 3분 인지 후 무단 계정 차단·비밀번호 초기화·키오스크 원격접속 차단 및 암호화 조치를 진행하고 KISA·개인정보보호위원회에 신고했으며, 21일 공식 사과문 게시와 개별 이메일 안내를 진행하고 있습니다.</p>
+        <div class="summary"><p>에스큐아이소프트(주)가 운영하는 사내식당·사내카페 주문·결제 플랫폼 &#x27;엘리가오더&#x27;의 관리자 시스템과 키오스크에 2026년 12월 17일부터 외부 공격자의 비정상 접근이 발생했습니다.</p><p>공격자는 무단 생성한 관리자 계정으로 서버 내 임직원 연동 정보를 유출하고, 18~19일 키오스크에 원격 접속해 저장된 개인정보를 무단 복사했습니다.</p><p>유출 항목에는 이메일 주소, 한글·영문 이름, RFID 카드번호(사원증번호), 소속회사 구분 정보와 주문·결제 정보(주문번호·주문기록·결제금액·결제일시·결제수단·카드사명·카드번호 앞 6자리·승인번호·결제 바코드)가 포함되었으며 비밀번호·주민등록번호·전화번호·주소는 포함되지 않았습니다.</p><p>회사는 18일 14시 3분 인지 후 무단 계정 차단·비밀번호 초기화·키오스크 원격접속 차단 및 암호화 조치를 진행하고 KISA·개인정보보호위원회에 신고했으며, 21일 공식 사과문 게시와 개별 이메일 안내를 진행하고 있습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://cdn.imweb.me/upload/S202409117978ccace885b/7615753c3a9b2.png" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">엘리가오더 공식 개인정보 유출 안내문 원문 바로가기 →</a>
           <a class="btn ghost" href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029465" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">내외경제TV 원문 기사 ↗</a>

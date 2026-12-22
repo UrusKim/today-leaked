@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">한국유학종합시스템 일부 회원 (규모 비공개 · 개인별 조회 운영)</div>
       <section class="card">
         <div class="pills"><span class="pill">회원 개인정보 (개인별 유출 항목 상이 · 전용 조회 페이지에서 확인)</span><span class="pill danger">계정 비밀번호 초기화 조치 진행</span></div>
-        <p class="summary">교육부 소속 국립국제교육원이 운영하는 외국인 유학생·정부초청 장학사업 포털 한국유학종합시스템(Study in Korea)에서 2026년 12월 18일 비정상적인 외부 공격으로 일부 회원의 개인정보가 유출된 사실이 확인되었습니다. 국립국제교육원 한국유학지원팀은 유출이 확인된 회원에게 12월 21일 가입 이메일로 개별 통지문을 발송했으며, 12월 22일 공식 사과문을 게시하고 오후 1시부터 등록 이메일 인증으로 본인 유출 항목을 확인할 수 있는 전용 조회 페이지(studyinkorea.go.kr/leaks/check.do)를 운영하고 있습니다. 전체 피해 회원 수와 세부 항목 목록은 통지문에 공개되지 않았으며, 기관은 공격 접근 경로 차단·취약점 보완·전체 홈페이지 보안 점검 및 회원 비밀번호 초기화 조치를 진행하고 교육부와 개인정보보호위원회에 사고를 신고했습니다.</p>
+        <div class="summary"><p>교육부 소속 국립국제교육원이 운영하는 외국인 유학생·정부초청 장학사업 포털 한국유학종합시스템(Study in Korea)에서 2026년 12월 18일 비정상적인 외부 공격으로 일부 회원의 개인정보가 유출된 사실이 확인되었습니다.</p><p>국립국제교육원 한국유학지원팀은 유출이 확인된 회원에게 12월 21일 가입 이메일로 개별 통지문을 발송했으며,</p><p>12월 22일 공식 사과문을 게시하고 오후 1시부터 등록 이메일 인증으로 본인 유출 항목을 확인할 수 있는 전용 조회 페이지(studyinkorea.go.kr/leaks/check.do)를 운영하고 있습니다.</p><p>전체 피해 회원 수와 세부 항목 목록은 통지문에 공개되지 않았으며, 기관은 공격 접근 경로 차단·취약점 보완·전체 홈페이지 보안 점검 및 회원 비밀번호 초기화 조치를 진행하고 교육부와 개인정보보호위원회에 사고를 신고했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.studyinkorea.go.kr/leaks/check.do" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">한국유학종합시스템 개인별 유출 항목 조회 페이지 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=210440" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

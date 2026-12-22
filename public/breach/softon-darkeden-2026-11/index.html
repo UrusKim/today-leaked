@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">2026.11.21~23 홈페이지 접속 일부 회원 (규모 비공개)</div>
       <section class="card">
         <div class="pills"><span class="pill">아이디(ID)</span><span class="pill">이름</span><span class="pill">이메일</span><span class="pill">성별</span><span class="pill">생년월일</span><span class="pill">중복가입확인정보(DI)</span><span class="pill">로그인·휴대폰 인증 기록(일부)</span><span class="pill danger">암호화된 비밀번호 변경 이력</span><span class="pill">1:1 문의 내역(소수)</span><span class="pill danger">2차 비밀번호·OTP 변경 이력(소수)</span><span class="pill danger">비밀번호 찾기 질문·답변(소수)</span></div>
-        <p class="summary">소프톤엔터테인먼트가 서비스하는 PC MMORPG &#x27;다크에덴(DarkEden)&#x27; 공식 홈페이지에서 2026년 11월 21일 오후 7시 30분경부터 11월 23일 오전 0시 5분경까지 홈페이지 취약점을 악용한 외부 해킹 공격이 발생해, 해당 기간 홈페이지에 접속해 있던 일부 회원의 개인정보가 유출되었습니다. 유출 항목은 아이디·이름·이메일·성별·생년월일·중복가입확인정보(DI)·일부 로그인 및 휴대폰 인증 기록·암호화된 비밀번호 변경 이력이며, 소수 회원의 경우 1:1 문의 내역·2차 비밀번호 및 OTP 변경 이력·비밀번호 찾기 질문과 답변도 포함되었습니다. 소프톤엔터테인먼트는 침입 경로 및 취약점을 즉시 차단하고 한국인터넷진흥원(KISA) 등 관계기관에 신고한 뒤 11월 25일 공식 공지사항을 통해 사과 및 비밀번호·보안질문 변경을 안내했습니다.</p>
+        <div class="summary"><p>소프톤엔터테인먼트가 서비스하는 PC MMORPG &#x27;다크에덴(DarkEden)&#x27; 공식 홈페이지에서 2026년 11월 21일 오후 7시 30분경부터 11월 23일 오전 0시 5분경까지 홈페이지 취약점을 악용한 외부 해킹 공격이 발생해, 해당 기간 홈페이지에 접속해 있던 일부 회원의 개인정보가 유출되었습니다.</p><p>유출 항목은 아이디·이름·이메일·성별·생년월일·중복가입확인정보(DI)·일부 로그인 및 휴대폰 인증 기록·암호화된 비밀번호 변경 이력이며, 소수 회원의 경우 1:1 문의 내역·2차 비밀번호 및 OTP 변경 이력·비밀번호 찾기 질문과 답변도 포함되었습니다.</p><p>소프톤엔터테인먼트는 침입 경로 및 취약점을 즉시 차단하고 한국인터넷진흥원(KISA) 등 관계기관에 신고한 뒤 11월 25일 공식 공지사항을 통해 사과 및 비밀번호·보안질문 변경을 안내했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.darkeden.com/news/?idx=13303" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">다크에덴 공식 개인정보 유출 안내 및 사과문 바로가기 →</a>
           <a class="btn ghost" href="https://www.boannews.com/news/articleView.html?idxno=147539" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">보안뉴스 원문 기사 ↗</a>

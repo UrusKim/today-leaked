@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">2022.01~2026.09 A/S 신청 고객 (규모 비공개)</div>
       <section class="card">
         <div class="pills"><span class="pill">성함</span><span class="pill">휴대전화번호</span><span class="pill">우편번호·주소</span><span class="pill">A/S 문의 내용</span><span class="pill">A/S 처리 상태</span><span class="pill">신청일</span></div>
-        <p class="summary">음식물처리기 브랜드 스마트카라(주식회사 스마트카라)의 A/S 접수 관리 시스템 접속 정보가 외부에 노출되면서 2026년 12월 18일 비인가 접근이 발생해, 2022년 1월 1일부터 2026년 9월 11일까지 A/S를 신청한 고객의 개인정보(성함·휴대전화번호·우편번호 및 주소·A/S 문의 내용·처리 상태·신청일)가 유출되었습니다. 주민등록번호와 카드·계좌 등 결제 정보는 A/S 접수 시 수집하지 않아 유출되지 않았으며, 첨부 사진·영상도 현재까지 유출 대상에 포함되지 않았으나 문의 내용란에 고객이 직접 기재한 정보는 함께 유출되었을 수 있습니다. 회사는 18일 인지 즉시 노출 접속 정보 폐기 및 A/S 시스템·DB 운영 중단과 외부 접속 차단을 완료하고 개인정보보호위원회·KISA에 신고했으며, 21일 공식 공지·개별 문자 안내와 전용 유출 여부 조회 페이지를 열었습니다.</p>
+        <div class="summary"><p>음식물처리기 브랜드 스마트카라(주식회사 스마트카라)의 A/S 접수 관리 시스템 접속 정보가 외부에 노출되면서 2026년 12월 18일 비인가 접근이 발생해, 2022년 1월 1일부터 2026년 9월 11일까지 A/S를 신청한 고객의 개인정보(성함·휴대전화번호·우편번호 및 주소·A/S 문의 내용·처리 상태·신청일)가 유출되었습니다.</p><p>주민등록번호와 카드·계좌 등 결제 정보는 A/S 접수 시 수집하지 않아 유출되지 않았으며, 첨부 사진·영상도 현재까지 유출 대상에 포함되지 않았으나 문의 내용란에 고객이 직접 기재한 정보는 함께 유출되었을 수 있습니다.</p><p>회사는 18일 인지 즉시 노출 접속 정보 폐기 및 A/S 시스템·DB 운영 중단과 외부 접속 차단을 완료하고 개인정보보호위원회·KISA에 신고했으며, 21일 공식 공지·개별 문자 안내와 전용 유출 여부 조회 페이지를 열었습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://d3kgknmaamcnss.cloudfront.net/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">스마트카라 개인정보 유출 여부 조회 바로가기 →</a>
           <a class="btn ghost" href="https://www.smartcara.com/board/free/read.html?no=77890&amp;board_no=1" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">스마트카라 공식 공지 원문 기사 ↗</a>

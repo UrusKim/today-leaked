@@ -1198,6 +1198,8 @@ button {
   font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.015em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .nr-rtag {
@@ -1312,9 +1314,19 @@ button {
 
 .nr-summary {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   font-size: 14.5px;
-  line-height: 1.65;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
   color: var(--ink-2);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.nr-summary p {
+  margin: 0;
 }
 
 .nr-cta-row {
@@ -1356,17 +1368,19 @@ button {
 .nr-details {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
   font-size: 14px;
   color: var(--muted);
   padding-top: 10px;
   border-top: 1px solid #1e222e;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .nr-detail-line {
   display: flex;
   gap: 12px;
-  line-height: 1.55;
+  line-height: 1.62;
 }
 
 .nr-detail-line strong {
@@ -1384,16 +1398,18 @@ button {
   border-radius: 9px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   font-size: 13.5px;
   color: var(--ink-2);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .nr-tips li {
   display: flex;
   align-items: flex-start;
   gap: 7px;
-  line-height: 1.48;
+  line-height: 1.6;
 }
 
 .nr-tip-ico {
@@ -2424,15 +2440,36 @@ button {
   }
 
   .nr-drawer {
-    padding: 11px 11px 14px;
+    padding: 13px 13px 16px;
+    gap: 14px;
+  }
+
+  .nr-summary {
+    font-size: 13.5px;
+    line-height: 1.72;
+    gap: 9px;
+  }
+
+  .nr-details {
+    font-size: 13px;
+  }
+
+  .nr-tips {
+    font-size: 13px;
   }
 
   .nr-cta-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .nr-cta-row > :first-child {
+    flex: 1 0 100%;
   }
 
   .nr-cta {
+    flex: 1 1 auto;
     justify-content: center;
     padding: 9px 11px;
     font-size: 12px;

@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">홈페이지·서비스 회원 (유출 가능성 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">계정 ID (확인 대상)</span><span class="pill">이름 (확인 대상)</span><span class="pill">생년월일 (확인 대상)</span><span class="pill">이메일 주소 (확인 대상)</span><span class="pill">연락처 (확인 대상)</span><span class="pill danger">암호화된 비밀번호 (확인 대상)</span><span class="pill">결제 이력 (확인 대상)</span></div>
-        <p class="summary">온라인 게임 ‘칼온라인’ 등을 운영하는 (주)아이닉스소프트가 2026년 12월 16일 회사 홈페이지 서버에 외부의 비인가 접근 정황을 확인해 12월 18일 공식 홈페이지 안내문을 게시하고 12월 22일 확인 대상 항목 보완 및 회원 개별 이메일 안내를 진행했습니다. 회사는 접근 경로 차단 등 보안 조치를 완료하고 한국인터넷진흥원(KISA) 및 개인정보보호위원회 등 관계기관에 신고해 조사를 진행 중입니다. 현재까지 개인정보가 외부로 유출된 정황은 확인되지 않았으나, 조사 중인 시스템과 관련해 확인이 필요한 항목은 계정 ID, 이름, 생년월일, 이메일 주소, 연락처, 암호화된 비밀번호, 결제 이력 등입니다. 회사는 주민등록번호 등 고유식별정보를 수집하지 않으며, 결제는 외부 PG사를 통해 처리되어 신용카드 번호 등 결제 수단 정보는 보관하지 않는다고 밝혔습니다.</p>
+        <div class="summary"><p>온라인 게임 ‘칼온라인’ 등을 운영하는 (주)아이닉스소프트가 2026년 12월 16일 회사 홈페이지 서버에 외부의 비인가 접근 정황을 확인해 12월 18일 공식 홈페이지 안내문을 게시하고 12월 22일 확인 대상 항목 보완 및 회원 개별 이메일 안내를 진행했습니다.</p><p>회사는 접근 경로 차단 등 보안 조치를 완료하고 한국인터넷진흥원(KISA) 및 개인정보보호위원회 등 관계기관에 신고해 조사를 진행 중입니다.</p><p>현재까지 개인정보가 외부로 유출된 정황은 확인되지 않았으나, 조사 중인 시스템과 관련해 확인이 필요한 항목은 계정 ID, 이름, 생년월일, 이메일 주소, 연락처, 암호화된 비밀번호, 결제 이력 등입니다.</p><p>회사는 주민등록번호 등 고유식별정보를 수집하지 않으며, 결제는 외부 PG사를 통해 처리되어 신용카드 번호 등 결제 수단 정보는 보관하지 않는다고 밝혔습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://inixsoft.co.kr/kor/images/popup/261218_popup.png" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">아이닉스소프트 공식 보안 조치·유출 가능성 안내문 원문 바로가기 →</a>
           <a class="btn ghost" href="https://inixsoft.co.kr/kor/images/popup/261218_popup.png" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">아이닉스소프트 공식 공지 원문 기사 ↗</a>

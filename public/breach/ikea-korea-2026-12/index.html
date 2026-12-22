@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">2020.04~2023.12 상품 리뷰 작성 국내 고객 (규모 비공개)</div>
       <section class="card">
         <div class="pills"><span class="pill">이름(성 제외) 또는 별칭</span><span class="pill">이메일 주소</span><span class="pill">주문정보(order_id)</span></div>
-        <p class="summary">글로벌 가구·생활용품 기업 이케아(운영사 잉카그룹)의 상품 평점과 구매 후기(리뷰) 관리 업무를 맡은 외부 위탁업체 욧포(Yotpo)의 내부 시스템에 2026년 10월 9일부터 12월 7일까지 외부 제3자가 무단 접근해 고객 데이터를 다운로드한 사고로, 국내 고객도 피해 영향권에 포함된 사실이 12월 22일 확인되었습니다. 국내 유출 영향 대상은 2020년 4월부터 2023년 12월까지 이케아 제품 리뷰를 작성한 고객이며, 유출 항목은 평점·리뷰 작성 시 사용한 이름(성 제외) 또는 별칭, 이메일 주소, 리뷰 작성 상품의 주문정보(order_id) 등입니다. 이케아 자체 내부 시스템은 침해되지 않았으며 비밀번호·결제정보 유출 정황도 확인되지 않았고, 욧포는 12월 14일 무단 접근을 차단했습니다. 이케아 코리아는 개인정보 보호 기관 신고 및 피해 고객 대상 개별 안내문 발송을 진행했습니다.</p>
+        <div class="summary"><p>글로벌 가구·생활용품 기업 이케아(운영사 잉카그룹)의 상품 평점과 구매 후기(리뷰) 관리 업무를 맡은 외부 위탁업체 욧포(Yotpo)의 내부 시스템에 2026년 10월 9일부터 12월 7일까지 외부 제3자가 무단 접근해 고객 데이터를 다운로드한 사고로, 국내 고객도 피해 영향권에 포함된 사실이 12월 22일 확인되었습니다.</p><p>국내 유출 영향 대상은 2020년 4월부터 2023년 12월까지 이케아 제품 리뷰를 작성한 고객이며, 유출 항목은 평점·리뷰 작성 시 사용한 이름(성 제외) 또는 별칭, 이메일 주소, 리뷰 작성 상품의 주문정보(order_id) 등입니다.</p><p>이케아 자체 내부 시스템은 침해되지 않았으며 비밀번호·결제정보 유출 정황도 확인되지 않았고, 욧포는 12월 14일 무단 접근을 차단했습니다.</p><p>이케아 코리아는 개인정보 보호 기관 신고 및 피해 고객 대상 개별 안내문 발송을 진행했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">잉카그룹(이케아) 공식 보안 사고 입장문 (Yotpo) 바로가기 →</a>
           <a class="btn ghost" href="https://www.peoplewatch.co.kr/article/view/ppw202612220006" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">피플워치 원문 기사 ↗</a>

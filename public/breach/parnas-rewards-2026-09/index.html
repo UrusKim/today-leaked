@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">파르나스 리워즈 일부 회원 (전체 약 36만명 중 규모 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">멤버십 아이디</span><span class="pill">멤버십 번호</span><span class="pill">이름</span><span class="pill">성별</span><span class="pill">출생연도</span><span class="pill">휴대전화번호</span><span class="pill">이메일 주소</span><span class="pill">예약정보</span></div>
-        <p class="summary">파르나스호텔앤리조트의 통합 멤버십 &#x27;파르나스 리워즈&#x27;(전체 회원 약 36만명)에서 2026년 9월 24일부터 25일 사이 외부 제3자의 불법적인 비인가 접근이 발생해 일부 회원의 멤버십 아이디·번호, 이름, 성별, 출생연도, 휴대전화번호, 이메일 주소, 예약정보 등 8개 항목이 유출되었습니다. 파르나스호텔은 주민등록번호·결제정보·비밀번호는 유출 대상에 포함되지 않았다고 설명하며 9월 29일 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고하고 회원별 유출 항목 조회 및 예약 취소 수수료 면제 안내를 진행했습니다. 사고 직후 유출된 이름·예약번호·투숙일자를 악용해 왓츠앱(WhatsApp) 등으로 추가 결제를 요구하는 호텔 사칭 피싱이 기승을 부렸습니다.</p>
+        <div class="summary"><p>파르나스호텔앤리조트의 통합 멤버십 &#x27;파르나스 리워즈&#x27;(전체 회원 약 36만명)에서 2026년 9월 24일부터 25일 사이 외부 제3자의 불법적인 비인가 접근이 발생해 일부 회원의 멤버십 아이디·번호, 이름, 성별, 출생연도, 휴대전화번호, 이메일 주소, 예약정보 등 8개 항목이 유출되었습니다.</p><p>파르나스호텔은 주민등록번호·결제정보·비밀번호는 유출 대상에 포함되지 않았다고 설명하며 9월 29일 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고하고 회원별 유출 항목 조회 및 예약 취소 수수료 면제 안내를 진행했습니다.</p><p>사고 직후 유출된 이름·예약번호·투숙일자를 악용해 왓츠앱(WhatsApp) 등으로 추가 결제를 요구하는 호텔 사칭 피싱이 기승을 부렸습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://seoul.intercontinental.com/ko/about-us/notices/announcements" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">파르나스호텔 공식 공지사항 게시판 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=208688" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

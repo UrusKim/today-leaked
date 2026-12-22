@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">11/10~12/10 공식몰 주문 수령인 (규모 비공개)</div>
       <section class="card">
         <div class="pills"><span class="pill">수령인 이름</span><span class="pill">휴대전화번호(일부 안심번호)</span><span class="pill">배송지 주소(우편번호 포함)</span><span class="pill">주문내역(주문번호·상품명·금액·결제수단)</span><span class="pill danger">배송메시지(일부 공동현관 출입 비밀번호 포함)</span></div>
-        <p class="summary">저당 디저트 브랜드 라라스윗이 12월 10일 고객 문의 이메일에 답변하는 과정에서 11월 10일~12월 10일 공식몰 주문 수령인 정보가 담긴 파일 링크를 다른 고객에게 잘못 발송해 개인정보가 유출되었습니다. 배송지 주소와 함께 일부 배송메시지에 적힌 공동현관 출입 비밀번호까지 노출되었으며, 라라스윗은 링크 차단·KISA 신고 및 대상 고객 전원 적립금 1만 원 보상을 공지했습니다.</p>
+        <div class="summary"><p>저당 디저트 브랜드 라라스윗이 12월 10일 고객 문의 이메일에 답변하는 과정에서 11월 10일~12월 10일 공식몰 주문 수령인 정보가 담긴 파일 링크를 다른 고객에게 잘못 발송해 개인정보가 유출되었습니다.</p><p>배송지 주소와 함께 일부 배송메시지에 적힌 공동현관 출입 비밀번호까지 노출되었으며, 라라스윗은 링크 차단·KISA 신고 및 대상 고객 전원 적립금 1만 원 보상을 공지했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://lalasweet.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/716576/" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">라라스윗 공식 개인정보 유출 안내 및 보상 공지 원문 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=210217" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

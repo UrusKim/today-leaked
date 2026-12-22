@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">결제내역 252건 (바로녹색결제)</div>
       <section class="card">
         <div class="pills"><span class="pill danger">카드번호(가운데 8자리 마스킹)</span><span class="pill">결제금액·카드사명·승인일자</span><span class="pill">주문번호</span><span class="pill">사업자번호·사업자명(서울시)</span></div>
-        <p class="summary">서울시 유료도로 혼잡통행료·공영주차장 자동결제 서비스 &#x27;바로녹색결제&#x27;에서 결제대행사 티머니모빌리티 PG시스템 해킹 여파로 결제내역 252건이 유출되었습니다. 서울시 자체 시스템 유출과는 무관하며 카드번호는 가운데 8자리가 마스킹 처리되었고 복호화 키는 유출되지 않은 것으로 확인되었습니다. 대상 이용자에게는 휴대전화 문자로 개별 안내가 발송되었습니다.</p>
+        <div class="summary"><p>서울시 유료도로 혼잡통행료·공영주차장 자동결제 서비스 &#x27;바로녹색결제&#x27;에서 결제대행사 티머니모빌리티 PG시스템 해킹 여파로 결제내역 252건이 유출되었습니다.</p><p>서울시 자체 시스템 유출과는 무관하며 카드번호는 가운데 8자리가 마스킹 처리되었고 복호화 키는 유출되지 않은 것으로 확인되었습니다.</p><p>대상 이용자에게는 휴대전화 문자로 개별 안내가 발송되었습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://oksign.seoul.go.kr/pc/websquare/websquare.html?w2xPath=/pc/cm/bbsfro/square_notice_list.xml" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">바로녹색결제 공식 공지사항 게시판 (유출 안내) 바로가기 →</a>
           <a class="btn ghost" href="https://www.nbntv.co.kr/news/articleView.html?idxno=4029402" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">내외경제TV 원문 기사 ↗</a>

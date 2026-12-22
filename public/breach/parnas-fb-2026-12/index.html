@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">식음 예약 시스템 이용 일부 고객 (규모 비공개)</div>
       <section class="card">
         <div class="pills"><span class="pill">이름</span><span class="pill">전화번호</span><span class="pill">이메일</span><span class="pill">성별</span><span class="pill">식음료 업장 예약정보</span><span class="pill">인룸 다이닝 이용정보</span></div>
-        <p class="summary">파르나스호텔앤리조트(그랜드 인터컨티넨탈 서울 파르나스·웨스틴 서울 파르나스·파르나스 호텔 제주 등 운영)에서 2026년 12월 4일 외부 개발사 인수인계 과정에서 정리되지 않은 관리자 계정이 탈취돼 식음 예약 시스템에 비인가 접근이 발생하면서 일부 고객의 개인정보(이름·전화번호·이메일·성별·식음료 업장 예약정보·인룸 다이닝 이용정보, 고객별 상이)가 유출되었습니다. 파르나스호텔은 당일 접근 경로 차단, 비정상 계정 권한 회수 및 기존 인증정보 전면 폐기·재발급 조치 후 12월 7일 공식 공지와 개별 이메일·문자 안내, 전담 문의처(fbhelp@parnas.co.kr) 운영을 시작했습니다. 불과 석 달 전인 9월 통합 멤버십 &#x27;파르나스 리워즈&#x27; 유출에 이어 두 번째 사고로 확인되었습니다.</p>
+        <div class="summary"><p>파르나스호텔앤리조트(그랜드 인터컨티넨탈 서울 파르나스·웨스틴 서울 파르나스·파르나스 호텔 제주 등 운영)에서 2026년 12월 4일 외부 개발사 인수인계 과정에서 정리되지 않은 관리자 계정이 탈취돼 식음 예약 시스템에 비인가 접근이 발생하면서 일부 고객의 개인정보(이름·전화번호·이메일·성별·식음료 업장 예약정보·인룸 다이닝 이용정보, 고객별 상이)가 유출되었습니다.</p><p>파르나스호텔은 당일 접근 경로 차단, 비정상 계정 권한 회수 및 기존 인증정보 전면 폐기·재발급 조치 후 12월 7일 공식 공지와 개별 이메일·문자 안내, 전담 문의처(fbhelp@parnas.co.kr) 운영을 시작했습니다.</p><p>불과 석 달 전인 9월 통합 멤버십 &#x27;파르나스 리워즈&#x27; 유출에 이어 두 번째 사고로 확인되었습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://seoul.intercontinental.com/ko/about-us/notices/announcements/qoAzfJ4uRWOx_UVQSZzTCAAAAaJUtPZi" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">파르나스호텔앤리조트 공식 유출 안내 및 사과문 바로가기 →</a>
           <a class="btn ghost" href="https://www.newsis.com/view/NISX20261207_0003899348" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">뉴시스 원문 기사 ↗</a>

@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">7,901명 (고객 2,859명 · 임직원 및 협력사 5,042명)</div>
       <section class="card">
         <div class="pills"><span class="pill">성명</span><span class="pill danger">계좌번호(고객 일부)</span><span class="pill danger">계좌 종류(고객 일부)</span><span class="pill">고객관리번호(일부)</span><span class="pill">사번·부서명 등 내부 업무 정보(임직원·협력사)</span></div>
-        <p class="summary">NH투자증권에서 11월 28~30일 외부의 비정상적인 접근(해킹)이 발생해 12월 1일 임직원 및 협력사 직원 5,042명의 성명·사번·부서명 등 내부 업무 정보와 고객 60명의 성명·고객관리번호 유출이 1차 발표된 데 이어, 12월 4일 자체 정밀 보안 점검 과정에서 고객 2,859명의 이름·계좌번호·계좌 종류가 추가로 유출된 사실이 확인되어 총 피해 규모가 7,901명으로 확대되었습니다. 회사는 이상 징후 포착 즉시 해당 IP를 차단하고 금융당국에 수정 신고했으며, 출금·거래에 필요한 비밀번호 등 핵심 인증 정보는 유출되지 않아 단독 출금이나 임의 거래는 불가능하다고 설명했습니다.</p>
+        <div class="summary"><p>NH투자증권에서 11월 28~30일 외부의 비정상적인 접근(해킹)이 발생해 12월 1일 임직원 및 협력사 직원 5,042명의 성명·사번·부서명 등 내부 업무 정보와 고객 60명의 성명·고객관리번호 유출이 1차 발표된 데 이어, 12월 4일 자체 정밀 보안 점검 과정에서 고객 2,859명의 이름·계좌번호·계좌 종류가 추가로 유출된 사실이 확인되어 총 피해 규모가 7,901명으로 확대되었습니다.</p><p>회사는 이상 징후 포착 즉시 해당 IP를 차단하고 금융당국에 수정 신고했으며, 출금·거래에 필요한 비밀번호 등 핵심 인증 정보는 유출되지 않아 단독 출금이나 임의 거래는 불가능하다고 설명했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.nhsec.com/wooriwmBoard/boardList.action?wm_menu_code=72,78,523&amp;iPg=1&amp;iPageSize=10&amp;sType_Cd=0000000002&amp;sBoard_Id=1&amp;keyfield=whole&amp;research=" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">NH투자증권 공식 공지사항 게시판 바로가기 →</a>
           <a class="btn ghost" href="https://www.hankyung.com/article/202612040399Y" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">한국경제 원문 기사 ↗</a>

@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">11명 (외주 개발직원)</div>
       <section class="card">
         <div class="pills"><span class="pill">성명</span><span class="pill">전화번호</span><span class="pill">생년월일</span><span class="pill">이메일 주소</span></div>
-        <p class="summary">BNK부산은행 내부 직원용 모바일 영업지원시스템 등을 노린 AI 에이전트 기반 외부 웹서버 침해 시도가 2026년 10월 1일 오후 9시경 발생해, 후속 점검 과정(10월 2일 오전 4시 30분경)에서 세션 검증이 미흡했던 일부 웹페이지를 통해 외주 개발직원 11명의 성명·전화번호·생년월일·이메일 주소가 노출·유출된 정황이 확인되었습니다. 일반 금융 고객 정보 유출은 발생하지 않았으며, 부산은행은 해당 웹페이지의 외부 접속을 즉시 차단하고 금융당국과 개인정보보호위원회에 신고한 뒤 외부 공개용 웹페이지 전반에 대한 공격표면관리(ASM) 점검과 모니터링을 강화했습니다.</p>
+        <div class="summary"><p>BNK부산은행 내부 직원용 모바일 영업지원시스템 등을 노린 AI 에이전트 기반 외부 웹서버 침해 시도가 2026년 10월 1일 오후 9시경 발생해, 후속 점검 과정(10월 2일 오전 4시 30분경)에서 세션 검증이 미흡했던 일부 웹페이지를 통해 외주 개발직원 11명의 성명·전화번호·생년월일·이메일 주소가 노출·유출된 정황이 확인되었습니다.</p><p>일반 금융 고객 정보 유출은 발생하지 않았으며, 부산은행은 해당 웹페이지의 외부 접속을 즉시 차단하고 금융당국과 개인정보보호위원회에 신고한 뒤 외부 공개용 웹페이지 전반에 대한 공격표면관리(ASM) 점검과 모니터링을 강화했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.busanbank.co.kr/ib20/mnu/BHPBKI392002003" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">BNK부산은행 공식 공지사항 게시판 바로가기 →</a>
           <a class="btn ghost" href="https://www.nocutnews.co.kr/news/6586767" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">노컷뉴스 원문 기사 ↗</a>

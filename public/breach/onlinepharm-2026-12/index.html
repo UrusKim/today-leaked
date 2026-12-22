@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">약국·거래처 고객 (규모 조사 중 · 추가 유출 확인)</div>
       <section class="card">
         <div class="pills"><span class="pill">성명</span><span class="pill">휴대전화번호</span><span class="pill">이메일 주소 (세금계산서 발행용 포함)</span><span class="pill">생년월일·성별</span><span class="pill">사업장 주소·주소</span><span class="pill danger">계좌번호</span><span class="pill">회사명·직급 (명절선물·축하화분 발송 문서)</span></div>
-        <p class="summary">한미약품그룹 의약품 유통 계열사이자 약국 전용 온라인몰 HMP몰을 운영하는 온라인팜에서 2026년 12월 10일 오전 3시경 외부 비인가자가 비정상적인 시스템 호출로 무단 접근해 개인정보가 포함된 문서를 외부로 유출한 사실이 12월 11일 확인되었습니다. 12월 14일 공식 사과문을 통해 성명·휴대전화번호·세금계산서 발행용 이메일 주소·생년월일·성별·사업장 주소·계좌번호 등의 유출 가능성을 공지한 데 이어, 후속 조사 과정에서 명절선물·축하화분 발송용 문서(성명·주소·휴대전화번호·이메일·회사명·직급)의 추가 유출 대상자가 확인되어 12월 22일 피해 고객 대상 추가 통지가 진행되었습니다. 회사는 공격 IP 및 불법 로그인을 차단하고 관계기관에 신고했으며, 전용 상담센터(080-802-7777)와 이메일(onlinepharm.privacy@hanmi.co.kr)을 통해 피해 신고 및 상담을 접수하고 있습니다.</p>
+        <div class="summary"><p>한미약품그룹 의약품 유통 계열사이자 약국 전용 온라인몰 HMP몰을 운영하는 온라인팜에서 2026년 12월 10일 오전 3시경 외부 비인가자가 비정상적인 시스템 호출로 무단 접근해 개인정보가 포함된 문서를 외부로 유출한 사실이 12월 11일 확인되었습니다.</p><p>12월 14일 공식 사과문을 통해 성명·휴대전화번호·세금계산서 발행용 이메일 주소·생년월일·성별·사업장 주소·계좌번호 등의 유출 가능성을 공지한 데 이어, 후속 조사 과정에서 명절선물·축하화분 발송용 문서(성명·주소·휴대전화번호·이메일·회사명·직급)의 추가 유출 대상자가 확인되어 12월 22일 피해 고객 대상 추가 통지가 진행되었습니다.</p><p>회사는 공격 IP 및 불법 로그인을 차단하고 관계기관에 신고했으며, 전용 상담센터(080-802-7777)와 이메일(onlinepharm.privacy@hanmi.co.kr)을 통해 피해 신고 및 상담을 접수하고 있습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.online-pharm.co.kr/news/read6.html" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">온라인팜 공식 개인정보 유출 사과문 바로가기 →</a>
           <a class="btn ghost" href="https://www.hitnews.co.kr/news/articleView.html?idxno=81929" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">히트뉴스 원문 기사 ↗</a>

@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">약 500명 (산하 출연기관 9곳 임직원, 유출 가능성)</div>
       <section class="card">
         <div class="pills"><span class="pill">아이디(ID)</span><span class="pill">이메일 주소</span><span class="pill">전화번호</span><span class="pill">메신저·업무시스템 DB 정보(조회 정황)</span></div>
-        <p class="summary">전북특별자치도 산하 출연기관 9곳의 임직원 약 500명이 예산·회계·인사·전자문서·메신저 등에 공동 사용하는 카카오클라우드 기반 공통업무시스템(서버 20개·스토리지 4개)이 12월 18일 오후 8시 53분경 해킹 공격을 받았습니다. 외부 공격자가 메신저 서버에 비인가 접근해 서버 메모리와 데이터베이스(DB) 정보를 조회하고 일부 설정 파일을 변경한 정황이 확인돼 직원들의 아이디·이메일 주소·전화번호 등 개인정보 유출 가능성이 제기되었습니다. 전북도는 즉각 네트워크·시스템 분리 차단 및 관리자 비밀번호 변경 후 KISA·행안부·개인정보위에 신고하고 대응팀을 꾸려 정확한 유출 규모를 조사 중입니다.</p>
+        <div class="summary"><p>전북특별자치도 산하 출연기관 9곳의 임직원 약 500명이 예산·회계·인사·전자문서·메신저 등에 공동 사용하는 카카오클라우드 기반 공통업무시스템(서버 20개·스토리지 4개)이 12월 18일 오후 8시 53분경 해킹 공격을 받았습니다.</p><p>외부 공격자가 메신저 서버에 비인가 접근해 서버 메모리와 데이터베이스(DB) 정보를 조회하고 일부 설정 파일을 변경한 정황이 확인돼 직원들의 아이디·이메일 주소·전화번호 등 개인정보 유출 가능성이 제기되었습니다.</p><p>전북도는 즉각 네트워크·시스템 분리 차단 및 관리자 비밀번호 변경 후 KISA·행안부·개인정보위에 신고하고 대응팀을 꾸려 정확한 유출 규모를 조사 중입니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.jeonbuk.go.kr/board/list.jeonbuk?boardId=BBS_0000005&amp;menuCd=DOM_000000102001001000&amp;contentsSid=76&amp;cpath=" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">전북특별자치도 공식 공지사항 게시판 바로가기 →</a>
           <a class="btn ghost" href="https://www.seoul.co.kr/news/society/2026/12/21/20261221500192" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">서울신문 원문 기사 ↗</a>

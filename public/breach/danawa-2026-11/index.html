@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">다나와 일부 회원·협력사 (규모 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">성명</span><span class="pill">아이디(ID)</span><span class="pill">휴대전화번호</span><span class="pill">전화번호</span><span class="pill">주문·결제내역(유출 가능성 조사 중)</span><span class="pill">설치·이사 주소 및 상담내역(조사 중)</span><span class="pill danger">협력사 정산계좌·암호화 신분증 사본(조사 중)</span></div>
-        <p class="summary">커넥트웨이브가 운영하는 가격비교 플랫폼 다나와(Danawa)에서 2026년 11월 25일경 외부의 불법적인 접근으로 시스템 침해 사고가 발생해 26일 새벽부터 서비스가 전면 일시 중단되었고, 조사 과정에서 일부 회원의 성명·아이디·휴대전화번호·전화번호 유출이 확인되었습니다. 비밀번호와 카드 결제정보는 유출되지 않았으나, 결제 이용 고객의 주문내역·결제금액, 설치대행·이사 서비스 고객의 주소·상담내용, 협력사 정산계좌 및 암호화된 신분증 사본 파일 등의 유출 가능성에 대해서도 추가 조사가 진행되었습니다. 회사는 관계기관 신고, 시스템 격리 및 순차 복구와 함께 11월 28일 공식 사과 공지 및 피해 회원 개별 안내를 실시했습니다.</p>
+        <div class="summary"><p>커넥트웨이브가 운영하는 가격비교 플랫폼 다나와(Danawa)에서 2026년 11월 25일경 외부의 불법적인 접근으로 시스템 침해 사고가 발생해 26일 새벽부터 서비스가 전면 일시 중단되었고, 조사 과정에서 일부 회원의 성명·아이디·휴대전화번호·전화번호 유출이 확인되었습니다.</p><p>비밀번호와 카드 결제정보는 유출되지 않았으나, 결제 이용 고객의 주문내역·결제금액, 설치대행·이사 서비스 고객의 주소·상담내용, 협력사 정산계좌 및 암호화된 신분증 사본 파일 등의 유출 가능성에 대해서도 추가 조사가 진행되었습니다.</p><p>회사는 관계기관 신고, 시스템 격리 및 순차 복구와 함께 11월 28일 공식 사과 공지 및 피해 회원 개별 안내를 실시했습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://help.danawa.com/notice/detail/?listSeq=6086826" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">다나와 개인정보 유출 공식 사과·안내 공지 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=209832" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>

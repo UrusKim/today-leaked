@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <style>
       *{box-sizing:border-box;margin:0;padding:0}
-      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.6}
+      body{background:#0b0c0f;color:#f3f4f6;font-family:'Pretendard Variable','Pretendard',sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
       a{color:inherit;text-decoration:none}
       .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
       .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #1f2430;margin-bottom:22px;gap:12px}
@@ -50,7 +50,8 @@
       .pill{font-size:12px;padding:3px 9px;border-radius:5px;background:#1a1e29;border:1px solid #262c3b;color:#d1d5db}
       .pill.danger{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.38);color:#fca5a5;font-weight:700}
       .pill.penalty{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.38);color:#fcd34d;font-weight:700}
-      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px}
+      .summary{font-size:14.5px;color:#e5e7eb;margin-bottom:16px;line-height:1.78;letter-spacing:-0.01em;display:flex;flex-direction:column;gap:10px}
+      .summary p{margin:0}
       .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:800;padding:11px 16px;border-radius:9px;cursor:pointer;font-family:inherit}
       .btn.red{background:#ef4444;color:#fff;flex:1;min-width:200px;border:none}
@@ -79,7 +80,7 @@
       <div class="scale">직원·임명 및 상훈 대상자·기타 및 사업소득자 (유출 가능성 조사 중)</div>
       <section class="card">
         <div class="pills"><span class="pill">성명</span><span class="pill danger">생년월일·주민등록번호</span><span class="pill">연락처·주소</span><span class="pill">직원·임명 및 상훈 정보</span><span class="pill danger">은행명·계좌번호 (일부 기타·사업소득자)</span></div>
-        <p class="summary">세계태권도본부 국기원이 행정업무 처리를 위해 이용하던 외부 시스템(더존비즈온 ERP)의 백업서비스(APO) 서버에서 외부 비정상 접근을 통해 일부 암호화된 자료가 반출된 정황이 확인돼 2026년 10월 28일 통보받고, 10월 30일 공식 홈페이지에 &#x27;개인정보 유출 가능성 안내 및 사과의 말씀&#x27;을 공지했습니다. 백업자료에 포함되었을 수 있는 항목은 직원 정보, 각종 임명 및 상훈 정보, 기타·사업소득자 정보 중 성명·생년월일 또는 주민등록번호·연락처·주소와 일부 소득자의 은행명·계좌번호 등이며, 더존비즈온 측에 따르면 해당 자료는 암호화 보관되어 있었고 암호화 키 유출 정황은 발견되지 않았습니다. 국기원은 실제 반출 포함 여부와 범위를 확인 중이며 정보팀(02-567-1058, privacy@kukkiwon.or.kr)을 통해 피해 신고 및 구제 절차를 안내하고 있습니다.</p>
+        <div class="summary"><p>세계태권도본부 국기원이 행정업무 처리를 위해 이용하던 외부 시스템(더존비즈온 ERP)의 백업서비스(APO) 서버에서 외부 비정상 접근을 통해 일부 암호화된 자료가 반출된 정황이 확인돼 2026년 10월 28일 통보받고, 10월 30일 공식 홈페이지에 &#x27;개인정보 유출 가능성 안내 및 사과의 말씀&#x27;을 공지했습니다.</p><p>백업자료에 포함되었을 수 있는 항목은 직원 정보, 각종 임명 및 상훈 정보, 기타·사업소득자 정보 중 성명·생년월일 또는 주민등록번호·연락처·주소와 일부 소득자의 은행명·계좌번호 등이며, 더존비즈온 측에 따르면 해당 자료는 암호화 보관되어 있었고 암호화 키 유출 정황은 발견되지 않았습니다.</p><p>국기원은 실제 반출 포함 여부와 범위를 확인 중이며 정보팀(02-567-1058, privacy@kukkiwon.or.kr)을 통해 피해 신고 및 구제 절차를 안내하고 있습니다.</p></div>
         <div class="btns">
           <a class="btn red" href="https://www.kukkiwon.or.kr/base/board/read?boardManagementNo=2&amp;boardNo=4163&amp;menuLevel=2&amp;menuNo=18" target="_blank" rel="noopener noreferrer" data-track-ev="official:click,official:breach">국기원 공식 개인정보 유출 가능성 안내 및 사과문 바로가기 →</a>
           <a class="btn ghost" href="https://www.dailysecu.com/news/articleView.html?idxno=209269" target="_blank" rel="noopener noreferrer" data-track-ev="article:click,article:breach">데일리시큐 원문 기사 ↗</a>
