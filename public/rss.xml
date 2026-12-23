@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 23 Dec 2026 16:07:19 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 17:07:24 +0900</lastBuildDate>
+    <item>
+      <title>[외교부] 외교부 영사안전콜센터 (SNS 상담시스템) 개인정보 유출 (약 210명 (전·현직 상담관 등 외교부 인력 · 민원인 정보 미유출))</title>
+      <link>https://leakedtoday.com/breach/mofa-callcenter-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/mofa-callcenter-2026-12/</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>외교부 영사안전콜센터의 사회관계망서비스(SNS) 상담시스템이 외부 사이버 공격(해킹)을 받아 전·현직 상담관 등 외교부 인력 약 210명의 개인정보가 유출되었습니다. 외교부는 2026년 12월 20일 오후 영사안전콜센터 SNS 상담시스템에 대한 외부 침입 정황을 인지해 즉시 차단 조치했으며, 12월 21일 오후 임웅순 장관 주재 긴급대책회의를 열고 관계기관과 합동조사를 진행한 뒤 12월 23일 공식 보도자료를 통해 조사 결과를 발표했습니다. 합동조사 결과 유출된 정보는 전·현직 상담관 등 외교부 인력 약 210명의 성명, 아이디, 암호화된 비밀번호, 전화번호, 이메일 주소 등이며, 영사안전콜센터 상담시스템 내 상담기록과 일반 민원인의 개인정보는 별도 데이터베이스에 분리 관리돼 유출되지 않은 것으로 확인되었습니다. 외교부는 관련 법령에 따라 개인정보보호위원회 신고 및 당사자 개별 통지 조치를 진행할 예정이며, 보안 점검과 강화를 위해 SNS를 통한 영사안전콜센터 상담서비스를 잠정 중단했습니다(유선전화 02-3210-0404 및 영사안전콜센터 무료전화 앱 상담은 정상 운영). / 유출 항목: 성명, 아이디(ID), 암호화된 비밀번호, 전화번호, 이메일 주소 / 확인 방법: 외교부 공식 보도자료(mofa.go.kr) 및 대상자 개별 통지 안내 확인, 일반 영사 상담은 유선전화(02-3210-0404) 또는 영사안전콜센터 무료전화 앱 이용</description>
+    </item>
     <item>
       <title>[피처링] 피처링 (Featuring · 인플루언서 마케팅 플랫폼) 개인정보 유출 (내부 관리 시스템·피처링 솔루션 일부 이용자 및 도입 문의 담당자 (규모 비공개))</title>
       <link>https://leakedtoday.com/breach/featuring-2026-12/</link>
