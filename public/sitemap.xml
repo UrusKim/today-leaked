@@ -139,6 +139,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/ish-koces-2026-12/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/koces-2026-12/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
@@ -925,6 +931,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/omniconnect-mindgaze-2026-12/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/hyosungfms-2026-12/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -957,6 +969,12 @@
   <url>
     <loc>https://leakedtoday.com/breach/taxrobot-2026-12/</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/kontrs-2026-12/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1227,6 +1245,12 @@
   <url>
     <loc>https://leakedtoday.com/breach/nol-universe-2026-10/</loc>
     <lastmod>2026-10-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/kobay-2026-10/</loc>
+    <lastmod>2026-10-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
