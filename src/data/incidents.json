@@ -1,5 +1,48 @@
 [
   {
+    "id": "seibuprince-booking-2026-12",
+    "company": "세이부·프린스 호텔즈 월드와이드",
+    "service": "세이부·프린스 호텔즈 (위탁 숙박 예약 시스템)",
+    "occurredDate": "2026-12-05",
+    "announcedDate": "2026-12-23",
+    "incidentPeriod": "2026-12-05~12-11 불법 접근(미국시간) / 12-17 KISA·12-18 개보위 신고·공식 공지 / 12-23 국내 보도",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": 1800,
+    "affectedLabel": "약 1,800건 (예약 건수 기준 · 실제 고객 인원수 집계 중)",
+    "leakedItems": [
+      "성명",
+      "전화번호",
+      "이메일 주소",
+      "주소",
+      "숙박 예약 정보 (예약 번호·숙박 시설명·숙박일)",
+      "예약 시 등록된 여권번호 등",
+      "신용카드 명의·유효기간",
+      "일부 마스킹 처리된 신용카드 번호"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "위탁업체 숙박 예약 관리 시스템의 예약 정보 조회 기능에 대한 제3자 불법 접근",
+    "summary": "일본 대표 호텔 체인 세이부·프린스 호텔즈 월드와이드(Seibu Prince Hotels Worldwide)가 숙박 예약 관리에 이용하는 위탁업체 시스템에 제3자가 불법 접근해 고객 개인정보 유출 가능성이 확인되었습니다. 사고는 미국 현지시간 기준 2026년 12월 5일부터 11일까지 예약 정보 조회 기능을 노려 발생했으며, 위탁업체는 보안 취약점을 수정하고 공격 IP를 차단했습니다. 사측은 일본 개인정보보호위원회 보고에 이어 12월 17일 한국인터넷진흥원(KISA), 12월 18일 대한민국 개인정보보호위원회에 침해·유출 신고를 진행하고 같은 날 공식 한국어 안내문을 게시했으며, 12월 23일 국내 언론 보도로 알려졌습니다. 유출 가능성이 있는 예약은 약 1,800건(실제 고객 인원수 집계 중)이며 성명, 전화번호, 이메일 주소, 주소, 숙박 예약 정보(예약 번호·숙박 시설명·숙박일), 예약 시 등록된 여권번호 등, 신용카드 명의·유효기간, 일부 마스킹 처리된 신용카드 번호가 포함될 수 있습니다(마스킹되지 않은 신용카드 번호 유출은 미확인). 사측은 대상 고객에게 순차적으로 개별 안내를 진행 중이며 전용 문의 양식과 고객 창구(+81-3-5928-1111)를 운영하고 있습니다.",
+    "officialCheckUrl": "https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/20261218_ko.pdf",
+    "officialCheckLabel": "세이부·프린스 호텔즈 공식 한국어 유출 안내 공지 (PDF)",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "세이부·프린스 호텔즈 공식 한국어 공지문(20261218_ko.pdf) 및 대상 고객 개별 이메일 안내 확인, 전용 문의 양식(seibuprince-sphr.spiral-site.com/inquiryform_en) 또는 고객 창구(+81-3-5928-1111) 문의",
+    "hotline": "+81-3-5928-1111",
+    "articleTitle": "세이부·프린스 호텔즈 위탁 예약 시스템 침해···1,800건 유출 가능성",
+    "articleSource": "글로벌E",
+    "articleUrl": "https://www.globale.co.kr/news/articleView.html?idxno=42444",
+    "actionTips": [
+      "유출 가능성이 있는 실제 예약 번호·숙박 시설·숙박일 정보를 제시하며 세이부·프린스 호텔즈나 예약 사이트를 사칭해 추가 결제나 카드 정보 입력을 요구하는 피싱 이메일·문자·전화에 각별히 주의하세요.",
+      "예약 시 여권번호를 입력한 경우 여권 부정 이용 의심 정황이 없는지 점검하고, 의심 시 여권 발급기관·KISA 개인정보침해신고센터(118)·개인정보 분쟁조정위원회(1833-6972)에 상담하세요."
+    ]
+  },
+  {
     "id": "koces-2026-12",
     "company": "한국신용카드결제",
     "service": "한국신용카드결제 (KOCES · 서울백병원 가맹점 업무 서비스)",
@@ -4466,6 +4509,49 @@
     "articleTitle": "웅진씽크빅, 개인정보 추가유출 확인…이번엔 회원이름·학년 등",
     "articleSource": "연합뉴스",
     "articleUrl": "https://www.yna.co.kr/view/AKR20261209155800030"
+  },
+  {
+    "id": "seibuprince-club-2026-12",
+    "company": "세이부 홀딩스 · 세이부·프린스 호텔즈 월드와이드",
+    "service": "SEIBU PRINCE CLUB · Seibu Prince Global Rewards",
+    "occurredDate": "2026-11-19",
+    "announcedDate": "2026-12-08",
+    "incidentPeriod": "2026-11-19~12-01 반복 불법 조회 / 12-04 이상 감지·차단 / 12-07 KISA·12-08 개보위 신고·공식 한국어 공지",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": 2860000,
+    "affectedLabel": "약 286만 명 (탈퇴 회원·해외 회원 포함)",
+    "leakedItems": [
+      "SEIBU PRINCE CLUB 고객 번호 (가족 고객 번호 포함)",
+      "성명",
+      "생년월일",
+      "성별·배우자 유무",
+      "주소",
+      "전화번호",
+      "이메일 주소",
+      "포인트 수 (호텔&레저 포인트 포함)",
+      "PASMO 번호·국화회 정보",
+      "앱 결제 연동 신용카드 매수"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "Seibu Prince Global Rewards 앱 회보지 표시용 회원정보 조회 시스템에 대한 외부 제3자 반복 불법 접속",
+    "summary": "일본 세이부 홀딩스와 세이부·프린스 호텔즈 월드와이드가 운영하는 멤버십 서비스 'SEIBU PRINCE CLUB(Seibu Prince Global Rewards)' 앱의 회보지 표시 연동 시스템에 제3자가 외부에서 반복 불법 접근해 약 286만 명(탈퇴 회원 및 한국 등 해외 회원 포함)의 회원 정보가 유출되었을 가능성이 확인되었습니다. 불법 조회는 2026년 11월 19일부터 12월 1일까지 이어졌으며, 사측은 12월 4일 마이페이지 '흥미·관심사' 이상 접속과 앱 회보지 불법 접근을 감지해 관련 조회 기능을 중지하고 접속 경로를 차단했습니다. 양사는 12월 7일 한국인터넷진흥원(KISA), 12월 8일 대한민국 개인정보보호위원회에 침해·유출 사실을 신고하고 같은 날 공식 한국어 안내문을 게시했습니다. 유출 가능 항목은 고객 번호(가족 고객 번호 포함), 성명, 생년월일, 성별, 배우자 유무, 주소, 전화번호, 이메일 주소, 포인트 잔액, PASMO 번호, 국화회(菊華会) 정보, 앱 결제 연동 신용카드 매수 등이며 로그인 비밀번호와 신용카드 번호는 포함되지 않았습니다.",
+    "officialCheckUrl": "https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/20261208_ko.pdf",
+    "officialCheckLabel": "SEIBU PRINCE CLUB 공식 한국어 유출 안내 공지 (PDF)",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "SEIBU PRINCE CLUB 공식 한국어 공지문(20261208_ko.pdf) 및 대상 회원 개별 이메일 안내 확인, SEIBU PRINCE CLUB Desk(+81-3-5952-2350) 문의",
+    "hotline": "+81-3-5952-2350",
+    "articleTitle": "SEIBU PRINCE CLUB 회원 정보에 대한 불법 접속 관련 안내 및 사과",
+    "articleSource": "세이부 홀딩스 · 세이부·프린스 호텔즈 공식 공지",
+    "articleUrl": "https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/20261208_ko.pdf",
+    "actionTips": [
+      "세이부 그룹이나 프린스 호텔을 사칭해 개인정보 입력이나 결제를 요구하는 피싱 이메일·SMS·전화에 응하지 말고, 의심 연락에 포함된 링크나 첨부파일을 열지 마세요.",
+      "Seibu Prince Global Rewards 계정의 등록 정보나 포인트 이용 내역에 본인이 모르는 변경 사항이 있는지 확인하고, 이상 시 SEIBU PRINCE CLUB Desk(+81-3-5952-2350) 또는 KISA(118)에 문의하세요."
+    ]
   },
   {
     "id": "ksd-2026-12",
