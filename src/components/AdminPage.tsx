@@ -50,6 +50,8 @@ const SOURCE_LABELS: Record<string, string> = {
   'app:webview_android': '기타 인앱 브라우저 (Android)',
   'app:webview_ios': '기타 인앱 브라우저 (iOS)',
   'utm:share:copy': '링크 복사 공유',
+  'utm:instagram:promo': '인스타그램 홍보',
+  'utm:instagram:promoll8': '인스타그램 홍보 (ll8)',
   'utm:iamhungry:banner': '아임헝그리 헤더 배너',
   'utm:iamhungry': '아임헝그리 (UTM)',
   'utm:chatgpt_com': 'ChatGPT',
