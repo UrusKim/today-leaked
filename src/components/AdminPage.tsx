@@ -24,6 +24,9 @@ interface BoardReply {
   nickname: string;
   text: string;
   createdAt: number;
+  deleted?: boolean;
+  deletedAt?: number;
+  deletedBy?: 'author' | 'admin';
 }
 
 interface BoardPost {
@@ -32,6 +35,9 @@ interface BoardPost {
   text: string;
   createdAt: number;
   likes: number;
+  deleted?: boolean;
+  deletedAt?: number;
+  deletedBy?: 'author' | 'admin';
   replies: BoardReply[];
 }
 
@@ -133,8 +139,11 @@ const SOURCE_LABELS: Record<string, string> = {
   'ref:www_linkedin_com': '링크드인',
   'ref:lnkd_in': '링크드인',
   'ref:chatgpt_com': 'ChatGPT',
+  'ref:gemini_google_com': 'Google Gemini',
   'ref:perplexity_ai': 'Perplexity',
   'ref:www_perplexity_ai': 'Perplexity',
+  'ref:l_instagram_com': '인스타그램',
+  'ref:app_raindrop_io': 'Raindrop 북마크',
   'ref:www_youtube_com': '유튜브',
   'ref:m_youtube_com': '유튜브 모바일',
   'ref:www_reddit_com': '레딧',
@@ -312,6 +321,9 @@ export default function AdminPage() {
                     nickname: r.nickname || '익명',
                     text: r.text || '',
                     createdAt: typeof r.createdAt === 'number' ? r.createdAt : 0,
+                    deleted: Boolean(r.deleted),
+                    deletedAt: typeof r.deletedAt === 'number' ? r.deletedAt : undefined,
+                    deletedBy: r.deletedBy === 'author' || r.deletedBy === 'admin' ? r.deletedBy : undefined,
                   };
                 })
                 .sort((a, b) => a.createdAt - b.createdAt);
@@ -321,6 +333,9 @@ export default function AdminPage() {
                 text: row.text || '',
                 createdAt: typeof row.createdAt === 'number' ? row.createdAt : 0,
                 likes: typeof row.likes === 'number' ? row.likes : 0,
+                deleted: Boolean(row.deleted),
+                deletedAt: typeof row.deletedAt === 'number' ? row.deletedAt : undefined,
+                deletedBy: row.deletedBy === 'author' || row.deletedBy === 'admin' ? row.deletedBy : undefined,
                 replies,
               };
             })
@@ -382,35 +397,80 @@ export default function AdminPage() {
     setAuthed(false);
   };
 
-  const handleDeletePost = async (postId: string) => {
-    if (!window.confirm('이 유출 제보 글(댓글 포함)을 삭제하시겠습니까?')) return;
-    setDeletingPostId(postId);
+  const handleToggleHidePost = async (post: BoardPost) => {
+    const nextDeleted = !post.deleted;
+    const msg = nextDeleted
+      ? '이 유출 제보 글을 비노출(소프트 삭제) 처리하시겠습니까? (관리자 화면에는 원문이 보존됩니다)'
+      : '이 비노출 제보 글을 다시 공개 복구하시겠습니까?';
+    if (!window.confirm(msg)) return;
+    setDeletingPostId(post.id);
     try {
-      const res = await fetch(`${RTDB_BASE}/board/posts/${encodeURIComponent(postId)}.json`, {
-        method: 'DELETE',
+      const now = Date.now();
+      const body = nextDeleted
+        ? { deleted: true, deletedAt: now, deletedBy: 'admin' }
+        : { deleted: false, deletedAt: null, deletedBy: null };
+      const res = await fetch(`${RTDB_BASE}/board/posts/${encodeURIComponent(post.id)}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
       });
       if (res.ok) {
-        setPosts((prev) => prev.filter((p) => p.id !== postId));
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.id === post.id
+              ? {
+                  ...p,
+                  deleted: nextDeleted,
+                  deletedAt: nextDeleted ? now : undefined,
+                  deletedBy: nextDeleted ? 'admin' : undefined,
+                }
+              : p
+          )
+        );
       }
     } finally {
       setDeletingPostId(null);
     }
   };
 
-  const handleDeleteReply = async (postId: string, replyId: string) => {
-    if (!window.confirm('이 댓글을 삭제하시겠습니까?')) return;
-    const key = `${postId}/${replyId}`;
+  const handleToggleHideReply = async (postId: string, reply: BoardReply) => {
+    const nextDeleted = !reply.deleted;
+    const msg = nextDeleted
+      ? '이 댓글을 비노출(소프트 삭제) 처리하시겠습니까? (원문은 보존됩니다)'
+      : '이 비노출 댓글을 다시 공개 복구하시겠습니까?';
+    if (!window.confirm(msg)) return;
+    const key = `${postId}/${reply.id}`;
     setDeletingPostId(key);
     try {
+      const now = Date.now();
+      const body = nextDeleted
+        ? { deleted: true, deletedAt: now, deletedBy: 'admin' }
+        : { deleted: false, deletedAt: null, deletedBy: null };
       const res = await fetch(
-        `${RTDB_BASE}/board/posts/${encodeURIComponent(postId)}/replies/${encodeURIComponent(replyId)}.json`,
-        { method: 'DELETE' }
+        `${RTDB_BASE}/board/posts/${encodeURIComponent(postId)}/replies/${encodeURIComponent(reply.id)}.json`,
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        }
       );
       if (res.ok) {
         setPosts((prev) =>
           prev.map((p) =>
             p.id === postId
-              ? { ...p, replies: p.replies.filter((r) => r.id !== replyId) }
+              ? {
+                  ...p,
+                  replies: p.replies.map((r) =>
+                    r.id === reply.id
+                      ? {
+                          ...r,
+                          deleted: nextDeleted,
+                          deletedAt: nextDeleted ? now : undefined,
+                          deletedBy: nextDeleted ? 'admin' : undefined,
+                        }
+                      : r
+                  ),
+                }
               : p
           )
         );
@@ -608,7 +668,9 @@ export default function AdminPage() {
               <small>건</small>
             </div>
             <div className="adm-kpi-s">
-              유출 제보 {posts.length}건 · 댓글 {posts.reduce((s, p) => s + p.replies.length, 0)}개
+              노출 {posts.filter((p) => !p.deleted).length}건
+              {posts.some((p) => p.deleted) && ` (비노출 ${posts.filter((p) => p.deleted).length})`}
+              {' · '}댓글 {posts.reduce((s, p) => s + p.replies.filter((r) => !r.deleted).length, 0)}개
             </div>
           </div>
         </section>
@@ -835,21 +897,22 @@ export default function AdminPage() {
           </div>
         </section>
 
-        {/* Board Moderation */}
+        {/* Board Moderation (Soft-delete / Restore only) */}
         <section className="adm-panel">
           <div className="adm-panel-head">
             <h2>
-              유출 제보 글·댓글 관리 ({posts.length}건 · 댓글{' '}
+              유출 제보 글·댓글 관리 (노출 {posts.filter((p) => !p.deleted).length}건 · 비노출{' '}
+              {posts.filter((p) => p.deleted).length}건 · 댓글{' '}
               {posts.reduce((s, p) => s + p.replies.length, 0)})
             </h2>
-            <span>스팸·부적절 글 및 댓글 즉시 삭제 가능</span>
+            <span>모든 글·댓글은 영구 삭제되지 않고 비노출(소프트 삭제) 보존됩니다</span>
           </div>
           {posts.length === 0 ? (
             <div className="adm-empty">등록된 유출 제보가 없습니다.</div>
           ) : (
             <div className="adm-board-list">
               {posts.map((p) => (
-                <div key={p.id} className="adm-board-item">
+                <div key={p.id} className={`adm-board-item ${p.deleted ? 'is-deleted' : ''}`}>
                   <div className="adm-board-row">
                     <div className="adm-board-main">
                       <div className="adm-board-meta">
@@ -857,38 +920,53 @@ export default function AdminPage() {
                         <span className="mono">{formatKstTime(p.createdAt)}</span>
                         <span>♥ {p.likes}</span>
                         <span>댓글 {p.replies.length}</span>
+                        {p.deleted && (
+                          <span className="adm-hidden-badge">
+                            비노출 ({p.deletedBy === 'author' ? '작성자 삭제' : '관리자 숨김'}
+                            {p.deletedAt ? ` · ${formatKstTime(p.deletedAt)}` : ''})
+                          </span>
+                        )}
                       </div>
                       <p>{p.text}</p>
                     </div>
                     <button
                       type="button"
-                      className="adm-del-btn"
+                      className={p.deleted ? 'adm-restore-btn' : 'adm-del-btn'}
                       disabled={deletingPostId === p.id}
-                      onClick={() => handleDeletePost(p.id)}
+                      onClick={() => handleToggleHidePost(p)}
                     >
-                      <Icon name="trash3" size={13} />
-                      삭제
+                      <Icon name={p.deleted ? 'arrow-counterclockwise' : 'eye-slash'} size={13} />
+                      {p.deleted ? '복구' : '비노출'}
                     </button>
                   </div>
                   {p.replies.length > 0 && (
                     <div className="adm-board-replies">
                       {p.replies.map((r) => (
-                        <div key={r.id} className="adm-board-reply-row">
+                        <div
+                          key={r.id}
+                          className={`adm-board-reply-row ${r.deleted ? 'is-deleted' : ''}`}
+                        >
                           <div className="adm-board-main">
                             <div className="adm-board-meta">
                               <Icon name="arrow-return-right" size={11} />
                               <strong>{r.nickname}</strong>
                               <span className="mono">{formatKstTime(r.createdAt)}</span>
+                              {r.deleted && (
+                                <span className="adm-hidden-badge">
+                                  비노출 ({r.deletedBy === 'author' ? '작성자 삭제' : '관리자 숨김'}
+                                  {r.deletedAt ? ` · ${formatKstTime(r.deletedAt)}` : ''})
+                                </span>
+                              )}
                             </div>
                             <p>{r.text}</p>
                           </div>
                           <button
                             type="button"
-                            className="adm-del-btn is-sm"
+                            className={`${r.deleted ? 'adm-restore-btn' : 'adm-del-btn'} is-sm`}
                             disabled={deletingPostId === `${p.id}/${r.id}`}
-                            onClick={() => handleDeleteReply(p.id, r.id)}
+                            onClick={() => handleToggleHideReply(p.id, r)}
                           >
-                            삭제
+                            {r.deleted ? '복구' : '비노출'}
                           </button>
                         </div>
                       ))}

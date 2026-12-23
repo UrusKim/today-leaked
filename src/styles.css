@@ -3222,6 +3222,57 @@ button {
   overflow: hidden;
 }
 
+.adm-board-item.is-deleted {
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(25, 29, 39, 0.55);
+}
+
+.adm-board-item.is-deleted > .adm-board-row .adm-board-main p,
+.adm-board-reply-row.is-deleted .adm-board-main p {
+  color: var(--muted);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+.adm-hidden-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fcd34d;
+}
+
+.adm-restore-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 7px;
+}
+
+.adm-restore-btn:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.adm-restore-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.adm-restore-btn.is-sm {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
 .adm-board-row {
   display: flex;
   align-items: flex-start;

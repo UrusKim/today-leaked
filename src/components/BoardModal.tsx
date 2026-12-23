@@ -114,13 +114,15 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         return;
       }
       const list: BoardPost[] = Object.entries(data)
-        .filter(([, v]) => v && typeof v === 'object')
+        .filter(([, v]) => v && typeof v === 'object' && !(v as { deleted?: boolean }).deleted)
         .map(([id, v]) => {
-          const row = v as Partial<BoardPost> & { replies?: Record<string, Partial<BoardReply>> };
-          const rawReplies: Record<string, Partial<BoardReply>> =
+          const row = v as Partial<BoardPost> & {
+            replies?: Record<string, Partial<BoardReply> & { deleted?: boolean }>;
+          };
+          const rawReplies: Record<string, Partial<BoardReply> & { deleted?: boolean }> =
             row.replies && typeof row.replies === 'object' ? row.replies : {};
           const replies: BoardReply[] = Object.entries(rawReplies)
-            .filter(([, rv]) => rv && typeof rv === 'object')
+            .filter(([, rv]) => rv && typeof rv === 'object' && !rv.deleted)
             .map(([rid, rv]) => {
               const r = rv as Partial<BoardReply>;
               return {
@@ -276,7 +278,13 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     if (!window.confirm('작성한 제보를 삭제하시겠습니까?')) return;
     try {
       const res = await fetch(`${BOARD_BASE}/${encodeURIComponent(post.id)}.json`, {
-        method: 'DELETE',
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deleted: true,
+          deletedAt: Date.now(),
+          deletedBy: 'author',
+        }),
       });
       if (!res.ok) throw new Error('delete failed');
       const nextTokens = { ...myTokens };
@@ -298,7 +306,15 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     try {
       const res = await fetch(
         `${BOARD_BASE}/${encodeURIComponent(postId)}/replies/${encodeURIComponent(reply.id)}.json`,
-        { method: 'DELETE' }
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            deleted: true,
+            deletedAt: Date.now(),
+            deletedBy: 'author',
+          }),
+        }
       );
       if (!res.ok) throw new Error('delete reply failed');
       const nextTokens = { ...myTokens };
