@@ -1,5 +1,82 @@
 [
   {
+    "id": "jwu-2026-12",
+    "company": "중원대학교",
+    "service": "중원대학교 학사 DB 및 통합정보시스템",
+    "occurredDate": "2026-12-22",
+    "announcedDate": "2026-12-24",
+    "incidentPeriod": "2026-12-22 10:37 외부 서버 개인정보 조회 기록 인지 / 12-24 공식 사과문 공지",
+    "category": "교육·대학",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "학사 DB 등록 구성원 일부 (규모 조사 중)",
+    "leakedItems": [
+      "이름",
+      "주민등록번호",
+      "휴대전화번호·일반전화번호",
+      "이메일·주소",
+      "계좌번호",
+      "보호자 정보(이름·관계·전화번호)",
+      "사진·아이디·비밀번호"
+    ],
+    "riskTags": [
+      "주민번호",
+      "계정·비밀번호",
+      "결제·계좌"
+    ],
+    "cause": "학사 DB 접근 기록 점검 중 외부 서버에서 개인정보를 조회한 비정상 접근 기록 인지",
+    "summary": "중원대학교가 2026년 12월 22일 오전 10시 37분경 학사 데이터베이스(DB) 접근 기록을 확인하는 과정에서 외부 서버에서 개인정보를 조회한 기록을 인지해 12월 24일 공식 홈페이지에 개인정보 유출 추정 안내 및 사과문을 게시했습니다. 유출 가능성이 있는 항목에는 이름, 주민등록번호, 휴대전화번호, 일반전화번호, 이메일, 주소, 계좌번호, 보호자 정보(이름·관계·전화번호), 사진, 아이디, 비밀번호 등이 포함되었습니다. 학교 측은 공격자 IP 및 관련 시스템 통신을 차단하는 긴급 보안조치를 시행하고 교육부 및 개인정보보호위원회 등 관계 기관에 신고했습니다.",
+    "officialCheckUrl": "https://www.jwu.ac.kr/boards/notice/25748",
+    "officialCheckLabel": "중원대학교 개인정보 유출 추정 안내 및 사과문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "중원대학교 공식 홈페이지 공지사항 원문 확인 및 기획처 전산팀(043-830-8215, privacy@jwu.ac.kr) 문의",
+    "hotline": "043-830-8215",
+    "articleTitle": "개인정보 유출 추정 안내 및 사과문",
+    "articleSource": "중원대학교",
+    "articleUrl": "https://www.jwu.ac.kr/boards/notice/25748",
+    "actionTips": [
+      "중원대학교 통합정보시스템 및 포털 비밀번호를 즉시 변경하고, 동일한 비밀번호를 사용하는 다른 사이트도 함께 변경하세요.",
+      "주민등록번호와 계좌번호 유출 가능성이 있으므로 명의도용방지서비스(msafer.or.kr)를 통해 본인 명의 휴대전화 개통 여부를 확인하세요."
+    ]
+  },
+  {
+    "id": "woongjin-2026-12",
+    "company": "㈜웅진",
+    "service": "㈜웅진 사내 시스템 (전·현직 임직원)",
+    "occurredDate": "2026-12-10",
+    "announcedDate": "2026-12-23",
+    "incidentPeriod": "2026-12-10경 외부 불법 접근 추정 / 12-23 공식 공지",
+    "category": "IT·플랫폼",
+    "severity": "medium",
+    "tier": "general",
+    "affectedCount": null,
+    "affectedLabel": "전·현직 임직원 일부 (규모 비공개)",
+    "leakedItems": [
+      "성명",
+      "사번",
+      "회사 이메일 주소(일부 대상자)"
+    ],
+    "riskTags": [
+      "이메일·연락처"
+    ],
+    "cause": "외부의 불법 접근으로 인한 사내 임직원 개인정보 유출",
+    "summary": "웅진그룹의 사업지주사인 ㈜웅진에서 2026년 12월 10일경 외부의 불법 접근으로 전·현직 임직원의 개인정보가 유출된 사실이 확인되었습니다. 유출된 항목은 성명과 사번, 일부 대상자의 회사 이메일 주소입니다. ㈜웅진은 사고 인지 직후 서버 격리 및 외부 접속 경로·의심 IP 차단 조치를 시행하고 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고했습니다. 또한 전담 콜센터(02-2119-1794)와 이메일(privacy@woongjin.co.kr)을 통해 피해 접수를 받고 있습니다.",
+    "officialCheckUrl": "https://www.woongjin.com/customer/media/notice/ko/631",
+    "officialCheckLabel": "㈜웅진 개인정보 유출 관련 공식 안내문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "㈜웅진 공식 홈페이지 공지사항 확인 및 전담 콜센터(02-2119-1794, privacy@woongjin.co.kr) 문의",
+    "hotline": "02-2119-1794",
+    "articleTitle": "웅진그룹, 계열사 이어 지주사까지 뚫려···임직원 성명·사번 유출",
+    "articleSource": "내외경제TV",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4029727",
+    "actionTips": [
+      "전·현직 임직원은 성명이나 사번 등을 언급하며 접근하는 의심스러운 전화, 문자, 이메일(스피어피싱·보이스피싱)에 각별히 주의하세요."
+    ]
+  },
+  {
     "id": "snuh-kpn-2026-12",
     "company": "서울대학교병원",
     "service": "서울대학교병원 (한국결제네트웍스 SmartRPA 연계)",
