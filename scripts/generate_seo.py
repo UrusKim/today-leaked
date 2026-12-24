@@ -300,6 +300,7 @@ def render_shell(
         <span>오늘도 털렸어? · Made by 407 Lab · 개인정보 입력·수집 0%</span>
         <span>
           <a href="/check/" style="color:#9aa3b8;margin-right:10px">유출 조회 가이드</a>
+          <a href="/story/" style="color:#9aa3b8;margin-right:10px">메이킹 스토리</a>
           <a href="/about/" style="color:#9aa3b8;margin-right:10px">서비스 소개</a>
           <a href="/privacy/" style="color:#9aa3b8;margin-right:10px">개인정보처리방침</a>
           <a href="mailto:407figma@gmail.com" style="color:#d1d5db;margin-right:10px">407figma@gmail.com</a>
@@ -1004,6 +1005,12 @@ def main() -> None:
         "  </url>",
         *cat_sitemap_entries,
         *month_sitemap_entries,
+        "  <url>\n"
+        f"    <loc>{SITE_URL}/story/</loc>\n"
+        f"    <lastmod>{latest_date}</lastmod>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>0.7</priority>\n"
+        "  </url>",
         "  <url>\n"
         f"    <loc>{SITE_URL}/about/</loc>\n"
         f"    <lastmod>{latest_date}</lastmod>\n"
