@@ -50,9 +50,8 @@
   --hero-open-bg: rgba(17, 21, 29, 0.52);
 
   --ticker-bg: #11151d;
-  --ticker-label-bg: rgba(207, 53, 56, 0.18);
-  --ticker-label-border: rgba(224, 79, 82, 0.32);
-  --ticker-label-ink: #f6a6a6;
+  --ticker-label-bg: var(--red);
+  --ticker-label-ink: var(--on-accent);
 
   --chart-bar: #3d4a63;
   --chart-warm: #c96063;
@@ -121,9 +120,8 @@
   --hero-open-bg: #f5f4ef;
 
   --ticker-bg: #ece9e2;
-  --ticker-label-bg: rgba(180, 35, 44, 0.11);
-  --ticker-label-border: rgba(180, 35, 44, 0.26);
-  --ticker-label-ink: #961b23;
+  --ticker-label-bg: var(--red);
+  --ticker-label-ink: var(--on-accent);
 
   --chart-bar: #8d9fb3;
   --chart-warm: #c2656b;
@@ -198,33 +196,38 @@ button {
 .ticker-bar {
   background: var(--ticker-bg);
   border-bottom: 1px solid var(--border-subtle);
-  height: 34px;
+  height: 36px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .ticker-label {
   flex-shrink: 0;
   height: 100%;
-  padding: 0 12px;
+  padding: 0 14px;
   background: var(--ticker-label-bg);
-  border-right: 1px solid var(--ticker-label-border);
   color: var(--ticker-label-ink);
   font-weight: 800;
-  font-size: 11.5px;
+  font-size: 12.5px;
   letter-spacing: 0.03em;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .ticker-pulse {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--red-soft);
+  background: var(--ticker-label-ink);
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
 .ticker-track-wrap {
@@ -237,14 +240,8 @@ button {
   display: flex;
   width: max-content;
   gap: 28px;
-  padding-left: 16px;
+  padding-left: 18px;
   animation: ticker-scroll 52s linear infinite;
-}
-
-.ticker-bar:hover .ticker-track,
-.ticker-bar:focus-within .ticker-track,
-.ticker-bar.is-paused .ticker-track {
-  animation-play-state: paused;
 }
 
 @keyframes ticker-scroll {
@@ -258,46 +255,17 @@ button {
   gap: 7px;
   white-space: nowrap;
   color: var(--muted);
-  transition: color 0.15s;
-}
-
-.ticker-item:hover {
-  color: var(--ink-strong);
-}
-
-.ticker-item:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .ticker-date {
   color: var(--red-soft);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .ticker-item strong {
   color: var(--ink-strong);
   font-weight: 700;
-}
-
-.ticker-pause-btn {
-  flex-shrink: 0;
-  height: 100%;
-  width: 34px;
-  border: none;
-  border-left: 1px solid var(--border-subtle);
-  background: transparent;
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s, background 0.15s;
-}
-
-.ticker-pause-btn:hover {
-  color: var(--ink-strong);
-  background: var(--surface);
 }
 
 /* ==========================================================================
@@ -2467,12 +2435,12 @@ button {
   }
 
   .ticker-label {
-    padding: 0 9px;
-    font-size: 11px;
+    padding: 0 10px;
+    font-size: 11.5px;
   }
 
   .ticker-date {
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .nr-header {

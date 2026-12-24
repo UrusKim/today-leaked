@@ -139,7 +139,6 @@ export default function App() {
       return 'dark';
     }
   });
-  const [tickerPaused, setTickerPaused] = useState(false);
   const [search, setSearch] = useState(() => {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('q')?.trim() || '';
@@ -433,43 +432,26 @@ export default function App() {
   return (
     <div className="app-shell">
       {/* Breaking Ticker */}
-      <div
-        className={`ticker-bar ${tickerPaused ? 'is-paused' : ''}`}
-        aria-label="최신 주요 개인정보 유출 속보"
-      >
+      <div className="ticker-bar" aria-label="최신 주요 개인정보 유출 속보">
         <span className="ticker-label">
           <span className="ticker-pulse" />
-          속보
+          BREACH LOG
         </span>
         <div className="ticker-track-wrap">
           <div className="ticker-track">
-            {[...tickerItems, ...tickerItems].map((item, idx) => {
-              const isClone = idx >= tickerItems.length;
-              return (
-                <a
-                  key={`${item.id}-${idx}`}
-                  href={`/breach/${item.id}/`}
-                  className="ticker-item"
-                  aria-hidden={isClone ? true : undefined}
-                  tabIndex={isClone ? -1 : undefined}
-                >
-                  <span className="ticker-date mono">{item[dateField].slice(5).replace('-', '.')}</span>
-                  <strong>{shortName(item.service)}</strong>
-                  <span>{item.affectedLabel}</span>
-                </a>
-              );
-            })}
+            {[...tickerItems, ...tickerItems].map((item, idx) => (
+              <span
+                key={`${item.id}-${idx}`}
+                className="ticker-item"
+                aria-hidden={idx >= tickerItems.length ? true : undefined}
+              >
+                <span className="ticker-date mono">{item[dateField].slice(5).replace('-', '.')}</span>
+                <strong>{shortName(item.service)}</strong>
+                <span>{item.affectedLabel}</span>
+              </span>
+            ))}
           </div>
         </div>
-        <button
-          type="button"
-          className="ticker-pause-btn"
-          onClick={() => setTickerPaused((p) => !p)}
-          aria-label={tickerPaused ? '속보 티커 재생' : '속보 티커 일시정지'}
-          title={tickerPaused ? '속보 티커 재생' : '속보 티커 일시정지'}
-        >
-          <Icon name={tickerPaused ? 'play-fill' : 'pause-fill'} size={14} />
-        </button>
       </div>
 
       {/* Main Content Container */}
