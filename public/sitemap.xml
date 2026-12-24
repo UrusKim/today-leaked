@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://leakedtoday.com/category/finance/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
@@ -110,6 +110,12 @@
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/watcha-2026-12/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/kfb-loanconsultant-2026-12/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
