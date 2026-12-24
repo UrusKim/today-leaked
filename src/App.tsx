@@ -102,8 +102,44 @@ function formatTotalAffected(total: number): { num: string; unit: string } {
 
 const shortName = (service: string) => service.split(' (')[0];
 const PAGE_SIZE = 30;
+const THEME_KEY = 'today-leaked:theme';
+
+function inferAffectedUnit(label: string): string {
+  const m = label.match(/\d[\d,.\s만천억백십~-]*\s*(명|건|계정|개|대|곳)/);
+  if (m) return m[1];
+  if (label.includes('건') && !label.includes('명')) return '건';
+  if (label.includes('계정') && !label.includes('명')) return '계정';
+  return '명';
+}
+
+function formatCompactScale(inc: BreachIncident): string {
+  if (typeof inc.affectedCount === 'number' && inc.affectedCount > 0) {
+    const unit = inferAffectedUnit(inc.affectedLabel || '');
+    if (inc.affectedCount >= 10000) {
+      return `${(inc.affectedCount / 10000).toFixed(1).replace(/\.0$/, '')}만 ${unit}`;
+    }
+    return `${inc.affectedCount.toLocaleString()}${unit}`;
+  }
+  return inc.riskTags[0] || '유출 확인';
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  );
+}
 
 export default function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    try {
+      return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+  const [tickerPaused, setTickerPaused] = useState(false);
   const [search, setSearch] = useState(() => {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('q')?.trim() || '';
@@ -195,9 +231,30 @@ export default function App() {
     trackRtdbEvents(['board:open', `board:open:${placement}`]);
   };
 
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+    if (next === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', next === 'light' ? '#f6f4ef' : '#171c26');
+    }
+    trackEvent('theme_toggle', { theme: next });
+  };
+
   const focusSearch = () => {
     trackEvent('dock_search_click');
-    controlsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+    controlsRef.current?.scrollIntoView({ behavior, block: 'start' });
     window.setTimeout(() => {
       document.getElementById('service-search')?.focus({ preventScroll: true });
     }, 320);
@@ -205,7 +262,7 @@ export default function App() {
 
   const scrollToTop = () => {
     trackEvent('dock_scroll_top_click');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   };
 
   const openInstall = (placement: 'header' | 'dock') => {
@@ -376,22 +433,43 @@ export default function App() {
   return (
     <div className="app-shell">
       {/* Breaking Ticker */}
-      <div className="ticker-bar" aria-label="최신 주요 개인정보 유출 속보">
+      <div
+        className={`ticker-bar ${tickerPaused ? 'is-paused' : ''}`}
+        aria-label="최신 주요 개인정보 유출 속보"
+      >
         <span className="ticker-label">
           <span className="ticker-pulse" />
-          BREACH LOG
+          속보
         </span>
         <div className="ticker-track-wrap">
           <div className="ticker-track">
-            {[...tickerItems, ...tickerItems].map((item, idx) => (
-              <span key={`${item.id}-${idx}`} className="ticker-item">
-                <span className="ticker-date mono">{item[dateField].slice(5).replace('-', '.')}</span>
-                <strong>{shortName(item.service)}</strong>
-                <span>{item.affectedLabel}</span>
-              </span>
-            ))}
+            {[...tickerItems, ...tickerItems].map((item, idx) => {
+              const isClone = idx >= tickerItems.length;
+              return (
+                <a
+                  key={`${item.id}-${idx}`}
+                  href={`/breach/${item.id}/`}
+                  className="ticker-item"
+                  aria-hidden={isClone ? true : undefined}
+                  tabIndex={isClone ? -1 : undefined}
+                >
+                  <span className="ticker-date mono">{item[dateField].slice(5).replace('-', '.')}</span>
+                  <strong>{shortName(item.service)}</strong>
+                  <span>{item.affectedLabel}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
+        <button
+          type="button"
+          className="ticker-pause-btn"
+          onClick={() => setTickerPaused((p) => !p)}
+          aria-label={tickerPaused ? '속보 티커 재생' : '속보 티커 일시정지'}
+          title={tickerPaused ? '속보 티커 재생' : '속보 티커 일시정지'}
+        >
+          <Icon name={tickerPaused ? 'play-fill' : 'pause-fill'} size={14} />
+        </button>
       </div>
 
       {/* Main Content Container */}
@@ -415,11 +493,20 @@ export default function App() {
             </div>
             <p className="nr-brand-sub">
               <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
-              Last updated <strong className="mono">{lastUpdated}</strong>
+              마지막 확인 <strong className="mono">{lastUpdated}</strong>
             </p>
           </div>
 
           <div className="nr-header-actions">
+            <button
+              type="button"
+              className="nr-icon-btn"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+              title={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+            >
+              <Icon name={theme === 'dark' ? 'sun' : 'moon-stars'} size={15} />
+            </button>
             {!isStandaloneApp && (
               <button
                 type="button"
@@ -471,7 +558,7 @@ export default function App() {
               <Icon name="megaphone" size={14} />
             </span>
             <span className="rtb-copy">
-              <strong>방금 유출 안내 문자·메일을 받으셨나요?</strong>
+              <strong>유출 안내 문자·메일을 받으셨나요?</strong>
               <span className="rtb-sub hide-sm">
                 목록에 없는 사건을 제보해 주시면 공식 공지 확인 후 바로 반영합니다
               </span>
@@ -485,7 +572,7 @@ export default function App() {
         </button>
 
         {/* Hero Bento: Left = Recent 3d Top 3 BREAKING | Right = 3 KPIs + Spike Chart */}
-        <section className="hero-bento" aria-label="최근 3일 주요 유출 속보 및 통계 요약">
+        <section className="hero-bento" aria-label={`${heroWindowLabel} 및 통계 요약`}>
           <div className="breaking-card">
             <span className="breaking-wm" aria-hidden="true">
               BREAKING
@@ -498,13 +585,9 @@ export default function App() {
               {heroIncidents.map((item, idx) => {
                 const displayName = shortName(item.service).split(' · ')[0];
                 const compactItems = item.leakedItems.slice(0, 2).join(' · ');
-                const compactScale =
-                  typeof item.affectedCount === 'number' && item.affectedCount >= 10000
-                    ? `${(item.affectedCount / 10000).toFixed(1).replace(/\.0$/, '')}만 명`
-                    : typeof item.affectedCount === 'number'
-                    ? `${item.affectedCount.toLocaleString()}명`
-                    : item.riskTags[0] || '유출 확인';
+                const compactScale = formatCompactScale(item);
                 const isOpen = openHeroId === item.id;
+                const ctaPrimary = item.linkType === 'lookup' || item.linkType === 'notice';
                 const ctaLabel =
                   item.linkType === 'lookup'
                     ? '내 정보 유출 조회'
@@ -544,7 +627,7 @@ export default function App() {
                           <span className="bslot-items">{compactItems}</span>
                         </div>
                       </div>
-                      <span className={`bslot-go ${idx === 0 && !isOpen ? 'is-hot' : ''}`}>
+                      <span className="bslot-go">
                         {isOpen ? '접기' : '상세'}
                         <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={11} />
                       </span>
@@ -586,7 +669,7 @@ export default function App() {
                             href={item.officialCheckUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="nr-cta is-primary"
+                            className={`nr-cta ${ctaPrimary ? 'is-primary' : 'is-ghost'}`}
                             title={item.officialCheckLabel}
                             onClick={() => {
                               trackEvent('click_official_check', {
@@ -738,6 +821,7 @@ export default function App() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="서비스명 검색 (쿠팡, SKT, 롯데온...)"
+                aria-label="서비스명 또는 유출 항목 검색"
                 autoComplete="off"
               />
               {search && (
@@ -756,11 +840,20 @@ export default function App() {
           <div className="risk-strip" aria-label="유출 항목별 필터">
             <button
               type="button"
-              className={`rpill ${selectedRisk === null ? 'on' : ''}`}
+              className={`rpill is-neutral ${selectedRisk === null ? 'on' : ''}`}
               onClick={() => setSelectedRisk(null)}
             >
               전체 유출항목
             </button>
+            {selectedMonth && (
+              <button
+                type="button"
+                className="rpill is-month-chip"
+                onClick={() => setSelectedMonth(null)}
+              >
+                {selectedMonth.replace('-', '.')}월 필터 ×
+              </button>
+            )}
             {RISK_TAGS.map((tag) => (
               <button
                 key={tag}
@@ -772,15 +865,6 @@ export default function App() {
                 <b className="mono">{riskCounts[tag]}</b>
               </button>
             ))}
-            {selectedMonth && (
-              <button
-                type="button"
-                className="rpill is-month-chip"
-                onClick={() => setSelectedMonth(null)}
-              >
-                {selectedMonth.replace('-', '.')}월 필터 ×
-              </button>
-            )}
           </div>
         </div>
 
@@ -819,12 +903,14 @@ export default function App() {
             </div>
           </div>
 
-          {(search.trim() || selectedMonth) && (
-            <div className="nr-filter-banner">
+          {(search.trim() || selectedMonth || selectedRisk) && (
+            <div className="nr-filter-banner" aria-live="polite">
               <span>
                 {search.trim() ? `‘${search.trim()}’ ` : ''}
                 {selectedMonth ? `${selectedMonth.replace('-', '.')}월 ` : ''}
-                결과 <strong>{filteredIncidents.length}건</strong>
+                {selectedRisk ? `[${selectedRisk}] ` : ''}
+                {search.trim() || selectedMonth ? '전체 통합 결과 ' : '필터 결과 '}
+                <strong>{filteredIncidents.length}건</strong>
               </span>
               {hasActiveFilter && (
                 <button type="button" className="nr-reset-link" onClick={resetAllFilters}>
@@ -842,7 +928,10 @@ export default function App() {
                   : '조건에 맞는 유출 사건이 없습니다.'}
               </p>
               <p className="nr-empty-sub">
-                아래 ‘털린 내 정보 찾기’에서 내 계정 유출 여부를 한 번 더 확인해 보세요.
+                <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">
+                  KISA ‘털린 내 정보 찾기’ ↗
+                </a>
+                에서 내 계정 유출 여부를 한 번 더 확인해 보세요.
               </p>
               <button type="button" className="breaking-btn-secondary" onClick={resetAllFilters}>
                 전체 타임라인 보기
@@ -984,7 +1073,15 @@ export default function App() {
           </details>
           <div className="footer-note">
             <span>
-              <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0% · Made by <strong>407 Lab</strong>
+              <strong>오늘도 털렸어?</strong> · 개인정보 입력·수집 0% · Made by{' '}
+              <a
+                href="https://407x.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-company"
+              >
+                407X
+              </a>
             </span>
             <span className="footer-right">
               <a href="/story/" className="footer-link">메이킹 스토리</a>
@@ -993,9 +1090,9 @@ export default function App() {
               <span className="footer-sep">·</span>
               <a href="/privacy/" className="footer-link">개인정보처리방침</a>
               <span className="footer-sep">·</span>
-              <a href="mailto:407figma@gmail.com" className="footer-mail">
+              <a href="mailto:hello@407x.dev" className="footer-mail">
                 <Icon name="envelope" size={12} />
-                문의·제안: 407figma@gmail.com
+                문의·제안: hello@407x.dev
               </a>
               <span className="footer-sep">·</span>
               <span>기준일 {lastUpdated.slice(0, 10)} · 언론 보도·기업 공지·개보위 발표 기반</span>

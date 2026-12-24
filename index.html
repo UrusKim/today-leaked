@@ -102,10 +102,16 @@
       "alternateName": [
         "오늘도 털렸어",
         "Today Leaked",
-        "407 Lab"
+        "407X"
       ],
       "url": "https://leakedtoday.com/",
-      "email": "407figma@gmail.com",
+      "email": "hello@407x.dev",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "407X",
+        "url": "https://407x.dev/",
+        "email": "hello@407x.dev"
+      },
       "logo": {
         "@type": "ImageObject",
         "@id": "https://leakedtoday.com/#logo",
@@ -534,7 +540,19 @@
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0b0c0f" />
+    <meta name="theme-color" content="#171c26" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('today-leaked:theme');
+          if (t === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#f6f4ef');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

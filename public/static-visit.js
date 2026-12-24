@@ -323,5 +323,30 @@
         });
       })(trackedLinks[i]);
     }
+
+    var themeBtn = document.getElementById('theme-toggle-btn');
+    if (themeBtn) {
+      var syncLabel = function () {
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        themeBtn.textContent = isLight ? '🌙 다크' : '☀️ 라이트';
+        themeBtn.setAttribute('aria-label', isLight ? '다크 모드로 전환' : '라이트 모드로 전환');
+      };
+      syncLabel();
+      themeBtn.addEventListener('click', function () {
+        var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        var next = isLight ? 'dark' : 'light';
+        if (next === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('today-leaked:theme', next);
+        } catch (e) {}
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#f6f4ef' : '#171c26');
+        syncLabel();
+      });
+    }
   });
 })();

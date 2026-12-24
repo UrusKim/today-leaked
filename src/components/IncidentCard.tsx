@@ -57,15 +57,30 @@ function getCta(linkType: BreachIncident['linkType']) {
   return { label: '공식 사이트 이동', primary: false };
 }
 
+function splitServiceTitle(service: string): { main: string; sub: string | null } {
+  const idx = service.indexOf(' (');
+  if (idx > 0) {
+    return {
+      main: service.slice(0, idx),
+      sub: service.slice(idx + 1),
+    };
+  }
+  return { main: service, sub: null };
+}
+
 export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const cta = getCta(incident.linkType);
+  const titleParts = splitServiceTitle(incident.service);
 
   const primaryDate = sortBy === 'occurred' ? incident.occurredDate : incident.announcedDate;
   const secondaryDate = sortBy === 'occurred' ? incident.announcedDate : incident.occurredDate;
   const mmdd = primaryDate.slice(5).replace('-', '.');
-  const secMmdd = secondaryDate.slice(5).replace('-', '.');
+  const diffYear = incident.occurredDate.slice(0, 4) !== incident.announcedDate.slice(0, 4);
+  const secMmdd = diffYear
+    ? secondaryDate.replace(/-/g, '.')
+    : secondaryDate.slice(5).replace('-', '.');
   const sameDay = incident.occurredDate === incident.announcedDate;
   const lagDays = daysBetween(incident.occurredDate, incident.announcedDate);
   const microBadge = getMicroRiskBadge(incident);
@@ -96,9 +111,15 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
 
         <span className="nr-main">
           <span className="nr-title-line">
-            <span className="nr-title">{incident.service}</span>
+            <span className="nr-title">
+              {titleParts.main}
+              {titleParts.sub && <span className="nr-title-sub">{titleParts.sub}</span>}
+            </span>
+            {incident.linkType === 'lookup' && (
+              <span className="nr-lookup-tag">직접 조회</span>
+            )}
             {microBadge && <span className="nr-rtag">{microBadge}</span>}
-            {incident.tier === 'minor' && <span className="nr-minor">마이너</span>}
+            {incident.tier === 'minor' && <span className="nr-minor">기타</span>}
           </span>
           <span className="nr-sub">
             {incident.category}
@@ -109,7 +130,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
               </>
             )}
             {lagDays >= LAG_THRESHOLD_DAYS && (
-              <span className="nr-lag"> · +{lagDays}일 뒤 공지</span>
+              <span className="nr-lag"> · {lagDays}일 뒤 공지</span>
             )}
           </span>
         </span>
@@ -147,6 +168,24 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
             {formatSummaryParagraphs(incident.summary).map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
+          </div>
+
+          <div className="nr-details">
+            <div className="nr-detail-line">
+              <strong>일시</strong>
+              <span>
+                발생·인지 {incident.occurredDate} · 공지·보도 {incident.announcedDate}
+                {incident.incidentPeriod ? ` (${incident.incidentPeriod})` : ''}
+              </span>
+            </div>
+            <div className="nr-detail-line">
+              <strong>경위</strong>
+              <span>{incident.cause}</span>
+            </div>
+            <div className="nr-detail-line">
+              <strong>확인</strong>
+              <span>{incident.checkGuide}</span>
+            </div>
           </div>
 
           <div className="nr-cta-row">
@@ -221,24 +260,6 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
               <Icon name={copied ? 'check2' : 'share'} size={12} />
               {copied ? '링크 복사됨' : '링크 복사'}
             </button>
-          </div>
-
-          <div className="nr-details">
-            <div className="nr-detail-line">
-              <strong>일시</strong>
-              <span>
-                발생·인지 {incident.occurredDate} · 공지·보도 {incident.announcedDate}
-                {incident.incidentPeriod ? ` (${incident.incidentPeriod})` : ''}
-              </span>
-            </div>
-            <div className="nr-detail-line">
-              <strong>경위</strong>
-              <span>{incident.cause}</span>
-            </div>
-            <div className="nr-detail-line">
-              <strong>확인</strong>
-              <span>{incident.checkGuide}</span>
-            </div>
           </div>
 
           {incident.actionTips.length > 0 && (

@@ -333,6 +333,15 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     }
   };
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -346,7 +355,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       <div className="board-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="board-header">
           <div className="board-title-group">
-            <Icon name="megaphone" size={18} style={{ color: '#ef4444' }} />
+            <Icon name="megaphone" size={18} style={{ color: 'var(--red-soft)' }} />
             <div>
               <h2>유출 제보</h2>
               <p>빠진 유출 사건 제보나 피해 경험, 대응 팁을 자유롭게 남겨주세요.</p>
@@ -394,6 +403,9 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
               {submitting ? '등록 중' : '제보'}
             </button>
           </div>
+          <p className="board-privacy-hint">
+            공개 게시판입니다. 이름·연락처·주민번호·계좌번호 등 개인정보는 적지 마세요.
+          </p>
         </form>
 
         <div className="board-list">

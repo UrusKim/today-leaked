@@ -6,8 +6,8 @@
   "start_url": "/?utm_source=pwa&utm_medium=app",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b0c0f",
-  "theme_color": "#0b0c0f",
+  "background_color": "#171c26",
+  "theme_color": "#171c26",
   "orientation": "portrait",
   "icons": [
     {
