@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://leakedtoday.com/category/education/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
@@ -107,6 +107,18 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/sorisaem-2026-12/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/yonsei-ransomware-2026-12/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/navercloud-gov-nks-2026-12/</loc>
@@ -179,6 +191,12 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/woongjin-sap-b1help-2026-12/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/samwhan-2026-12/</loc>

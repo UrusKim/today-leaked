@@ -1,5 +1,110 @@
 [
   {
+    "id": "sorisaem-2026-12",
+    "company": "삼성소리샘복지관 (사회복지법인 서울삼성원)",
+    "service": "삼성소리샘복지관 (내부 전산시스템)",
+    "occurredDate": "2026-12-24",
+    "announcedDate": "2026-12-25",
+    "incidentPeriod": "2026-12-24 랜섬웨어 감염 의심 확인 및 선제 안내문 게시 · 12-25 언론 보도",
+    "category": "공공·인프라",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "이용자·보호자 (규모·유출 여부 조사 중)",
+    "leakedItems": [
+      "이용자·보호자 개인정보 (구체적 항목 조사 중)"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "내부 전산시스템 랜섬웨어 감염 의심 정황에 따른 개인정보 침해 가능성",
+    "summary": "사회복지법인 서울삼성원이 운영하는 청각장애인 복지기관 삼성소리샘복지관이 2026년 12월 24일 내부 전산시스템에서 랜섬웨어 감염 의심 정황을 확인하고, 같은 날 '개인정보 침해사고 관련 안내' 선제 안내문을 게시했습니다. 복지관은 공지 시점 기준 개인정보의 외부 유출 여부와 구체적인 피해 범위·세부 항목은 확인되지 않았으나 개인정보 침해 가능성을 배제할 수 없어 이용자 및 보호자의 권익 보호와 2차 피해 예방을 위해 선제적으로 안내한다고 밝혔습니다. 현재 추가 피해 방지 조치와 정확한 사고 경위 및 피해 범위 조사가 진행 중이며, 추후 확인되는 사항은 신속히 추가 안내할 예정입니다.",
+    "officialCheckUrl": "https://pf.kakao.com/_kZufs",
+    "officialCheckLabel": "삼성소리샘복지관 공식 카카오톡 채널",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "삼성소리샘복지관 공식 채널·대표전화(02-824-1414)를 통해 추가 조사 결과 및 개인정보 영향 여부 확인",
+    "hotline": "02-824-1414",
+    "articleTitle": "삼성소리샘복지관, 전산 랜섬웨어 의심···개인정보 유출 조사 中",
+    "articleSource": "내외경제TV",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4029738",
+    "actionTips": [
+      "삼성소리샘복지관이나 복지기관·후원단체를 사칭해 개인정보 입력, 링크 클릭, 앱 설치, 송금을 요구하는 스미싱 문자·피싱 전화에 주의하세요.",
+      "복지관의 추가 조사 결과 안내와 개별 통지 여부를 주시하고, 이상 연락을 받은 경우 대표전화(02-824-1414)로 직접 사실 여부를 확인하세요."
+    ]
+  },
+  {
+    "id": "yonsei-ransomware-2026-12",
+    "company": "연세대학교",
+    "service": "연세대학교 (대표 홈페이지 · 학사정보시스템)",
+    "occurredDate": "2026-12-24",
+    "announcedDate": "2026-12-25",
+    "incidentPeriod": "2026-12-24 12시경 비정상 접근 확인 · 23:34 구성원 이메일 공지 / 12-25 언론 보도",
+    "category": "교육·채용",
+    "severity": "high",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "학내 구성원 일부 (유출 가능성 · 규모 조사 중)",
+    "leakedItems": [
+      "일부 구성원 개인정보 (구체적 항목 조사 중)"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "대표 홈페이지 외부 비정상 접근 및 랜섬웨어 추정 사이버 공격(금전 요구 협박 메일 접수)",
+    "summary": "연세대학교가 지난 10월 연세포털서비스 개인정보 유출 사고 이후 약 두 달 만인 2026년 12월 24일 낮 12시경 대표 홈페이지에 대한 외부의 비정상적인 접근 정황을 확인하고, 금전 요구 협박 메일까지 접수되어 경찰에 수사를 요청했습니다. 연세대학교 정보통신처는 12월 24일 오후 11시 34분경 학내 구성원에게 이메일을 발송해 대표 홈페이지 비정상 접근 과정에서 일부 구성원의 개인정보가 유출되었을 가능성이 있다고 안내하고, 추가 피해 방지를 위해 연세포털 등 교내 정보시스템 접속을 교내 인터넷망(유·무선)으로 긴급 제한했습니다. 현재 서울경찰청 사이버수사대와 교육부 사이버안전센터, 한국인터넷진흥원(KISA)이 랜섬웨어 감염 여부와 정확한 개인정보 유출 범위·항목을 조사하고 있습니다.",
+    "officialCheckUrl": "https://portal.yonsei.ac.kr/",
+    "officialCheckLabel": "연세대학교 교내 정보시스템 접속 제한 공식 안내",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "연세대학교 정보통신처 발송 공식 이메일 및 연세포털(portal.yonsei.ac.kr) 접속 제한 안내문에서 최신 복구·조사 현황 확인",
+    "hotline": "02-2123-2114",
+    "articleTitle": "[긴급] 연세대, 두 달 만에 또 해킹…랜섬웨어 공격 추정, 홈페이지·학사정보시스템 접속 불가",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210495",
+    "actionTips": [
+      "연세대학교·학사지원팀·정보통신처를 사칭해 성적 확인, 보안 점검, 계정 복구 링크 클릭을 유도하는 피싱 이메일·스미싱 문자에 절대 응하지 마세요.",
+      "교내 포털 및 학사정보시스템 접속이 정상화되는 즉시 비밀번호를 변경하고, 동일·유사 비밀번호를 사용하는 외부 사이트 비밀번호도 함께 교체하세요.",
+      "학교 정보통신처의 후속 조사 결과 공지와 개별 통지 여부를 확인해 실제 유출 항목에 따른 추가 보호 조치를 진행하세요."
+    ]
+  },
+  {
+    "id": "woongjin-sap-b1help-2026-12",
+    "company": "㈜웅진",
+    "service": "㈜웅진 (SAP B1 Help 서비스)",
+    "occurredDate": "2026-12-17",
+    "announcedDate": "2026-12-24",
+    "incidentPeriod": "2026-12-17 11시경 악성코드 감염 확인 / 12-24 공지 노출·보도 (공지 표기일 12-28)",
+    "category": "솔루션·공급망",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "SAP B1 Help 서비스 이용자 (규모 비공개 · 조사 중)",
+    "leakedItems": [
+      "이름 (유출 가능성)",
+      "휴대폰번호 (유출 가능성)",
+      "이메일 (유출 가능성)"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "기업용 IT 고객 지원 서비스(SAP B1 Help) 서버 악성코드 감염에 따른 개인정보 유출 가능성",
+    "summary": "㈜웅진의 기업용 IT 고객 지원 서비스인 SAP B1 Help 서비스(b1help.woongjin.com) 서버에서 2026년 12월 17일 오전 11시경 리소스 과부하 점검 중 악성코드 감염 사실이 확인되어 개인정보 유출 가능성이 안내되었습니다. 직전 전·현직 임직원 개인정보 유출 공지(630번)와는 별건 침해사고로, 12월 24일 공식 홈페이지에 게시된 공지(631번·표기일 2026.12.28.)를 통해 개인정보 보호법 제34조 제2항에 따라 이름, 휴대폰번호, 이메일의 유출 가능성을 우선 고지했습니다. ㈜웅진은 감염 서버 네트워크 분리, 악성코드 제거, 침해 IP 차단 및 관계기관 신고를 완료하고 외부 보안 전문기관과 함께 침입 경로와 실제 개인정보 반출 여부를 조사 중이며, 전담 콜센터(02-2119-1794)와 이메일(privacy@woongjin.co.kr)을 통해 피해 신고·상담을 접수하고 있습니다.",
+    "officialCheckUrl": "https://www.woongjin.com/customer/media/notice/ko/631",
+    "officialCheckLabel": "㈜웅진 개인정보 유출 등 가능성 공식 안내 원문",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "㈜웅진 공식 홈페이지 공지 원문 확인 및 정보보호팀 전담 콜센터(02-2119-1794, privacy@woongjin.co.kr) 문의",
+    "hotline": "02-2119-1794",
+    "articleTitle": "[단독] 웅진, 이름·휴대전화·이메일 유출 가능성…24일에 28일 공지",
+    "articleSource": "내외경제TV",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4029728",
+    "actionTips": [
+      "㈜웅진이나 SAP B1 기술지원을 사칭해 회신, 링크 클릭, 앱 설치, 결제·정보 입력을 요구하는 피싱 이메일·스미싱 문자에 주의하세요.",
+      "SAP B1 Help 서비스 및 관련 계정의 비밀번호를 변경하고, 향후 개별 통지 여부를 확인하세요."
+    ]
+  },
+  {
     "id": "navercloud-gov-nks-2026-12",
     "company": "네이버클라우드 (NAVER Cloud)",
     "service": "네이버클라우드 (공공기관용 클라우드 NKS)",
@@ -299,8 +404,8 @@
     ],
     "cause": "외부의 불법 접근으로 인한 사내 임직원 개인정보 유출",
     "summary": "웅진그룹의 사업지주사인 ㈜웅진에서 2026년 12월 10일경 외부의 불법 접근으로 전·현직 임직원의 개인정보가 유출된 사실이 확인되었습니다. 유출된 항목은 성명과 사번, 일부 대상자의 회사 이메일 주소입니다. ㈜웅진은 사고 인지 직후 서버 격리 및 외부 접속 경로·의심 IP 차단 조치를 시행하고 개인정보보호위원회와 한국인터넷진흥원(KISA)에 신고했습니다. 또한 전담 콜센터(02-2119-1794)와 이메일(privacy@woongjin.co.kr)을 통해 피해 접수를 받고 있습니다.",
-    "officialCheckUrl": "https://www.woongjin.com/customer/media/notice/ko/631",
-    "officialCheckLabel": "㈜웅진 개인정보 유출 관련 공식 안내문",
+    "officialCheckUrl": "https://www.woongjin.com/customer/media/notice/ko/630",
+    "officialCheckLabel": "㈜웅진 전·현직 임직원 개인정보 유출 공식 안내문",
     "linkType": "notice",
     "checkStatus": "notice",
     "checkGuide": "㈜웅진 공식 홈페이지 공지사항 확인 및 전담 콜센터(02-2119-1794, privacy@woongjin.co.kr) 문의",
