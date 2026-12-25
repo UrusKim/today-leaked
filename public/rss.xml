@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 25 Dec 2026 13:01:43 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 16:01:23 +0900</lastBuildDate>
+    <item>
+      <title>[관세청 (한국관세정보원)] 여행자 휴대품 세관신고 웹 개인정보 유출 (약 86만 명 (추정 · 2021년 이후 약 5년치))</title>
+      <link>https://leakedtoday.com/breach/customs-tms-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/customs-tms-2026-12/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <category>공공·인프라</category>
+      <description>관세청과 산하 한국관세정보원이 운영하는 &#x27;여행자 휴대품 세관신고 웹&#x27;이 2026년 12월 22일 오후 5시경 인공지능(AI)을 활용한 것으로 추정되는 비정상 접근(해킹) 공격을 받아 2021년 개설 이후 약 5년간 축적된 이용자 약 86만 명의 개인정보가 유출된 것으로 추정됩니다. 유출 추정 항목은 성명, 생년월일, 여권번호 앞 3자리(뒤 6자리 마스킹), 일부 세관신고 내역, 동반 가족 수, 승무원 여부 등입니다. 관세청과 한국관세정보원은 비정상 접근 인지 직후 접속 차단 및 긴급 보안 조치를 완료하고 개인정보보호위원회 신고, 국가정보원·한국인터넷진흥원(KISA) 합동 시스템 점검 요청을 진행했으며, 12월 25일 보도자료 발표와 함께 유출 의심 대상자 전원에게 알림톡 안내문을 발송했습니다. / 유출 항목: 이름, 생년월일, 여권번호 앞 3자리, 세관신고 내역(일부), 동반 가족 수, 승무원 여부 / 확인 방법: 여행자 휴대품 세관신고 웹 공식 사과 공지 및 개별 발송된 알림톡 안내문 확인, 한국관세정보원 상담창구(1544-1285) 문의</description>
+    </item>
     <item>
       <title>[극동대학교] 극동대학교 (입시시스템 · 생활관 홈페이지) 개인정보 유출 (입시시스템 91,529행 · 생활관 25,603건)</title>
       <link>https://leakedtoday.com/breach/kdu-admissions-dorm-2026-12/</link>
