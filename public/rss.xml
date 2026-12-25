@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:01:45 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 13:01:43 +0900</lastBuildDate>
+    <item>
+      <title>[극동대학교] 극동대학교 (입시시스템 · 생활관 홈페이지) 개인정보 유출 (입시시스템 91,529행 · 생활관 25,603건)</title>
+      <link>https://leakedtoday.com/breach/kdu-admissions-dorm-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/kdu-admissions-dorm-2026-12/</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <category>교육·대학</category>
+      <description>극동대학교가 2026년 12월 9일 학생역량강화시스템 개인정보 유출 정황 안내 이후 전수 점검 및 정밀 조사를 진행하는 과정에서, 입시시스템(2015~2027학년도 대상 91,529행)과 생활관 홈페이지(학생 명단 25,603건)의 개인정보 유출(추정) 정황을 추가로 확인해 12월 24일 공식 공지했습니다. 입시시스템 항목에는 주민등록번호, 이름, 주소, 휴대전화, 이메일, 보호자 정보, 수험번호 등이 포함되었으며, 생활관 홈페이지 항목에는 학번, 이름, 생년월일, 성별, 학과, 학년, 전화, 이메일이 포함되었습니다. 대학은 해당 시스템 및 연계 구간 접근 통제·점검과 관계기관 신고를 진행 중이며, 명의도용 방지 서비스 활용 및 교내·외부 동일 비밀번호 변경, 사칭 스미싱·보이스피싱 주의를 당부했습니다. / 유출 항목: 주민등록번호, 이름, 학번, 수험번호, 생년월일, 성별, 주소, 휴대전화번호, 이메일, 보호자 정보, 학과·학년 / 확인 방법: 극동대학교 공식 일반공지 원문 확인 및 전담대응팀(043-879-3555, itcenter@kdu.ac.kr) 문의</description>
+    </item>
     <item>
       <title>[커리어넷] 커리어넷 (교육부·한국직업능력연구원 진로·진학 정보 플랫폼) 개인정보 유출 (개인 회원 및 내부 데이터 (약 50GB 규모 탈취 주장 · 조사 중))</title>
       <link>https://leakedtoday.com/breach/careernet-2026-12/</link>
