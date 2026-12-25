@@ -1,13 +1,33 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import { trackEvent, trackRtdbEvents } from '../utils/analytics';
+import { getVisitorSignalContext } from '../utils/visitCounter';
 
 const BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
 const NOTIFY_URL =
   'https://asia-northeast3-gen-lang-client-0000786340.cloudfunctions.net/todayLeakedNotify';
 
-function notifyDiscord(payload: { type: 'post' | 'reply'; postId: string; replyId?: string }) {
+interface ClientSignals {
+  visitorTag: string;
+  source: string;
+  visitDays: number;
+  dwellMs: number;
+  keyCount: number;
+  pasteCount: number;
+  webdriver: boolean;
+  honeypot: boolean;
+  tz: string;
+  lang: string;
+  screen: string;
+}
+
+function notifyDiscord(payload: {
+  type: 'post' | 'reply';
+  postId: string;
+  replyId?: string;
+  signals?: ClientSignals;
+}) {
   fetch(NOTIFY_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -103,6 +123,47 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   const [replyTextMap, setReplyTextMap] = useState<Record<string, string>>({});
   const [submittingReplyId, setSubmittingReplyId] = useState<string | null>(null);
 
+  // Non-intrusive human/bot interaction signals (sent only to server, never to public RTDB)
+  const [honeypot, setHoneypot] = useState('');
+  const modalOpenedAtRef = useRef<number>(Date.now());
+  const postFocusAtRef = useRef<number | null>(null);
+  const postKeyCountRef = useRef<number>(0);
+  const postPasteCountRef = useRef<number>(0);
+  const replyFocusAtRef = useRef<Record<string, number>>({});
+  const replyKeyCountRef = useRef<Record<string, number>>({});
+  const replyPasteCountRef = useRef<Record<string, number>>({});
+
+  const collectClientSignals = useCallback(
+    async (startedAt: number | null, keyCount: number, pasteCount: number): Promise<ClientSignals> => {
+      const ctx = await getVisitorSignalContext();
+      const baseTs = startedAt ?? modalOpenedAtRef.current;
+      const dwellMs = Math.max(0, Math.min(3_600_000, Date.now() - baseTs));
+      let tz = '';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      } catch {
+        tz = '';
+      }
+      return {
+        visitorTag: ctx.visitorTag,
+        source: ctx.source,
+        visitDays: ctx.visitDays,
+        dwellMs,
+        keyCount: Math.max(0, Math.min(9999, keyCount)),
+        pasteCount: Math.max(0, Math.min(999, pasteCount)),
+        webdriver: Boolean(typeof navigator !== 'undefined' && navigator.webdriver),
+        honeypot: Boolean(honeypot.trim()),
+        tz: tz.slice(0, 48),
+        lang: (typeof navigator !== 'undefined' ? navigator.language || '' : '').slice(0, 24),
+        screen:
+          typeof window !== 'undefined' && window.screen
+            ? `${window.screen.width}x${window.screen.height}`
+            : '',
+      };
+    },
+    [honeypot]
+  );
+
   const fetchPosts = useCallback(async () => {
     try {
       const res = await fetch(`${BOARD_BASE}.json`);
@@ -161,6 +222,10 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
 
   useEffect(() => {
     if (open) {
+      modalOpenedAtRef.current = Date.now();
+      postFocusAtRef.current = null;
+      postKeyCountRef.current = 0;
+      postPasteCountRef.current = 0;
       fetchPosts();
     }
   }, [open, fetchPosts]);
@@ -169,6 +234,11 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     e.preventDefault();
     const trimmed = text.trim();
     if (!trimmed || submitting) return;
+    if (honeypot.trim()) {
+      // Silently ignore automated honeypot submissions without polluting public board
+      setText('');
+      return;
+    }
 
     const finalNick = nickname.trim().slice(0, 24) || '익명';
     if (nickname.trim()) {
@@ -176,6 +246,11 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     }
 
     const token = makeToken();
+    const signals = await collectClientSignals(
+      postFocusAtRef.current,
+      postKeyCountRef.current,
+      postPasteCountRef.current
+    );
 
     setSubmitting(true);
     try {
@@ -196,9 +271,12 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         const nextTokens = { ...myTokens, [created.name]: token };
         setMyTokens(nextTokens);
         localStorage.setItem(TOKENS_KEY, JSON.stringify(nextTokens));
-        notifyDiscord({ type: 'post', postId: created.name });
+        notifyDiscord({ type: 'post', postId: created.name, signals });
       }
       setText('');
+      postFocusAtRef.current = null;
+      postKeyCountRef.current = 0;
+      postPasteCountRef.current = 0;
       trackEvent('board_post', { has_nickname: Boolean(nickname.trim()) });
       trackRtdbEvents(['board:post']);
       await fetchPosts();
@@ -213,6 +291,10 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     e.preventDefault();
     const trimmed = (replyTextMap[postId] || '').trim();
     if (!trimmed || submittingReplyId) return;
+    if (honeypot.trim()) {
+      setReplyTextMap((prev) => ({ ...prev, [postId]: '' }));
+      return;
+    }
 
     const finalNick = nickname.trim().slice(0, 24) || '익명';
     if (nickname.trim()) {
@@ -220,6 +302,11 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     }
 
     const token = makeToken();
+    const signals = await collectClientSignals(
+      replyFocusAtRef.current[postId] ?? null,
+      replyKeyCountRef.current[postId] ?? 0,
+      replyPasteCountRef.current[postId] ?? 0
+    );
     setSubmittingReplyId(postId);
     try {
       const res = await fetch(`${BOARD_BASE}/${encodeURIComponent(postId)}/replies.json`, {
@@ -239,9 +326,12 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         const nextTokens = { ...myTokens, [tokenKey]: token };
         setMyTokens(nextTokens);
         localStorage.setItem(TOKENS_KEY, JSON.stringify(nextTokens));
-        notifyDiscord({ type: 'reply', postId, replyId: created.name });
+        notifyDiscord({ type: 'reply', postId, replyId: created.name, signals });
       }
       setReplyTextMap((prev) => ({ ...prev, [postId]: '' }));
+      delete replyFocusAtRef.current[postId];
+      delete replyKeyCountRef.current[postId];
+      delete replyPasteCountRef.current[postId];
       trackEvent('board_reply', { post_id: postId });
       trackRtdbEvents(['board:reply']);
       await fetchPosts();
@@ -372,6 +462,16 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         </div>
 
         <form className="board-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="website"
+            className="board-hp"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <div className="board-form-top">
             <input
               type="text"
@@ -388,6 +488,17 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             <textarea
               className="board-textarea"
               value={text}
+              onFocus={() => {
+                if (postFocusAtRef.current === null) {
+                  postFocusAtRef.current = Date.now();
+                }
+              }}
+              onKeyDown={() => {
+                postKeyCountRef.current += 1;
+              }}
+              onPaste={() => {
+                postPasteCountRef.current += 1;
+              }}
               onChange={(e) => setText(e.target.value)}
               placeholder="예) OO사이트도 오늘 유출 문자 왔네요 / 롯데온 조회해 보니..."
               rows={2}
@@ -511,6 +622,19 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                             type="text"
                             className="board-reply-input"
                             value={replyDraft}
+                            onFocus={() => {
+                              if (!replyFocusAtRef.current[post.id]) {
+                                replyFocusAtRef.current[post.id] = Date.now();
+                              }
+                            }}
+                            onKeyDown={() => {
+                              replyKeyCountRef.current[post.id] =
+                                (replyKeyCountRef.current[post.id] || 0) + 1;
+                            }}
+                            onPaste={() => {
+                              replyPasteCountRef.current[post.id] =
+                                (replyPasteCountRef.current[post.id] || 0) + 1;
+                            }}
                             onChange={(e) =>
                               setReplyTextMap((prev) => ({
                                 ...prev,

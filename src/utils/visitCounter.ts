@@ -62,6 +62,83 @@ function getOrCreateVisitorId(): string {
 }
 
 const ENTRY_SOURCE_KEY = 'today-leaked:entry_source';
+const LAST_SOURCE_KEY = 'today-leaked:last_source';
+const VTAG_SALT = 'today-leaked:vtag:v1:';
+
+export interface VisitorSignalContext {
+  visitorTag: string;
+  source: string;
+  visitDays: number;
+}
+
+async function shortSha256Hex(input: string, len = 8): Promise<string> {
+  try {
+    if (typeof crypto !== 'undefined' && crypto.subtle) {
+      const buf = new TextEncoder().encode(input);
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('')
+        .slice(0, len);
+    }
+  } catch {
+    // fallback below
+  }
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0').slice(0, len);
+}
+
+function isNonDirectSource(src: string): boolean {
+  return Boolean(src && !src.startsWith('direct:'));
+}
+
+function rememberTrafficSource(sourceKey: string): string {
+  if (!sourceKey) return 'direct:desktop';
+  try {
+    const prevSession = sessionStorage.getItem(ENTRY_SOURCE_KEY) || '';
+    const effective =
+      !isNonDirectSource(sourceKey) && isNonDirectSource(prevSession)
+        ? prevSession
+        : sourceKey;
+    sessionStorage.setItem(ENTRY_SOURCE_KEY, effective);
+    if (isNonDirectSource(effective) || !localStorage.getItem(LAST_SOURCE_KEY)) {
+      localStorage.setItem(LAST_SOURCE_KEY, effective);
+    }
+    return effective;
+  } catch {
+    return sourceKey;
+  }
+}
+
+export async function getVisitorSignalContext(): Promise<VisitorSignalContext> {
+  let visitorId = '';
+  let visitDays = 1;
+  let source = '';
+  try {
+    visitorId = getOrCreateVisitorId();
+    let dayMarks = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('today-leaked:visited:')) dayMarks++;
+    }
+    visitDays = Math.max(1, dayMarks);
+    source =
+      sessionStorage.getItem(ENTRY_SOURCE_KEY) ||
+      localStorage.getItem(LAST_SOURCE_KEY) ||
+      '';
+  } catch {
+    // ignore storage errors
+  }
+  if (!source) {
+    source = detectTrafficSourceKey();
+  }
+  const visitorTag = visitorId ? await shortSha256Hex(`${VTAG_SALT}${visitorId}`, 8) : '';
+  return { visitorTag, source, visitDays };
+}
 
 declare global {
   interface Window {
@@ -274,6 +351,7 @@ export async function trackAndFetchVisits(): Promise<VisitStats | null> {
     const todayStr = getKstDateString();
     const visitorId = getOrCreateVisitorId();
     const visitedMarkKey = `today-leaked:visited:${todayStr}`;
+    const detectedSource = rememberTrafficSource(detectTrafficSourceKey());
 
     if (!localStorage.getItem(visitedMarkKey)) {
       const putRes = await fetch(
@@ -286,7 +364,6 @@ export async function trackAndFetchVisits(): Promise<VisitStats | null> {
       );
 
       if (putRes.ok) {
-        const sourceKey = detectTrafficSourceKey();
         await Promise.all([
           fetch(`${RTDB_BASE}/totals.json`, {
             method: 'PATCH',
@@ -296,7 +373,7 @@ export async function trackAndFetchVisits(): Promise<VisitStats | null> {
           fetch(`${RTDB_BASE}/sources/${todayStr}.json`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ [sourceKey]: { '.sv': { increment: 1 } } }),
+            body: JSON.stringify({ [detectedSource]: { '.sv': { increment: 1 } } }),
           }),
         ]);
         localStorage.setItem(visitedMarkKey, '1');

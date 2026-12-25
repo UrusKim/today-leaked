@@ -4,11 +4,38 @@ import rawIncidents from '../data/incidents.json';
 
 const RTDB_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked';
+const NOTIFY_URL =
+  'https://asia-northeast3-gen-lang-client-0000786340.cloudfunctions.net/todayLeakedNotify';
 
 const AUTH_SALT = 'today-leaked:boadmin:v1:';
 const AUTH_HASH = 'cd39f16ec9c1741cd5746cda153528eea2bbebca4023dc69fd0331cc1241c97b';
 const SESSION_KEY = 'today-leaked:boadmin:authed:v1';
 const LAUNCH_DATE = '2026-12-17';
+
+interface BoardMeta {
+  docId: string;
+  type: 'post' | 'reply';
+  postId: string;
+  replyId?: string;
+  createdAt: number;
+  verdict: 'human' | 'human_vpn' | 'suspect' | 'bot';
+  verdictReason?: string;
+  device?: string;
+  country?: string;
+  region?: string;
+  isp?: string;
+  networkType?: 'mobile' | 'isp' | 'vpn' | 'hosting' | 'bot' | 'unknown';
+  ipTag?: string;
+  visitorTag?: string;
+  source?: string;
+  visitDays?: number;
+  dwellSec?: number | null;
+  keyCount?: number | null;
+  pasteCount?: number | null;
+  webdriver?: boolean;
+  honeypot?: boolean;
+  backfilled?: boolean;
+}
 
 interface DayStat {
   date: string;
@@ -226,6 +253,7 @@ export default function AdminPage() {
   const [dayStats, setDayStats] = useState<DayStat[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>('ALL'); // 'ALL' | 'YYYY-MM-DD'
   const [posts, setPosts] = useState<BoardPost[]>([]);
+  const [boardMeta, setBoardMeta] = useState<Record<string, BoardMeta>>({});
   const [deletingPostId, setDeletingPostId] = useState<string | null>(null);
 
   // Inject noindex meta & page title
@@ -244,9 +272,14 @@ export default function AdminPage() {
     setLoading(true);
     try {
       const dates = buildDateList(rangeDays);
-      const [totalRes, boardRes, ...dayResults] = await Promise.all([
+      const [totalRes, boardRes, metaRes, ...dayResults] = await Promise.all([
         fetch(`${RTDB_BASE}/visits/totals/count.json`),
         fetch(`${RTDB_BASE}/board/posts.json`),
+        fetch(NOTIFY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'admin_meta', auth: AUTH_HASH }),
+        }).catch(() => null),
         ...dates.map(async (d) => {
           const [vRes, sRes, eRes] = await Promise.all([
             fetch(`${RTDB_BASE}/visits/days/${d}.json?shallow=true`),
@@ -304,6 +337,17 @@ export default function AdminPage() {
       setDayStats(computed);
       setUniqueUsers(seenBefore.size);
       setReturningUsers(multiDay);
+
+      if (metaRes && metaRes.ok) {
+        try {
+          const mJson = await metaRes.json();
+          if (mJson?.ok && mJson.items && typeof mJson.items === 'object') {
+            setBoardMeta(mJson.items as Record<string, BoardMeta>);
+          }
+        } catch {
+          // ignore metadata parse error
+        }
+      }
 
       if (boardRes.ok) {
         const bData = await boardRes.json();
@@ -516,6 +560,120 @@ export default function AdminPage() {
     () => Math.max(1, ...dayStats.map((d) => d.visitors)),
     [dayStats]
   );
+
+  // Count repeat occurrences per anonymous visitorTag / ipTag across all posts & replies
+  const tagCounts = useMemo(() => {
+    const vCounts = new Map<string, number>();
+    const iCounts = new Map<string, number>();
+    for (const m of Object.values(boardMeta)) {
+      if (m.visitorTag) vCounts.set(m.visitorTag, (vCounts.get(m.visitorTag) || 0) + 1);
+      if (m.ipTag) iCounts.set(m.ipTag, (iCounts.get(m.ipTag) || 0) + 1);
+    }
+    return { vCounts, iCounts };
+  }, [boardMeta]);
+
+  const renderMetaBadges = (docId: string, nickname: string) => {
+    const meta = boardMeta[docId];
+    if (!meta) {
+      if (nickname === '오늘도 털렸어 운영팀') {
+        return (
+          <div className="adm-board-signals">
+            <span className="adm-sig is-admin-bot">운영팀 자동답글</span>
+          </div>
+        );
+      }
+      return null;
+    }
+
+    const verdictMap: Record<BoardMeta['verdict'], { cls: string; label: string }> = {
+      human: { cls: 'is-human', label: '사람' },
+      human_vpn: { cls: 'is-vpn', label: '사람 (VPN)' },
+      suspect: { cls: 'is-suspect', label: '확인필요' },
+      bot: { cls: 'is-bot', label: 'AI·봇 의심' },
+    };
+    const vInfo = verdictMap[meta.verdict] || verdictMap.human;
+
+    const netTypeLabel =
+      meta.networkType === 'mobile'
+        ? '모바일'
+        : meta.networkType === 'vpn'
+          ? 'VPN'
+          : meta.networkType === 'hosting'
+            ? '호스팅'
+            : meta.networkType === 'bot'
+              ? '봇'
+              : '';
+    const locStr = [meta.country, meta.region].filter(Boolean).join(' ');
+    const netText = [
+      locStr,
+      meta.isp,
+      netTypeLabel && !meta.isp?.includes(netTypeLabel) ? `(${netTypeLabel})` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+
+    const sourceInfo = meta.source ? formatSourceLabel(meta.source) : null;
+
+    const behaviorParts: string[] = [];
+    if (typeof meta.dwellSec === 'number') {
+      behaviorParts.push(`${meta.dwellSec}초`);
+    }
+    if (typeof meta.pasteCount === 'number' && meta.pasteCount > 0) {
+      behaviorParts.push(`복붙 ${meta.pasteCount}`);
+    } else if (typeof meta.keyCount === 'number' && meta.keyCount > 0) {
+      behaviorParts.push(`${meta.keyCount}타`);
+    }
+    if (typeof meta.visitDays === 'number' && meta.visitDays >= 2) {
+      behaviorParts.push(`${meta.visitDays}일차`);
+    }
+
+    const primaryTag = meta.visitorTag || meta.ipTag || '';
+    const tagCount = meta.visitorTag
+      ? tagCounts.vCounts.get(meta.visitorTag) || 1
+      : meta.ipTag
+        ? tagCounts.iCounts.get(meta.ipTag) || 1
+        : 0;
+    const tagPrefix = meta.visitorTag ? 'ID' : 'IP';
+
+    return (
+      <div className="adm-board-signals">
+        <span className={`adm-sig ${vInfo.cls}`} title={meta.verdictReason || ''}>
+          {vInfo.label}
+        </span>
+        {meta.device && <span className="adm-sig">{meta.device}</span>}
+        {netText && (
+          <span
+            className="adm-sig"
+            title="통신사 중계국(PoP) 기준 대략 권역이며 실제 주소와 다를 수 있습니다"
+          >
+            {netText}
+          </span>
+        )}
+        {sourceInfo && (
+          <span className="adm-sig is-source" title={meta.source}>
+            유입: {sourceInfo.label}
+          </span>
+        )}
+        {behaviorParts.length > 0 && (
+          <span className="adm-sig mono" title="입력창 체류시간 · 복붙/타이핑 · 방문 일수">
+            {behaviorParts.join(' · ')}
+          </span>
+        )}
+        {primaryTag && (
+          <span
+            className={`adm-sig mono ${tagCount >= 2 ? 'is-repeat' : ''}`}
+            title={
+              meta.visitorTag
+                ? '브라우저 익명 방문자 해시 (원본 미저장)'
+                : '서버 단방향 IP 해시 (원본 IP 미저장)'
+            }
+          >
+            {tagCount >= 2 ? `단골 ${tagPrefix}#${primaryTag} (${tagCount}건)` : `${tagPrefix}#${primaryTag}`}
+          </span>
+        )}
+      </div>
+    );
+  };
 
   if (!authed) {
     return (
@@ -907,7 +1065,7 @@ export default function AdminPage() {
               {posts.filter((p) => p.deleted).length}건 · 댓글{' '}
               {posts.reduce((s, p) => s + p.replies.length, 0)})
             </h2>
-            <span>모든 글·댓글은 영구 삭제되지 않고 비노출(소프트 삭제) 보존됩니다</span>
+            <span>모든 글·댓글은 소프트 삭제 보존 · 원본 IP 없이 익명 해시·기기·통신사·유입 요약만 표시</span>
           </div>
           {posts.length === 0 ? (
             <div className="adm-empty">등록된 유출 제보가 없습니다.</div>
@@ -929,6 +1087,7 @@ export default function AdminPage() {
                           </span>
                         )}
                       </div>
+                      {renderMetaBadges(p.id, p.nickname)}
                       <p>{p.text}</p>
                     </div>
                     <button
@@ -960,6 +1119,7 @@ export default function AdminPage() {
                                 </span>
                               )}
                             </div>
+                            {renderMetaBadges(`${p.id}__${r.id}`, r.nickname)}
                             <p>{r.text}</p>
                           </div>
                           <button

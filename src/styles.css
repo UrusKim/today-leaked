@@ -1973,6 +1973,16 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  position: relative;
+}
+
+.board-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .board-form-top {
@@ -3685,6 +3695,78 @@ button {
 .adm-board-meta strong {
   color: var(--ink-strong);
   font-size: 12.5px;
+}
+
+.adm-board-signals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 7px;
+}
+
+.adm-sig {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.2;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.adm-sig.is-human {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #34d399;
+}
+
+[data-theme='light'] .adm-sig.is-human {
+  color: #047857;
+}
+
+.adm-sig.is-vpn {
+  background: rgba(139, 92, 246, 0.14);
+  border-color: rgba(139, 92, 246, 0.36);
+  color: #c4b5fd;
+}
+
+[data-theme='light'] .adm-sig.is-vpn {
+  color: #6d28d9;
+}
+
+.adm-sig.is-suspect {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber-soft);
+}
+
+.adm-sig.is-bot {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red-pale);
+}
+
+.adm-sig.is-source {
+  background: var(--ui-active-bg);
+  border-color: var(--ui-active-border);
+  color: var(--link);
+}
+
+.adm-sig.is-repeat {
+  background: var(--teal-bg);
+  border-color: var(--teal-border);
+  color: var(--teal-soft);
+}
+
+.adm-sig.is-admin-bot {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--ink-2);
 }
 
 .adm-board-main p {

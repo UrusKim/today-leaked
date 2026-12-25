@@ -2,11 +2,26 @@ const crypto = require('node:crypto');
 const { onRequest } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 
+let _db = null;
+function getDb() {
+  if (!_db) {
+    const { initializeApp, getApps } = require('firebase-admin/app');
+    const { getFirestore } = require('firebase-admin/firestore');
+    if (!getApps().length) {
+      initializeApp();
+    }
+    _db = getFirestore();
+  }
+  return _db;
+}
+
 const discordWebhook = defineSecret('TODAY_LEAKED_DISCORD_WEBHOOK');
 const t3WebhookUrl = defineSecret('TODAY_LEAKED_T3_WEBHOOK_URL');
 const t3WebhookSecret = defineSecret('TODAY_LEAKED_T3_WEBHOOK_SECRET');
 const RTDB_BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
+const META_COLLECTION = 'today_leaked_board_meta';
+const ADMIN_AUTH_HASH = 'cd39f16ec9c1741cd5746cda153528eea2bbebca4023dc69fd0331cc1241c97b';
 const SITE_URL = 'https://leakedtoday.com';
 const ADMIN_URL = 'https://leakedtoday.com/boadmin';
 const ALLOWED_ORIGINS = [
@@ -25,8 +40,28 @@ function clip(text, maxLen = 380) {
   return s.length > maxLen ? `${s.slice(0, maxLen)}…` : s;
 }
 
+function safeStr(val, maxLen = 64) {
+  if (typeof val !== 'string') return '';
+  return val.trim().slice(0, maxLen);
+}
+
+function safeInt(val, min = 0, max = 3_600_000) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(min, Math.min(max, Math.round(n)));
+}
+
 function isValidId(val) {
   return typeof val === 'string' && /^[A-Za-z0-9_-]{6,64}$/.test(val);
+}
+
+function timingSafeHexEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  try {
+    return crypto.timingSafeEqual(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8'));
+  } catch {
+    return false;
+  }
 }
 
 function markNotified(key) {
@@ -37,6 +72,248 @@ function markNotified(key) {
   if (notifiedKeys.has(key)) return false;
   notifiedKeys.set(key, now);
   return true;
+}
+
+function extractClientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    return xff.split(',')[0].trim();
+  }
+  return String(req.ip || req.socket?.remoteAddress || '').trim();
+}
+
+function makeSaltedIpTag(ip, secretKey) {
+  if (!ip) return '';
+  const key = String(secretKey || 'today-leaked-ip-salt-v1');
+  return crypto.createHmac('sha256', key).update(ip, 'utf8').digest('hex').slice(0, 8);
+}
+
+function parseUserAgent(uaRaw) {
+  const ua = String(uaRaw || '').trim();
+  if (!ua) {
+    return { device: '알 수 없음', isBotUa: true };
+  }
+
+  const botMatch = ua.match(
+    /(HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|curl\/|wget\/|python-requests|aiohttp|httpx|Scrapy|axios|node-fetch|Go-http-client|WindowsPowerShell|GPTBot|ClaudeBot|ChatGPT-User|Anthropic|OpenAI|PerplexityBot|Googlebot|Bingbot)/i
+  );
+  if (botMatch) {
+    return { device: `자동화·CLI (${botMatch[1].replace(/\/$/, '')})`, isBotUa: true };
+  }
+
+  let os = '기타 OS';
+  if (/iPhone/i.test(ua)) os = 'iPhone';
+  else if (/iPad/i.test(ua)) os = 'iPad';
+  else if (/Android/i.test(ua)) os = 'Android';
+  else if (/Windows NT/i.test(ua)) os = 'Windows';
+  else if (/Macintosh|Mac OS X/i.test(ua)) os = 'macOS';
+  else if (/CrOS/i.test(ua)) os = 'ChromeOS';
+  else if (/Linux/i.test(ua)) os = 'Linux';
+
+  let browser = '브라우저';
+  if (/KAKAOTALK/i.test(ua)) browser = '카카오톡 인앱';
+  else if (/NAVER\(|NAVER\//i.test(ua)) browser = '네이버 인앱';
+  else if (/Instagram/i.test(ua)) browser = '인스타 인앱';
+  else if (/Barcelona|Threads/i.test(ua)) browser = '스레드 인앱';
+  else if (/FBAN|FBAV|FB_IAB/i.test(ua)) browser = '페이스북 인앱';
+  else if (/SamsungBrowser/i.test(ua)) browser = '삼성브라우저';
+  else if (/Whale\//i.test(ua)) browser = '웨일';
+  else if (/Edg\//i.test(ua) || /EdgiOS|EdgA/i.test(ua)) browser = 'Edge';
+  else if (/Firefox|FxiOS/i.test(ua)) browser = 'Firefox';
+  else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+  else if (/Chrome|CriOS/i.test(ua)) browser = 'Chrome';
+  else if (/Safari/i.test(ua)) browser = 'Safari';
+
+  return { device: `${os} · ${browser}`, isBotUa: false };
+}
+
+const KR_REGION_MAP = {
+  Seoul: '서울',
+  'Gyeonggi-do': '경기',
+  Incheon: '인천',
+  'Gangwon-do': '강원',
+  Busan: '부산',
+  Daegu: '대구',
+  Daejeon: '대전',
+  Gwangju: '광주',
+  Ulsan: '울산',
+  Sejong: '세종',
+  'Chungcheongbuk-do': '충북',
+  'Chungcheongnam-do': '충남',
+  'Jeollabuk-do': '전북',
+  'Jeonbuk-do': '전북',
+  'Jeollanam-do': '전남',
+  'Gyeongsangbuk-do': '경북',
+  'Gyeongsangnam-do': '경남',
+  'Jeju-do': '제주',
+};
+
+function normalizeIspName(rawIsp) {
+  const s = String(rawIsp || '').trim();
+  if (!s) return '';
+  if (/Korea Telecom|\bKT\b/i.test(s)) return 'KT';
+  if (/SK Broadband/i.test(s)) return 'SK브로드밴드';
+  if (/SK[- ]?TELECOM/i.test(s)) return 'SKT';
+  if (/LG HelloVision/i.test(s)) return 'LG 헬로비전';
+  if (/LGTELECOM|LG U\+/i.test(s)) return 'LG U+';
+  if (/LG DACOM|LG Powercomm|Boranet/i.test(s)) return 'LG U+ 유선';
+  if (/NHNCLOUD/i.test(s)) return 'NHN Cloud';
+  if (/PacketHub/i.test(s)) return 'VPN (PacketHub)';
+  return s.slice(0, 26);
+}
+
+async function lookupCoarseNetwork(ip) {
+  if (!ip || ip === '127.0.0.1' || ip === '::1') {
+    return { country: '', region: '', isp: '', networkType: 'unknown' };
+  }
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 2400);
+  try {
+    const res = await fetch(
+      `http://ip-api.com/json/${encodeURIComponent(ip)}?fields=status,countryCode,regionName,isp,mobile,proxy,hosting`,
+      { signal: ac.signal }
+    );
+    if (!res.ok) return { country: '', region: '', isp: '', networkType: 'unknown' };
+    const data = await res.json();
+    if (!data || data.status !== 'success') {
+      return { country: '', region: '', isp: '', networkType: 'unknown' };
+    }
+    const country = safeStr(data.countryCode, 4).toUpperCase();
+    const regionRaw = safeStr(data.regionName, 32);
+    const region = KR_REGION_MAP[regionRaw] || regionRaw;
+    const isp = normalizeIspName(data.isp);
+    let networkType = 'isp';
+    if (data.proxy === true) networkType = 'vpn';
+    else if (data.hosting === true) networkType = 'hosting';
+    else if (data.mobile === true) networkType = 'mobile';
+    return { country, region, isp, networkType };
+  } catch {
+    return { country: '', region: '', isp: '', networkType: 'unknown' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function sanitizeClientSignals(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const visitorTag = safeStr(raw.visitorTag, 16).replace(/[^a-f0-9]/gi, '').toLowerCase();
+  const source = safeStr(raw.source, 64).replace(/[^a-z0-9:_-]/gi, '').toLowerCase();
+  return {
+    visitorTag,
+    source,
+    visitDays: safeInt(raw.visitDays, 1, 9999),
+    dwellMs: safeInt(raw.dwellMs, 0, 3_600_000),
+    keyCount: safeInt(raw.keyCount, 0, 9999),
+    pasteCount: safeInt(raw.pasteCount, 0, 999),
+    webdriver: Boolean(raw.webdriver),
+    honeypot: Boolean(raw.honeypot),
+    tz: safeStr(raw.tz, 48),
+    lang: safeStr(raw.lang, 24),
+  };
+}
+
+function classifyVerdict({ isBotUa, networkType, signals }) {
+  if (signals?.honeypot) {
+    return { verdict: 'bot', verdictReason: '허니팟 필드 자동입력 감지' };
+  }
+  if (signals?.webdriver || isBotUa) {
+    return { verdict: 'bot', verdictReason: '자동화 브라우저/CLI 감지' };
+  }
+  const hasTelemetry = Boolean(signals);
+  const dwellSec = hasTelemetry ? Math.round(signals.dwellMs / 1000) : null;
+  const zeroInteraction =
+    hasTelemetry && signals.dwellMs < 900 && signals.keyCount === 0 && signals.pasteCount === 0;
+
+  if (networkType === 'hosting' && zeroInteraction) {
+    return { verdict: 'bot', verdictReason: '클라우드 대역 · 입력 흔적 없음' };
+  }
+  if (networkType === 'hosting') {
+    return { verdict: 'suspect', verdictReason: '클라우드/호스팅 대역 (사내 VDI·VPN 또는 봇)' };
+  }
+  if (zeroInteraction) {
+    return { verdict: 'suspect', verdictReason: '초단시간 제출 (키 입력·복붙 미감지)' };
+  }
+  if (networkType === 'vpn') {
+    return { verdict: 'human_vpn', verdictReason: 'VPN/프록시 경유 · 정상 브라우저' };
+  }
+  if (hasTelemetry && signals.pasteCount > 0 && signals.keyCount <= 12) {
+    return {
+      verdict: 'human',
+      verdictReason: `일반 통신사 · 정상 브라우저 (복붙 제보, ${dwellSec}초)`,
+    };
+  }
+  return { verdict: 'human', verdictReason: '일반 통신사 · 정상 브라우저' };
+}
+
+async function recordEnrichedMeta({ req, docId, type, postId, replyId, createdAt, rawSignals }) {
+  try {
+    const ip = extractClientIp(req);
+    const uaInfo = parseUserAgent(req.headers['user-agent']);
+    const net = await lookupCoarseNetwork(ip);
+    const signals = sanitizeClientSignals(rawSignals);
+    const ipTag = makeSaltedIpTag(ip, t3WebhookSecret.value());
+    const effectiveNetType = uaInfo.isBotUa ? 'bot' : net.networkType;
+    const { verdict, verdictReason } = classifyVerdict({
+      isBotUa: uaInfo.isBotUa,
+      networkType: effectiveNetType,
+      signals,
+    });
+
+    const meta = {
+      docId,
+      type,
+      postId,
+      ...(replyId ? { replyId } : {}),
+      createdAt,
+      verdict,
+      verdictReason,
+      device: uaInfo.device,
+      country: net.country,
+      region: net.region,
+      isp: net.isp,
+      networkType: effectiveNetType,
+      ipTag,
+      visitorTag: signals?.visitorTag || '',
+      source: signals?.source || '',
+      visitDays: signals?.visitDays || 0,
+      dwellSec: signals ? Math.round(signals.dwellMs / 1000) : null,
+      keyCount: signals ? signals.keyCount : null,
+      pasteCount: signals ? signals.pasteCount : null,
+      webdriver: Boolean(signals?.webdriver),
+      honeypot: Boolean(signals?.honeypot),
+      recordedAt: Date.now(),
+    };
+
+    const ref = getDb().collection(META_COLLECTION).doc(docId);
+    const snap = await ref.get();
+    if (!snap.exists) {
+      await ref.set(meta);
+    }
+    return meta;
+  } catch (err) {
+    console.error('recordEnrichedMeta failed:', err);
+    return null;
+  }
+}
+
+function formatDiscordSignalLine(meta) {
+  if (!meta) return '';
+  const verdictEmoji =
+    meta.verdict === 'human'
+      ? '✅ 사람'
+      : meta.verdict === 'human_vpn'
+        ? '🛡️ 사람(VPN)'
+        : meta.verdict === 'suspect'
+          ? '⚠️ 확인필요'
+          : '🤖 AI·봇 의심';
+  const parts = [verdictEmoji, meta.device];
+  if (meta.isp) {
+    const netLoc = [meta.country, meta.region].filter(Boolean).join(' ');
+    parts.push(netLoc ? `${meta.isp} (${netLoc})` : meta.isp);
+  }
+  if (meta.source) parts.push(`유입: ${meta.source}`);
+  if (meta.visitorTag) parts.push(`#${meta.visitorTag}`);
+  return parts.filter(Boolean).join(' · ');
 }
 
 async function postDiscordEmbed(webhookUrl, embed) {
@@ -99,7 +376,32 @@ exports.todayLeakedNotify = onRequest(
       return;
     }
 
-    const { type, postId, replyId } = req.body || {};
+    const { type, postId, replyId, signals, auth } = req.body || {};
+
+    // Admin-only metadata lookup for /boadmin (no raw IP stored or returned)
+    if (type === 'admin_meta') {
+      if (!timingSafeHexEqual(String(auth || ''), ADMIN_AUTH_HASH)) {
+        res.status(403).json({ ok: false, error: 'forbidden' });
+        return;
+      }
+      try {
+        const snap = await getDb()
+          .collection(META_COLLECTION)
+          .orderBy('createdAt', 'desc')
+          .limit(300)
+          .get();
+        const items = {};
+        snap.forEach((doc) => {
+          items[doc.id] = doc.data();
+        });
+        res.status(200).json({ ok: true, items });
+      } catch (err) {
+        console.error('admin_meta read failed:', err);
+        res.status(500).json({ ok: false, error: 'meta_read_failed' });
+      }
+      return;
+    }
+
     if (!isValidId(postId) || (type !== 'post' && type !== 'reply')) {
       res.status(400).json({ ok: false, error: 'invalid_payload' });
       return;
@@ -134,15 +436,28 @@ exports.todayLeakedNotify = onRequest(
           res.status(200).json({ ok: true, skipped: 'stale' });
           return;
         }
+        const meta = await recordEnrichedMeta({
+          req,
+          docId: postId,
+          type: 'post',
+          postId,
+          createdAt,
+          rawSignals: signals,
+        });
+        const signalLine = formatDiscordSignalLine(meta);
+        const fields = [
+          { name: '작성자', value: clip(post.nickname || '익명', 30), inline: true },
+          { name: '관리', value: `[어드민 바로가기](${ADMIN_URL})`, inline: true },
+          { name: '제보 내용', value: clip(post.text, 400) },
+        ];
+        if (signalLine) {
+          fields.push({ name: '작성자 신호', value: signalLine });
+        }
         await postDiscordEmbed(discordWebhook.value(), {
           title: '🚨 새 유출 제보가 등록되었습니다',
           url: SITE_URL,
           color: 0xef4444,
-          fields: [
-            { name: '작성자', value: clip(post.nickname || '익명', 30), inline: true },
-            { name: '관리', value: `[어드민 바로가기](${ADMIN_URL})`, inline: true },
-            { name: '제보 내용', value: clip(post.text, 400) },
-          ],
+          fields,
           timestamp: new Date(createdAt).toISOString(),
         });
         if (
@@ -178,17 +493,31 @@ exports.todayLeakedNotify = onRequest(
         return;
       }
 
+      const meta = await recordEnrichedMeta({
+        req,
+        docId: `${postId}__${replyId}`,
+        type: 'reply',
+        postId,
+        replyId,
+        createdAt,
+        rawSignals: signals,
+      });
+      const signalLine = formatDiscordSignalLine(meta);
       const parentSummary = `**${clip(post.nickname || '익명', 24)}**: ${clip(post.text, 120)}`;
+      const fields = [
+        { name: '댓글 작성자', value: clip(reply.nickname || '익명', 30), inline: true },
+        { name: '관리', value: `[어드민 바로가기](${ADMIN_URL})`, inline: true },
+        { name: '댓글 내용', value: clip(reply.text, 300) },
+        { name: '원글 제보', value: parentSummary },
+      ];
+      if (signalLine) {
+        fields.push({ name: '작성자 신호', value: signalLine });
+      }
       await postDiscordEmbed(discordWebhook.value(), {
         title: '💬 유출 제보에 새 댓글이 달렸습니다',
         url: SITE_URL,
         color: 0x3b82f6,
-        fields: [
-          { name: '댓글 작성자', value: clip(reply.nickname || '익명', 30), inline: true },
-          { name: '관리', value: `[어드민 바로가기](${ADMIN_URL})`, inline: true },
-          { name: '댓글 내용', value: clip(reply.text, 300) },
-          { name: '원글 제보', value: parentSummary },
-        ],
+        fields,
         timestamp: new Date(createdAt).toISOString(),
       });
       if (
