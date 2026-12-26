@@ -914,8 +914,13 @@ def main() -> None:
     )
     valid_months_set = set(valid_months_list)
 
-    # 1. robots.txt (explicitly exclude /boadmin)
+    # 1. robots.txt (explicitly allow Naver Yeti & exclude /boadmin)
     robots_txt = (
+        "User-agent: Yeti\n"
+        "Allow: /\n"
+        "Disallow: /boadmin\n"
+        "Disallow: /boadmin/\n"
+        "\n"
         "User-agent: *\n"
         "Allow: /\n"
         "Disallow: /boadmin\n"
@@ -1072,9 +1077,9 @@ def main() -> None:
     )
     (PUBLIC_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8", newline="\n")
 
-    # 8. rss.xml pointing to canonical /breach/<id>/ pages
+    # 8. rss.xml pointing to canonical /breach/<id>/ pages (latest 50 items for fast Naver/RSS ingestion)
     rss_items: list[str] = []
-    for inc in incidents_sorted:
+    for inc in incidents_sorted[:50]:
         company = inc.get("company") or ""
         service = inc.get("service") or company
         scale = inc.get("affectedLabel") or "규모 확인 중"
@@ -1210,6 +1215,8 @@ def main() -> None:
 
     hub_nav_links = (
         '          <a href="/check/">내 개인정보 유출 확인·조회 방법</a> · '
+        + '<a href="/story/">메이킹 스토리</a> · '
+        + '<a href="/about/">서비스 소개</a> · '
         + " · ".join(f'<a href="/category/{s}/">{html.escape(n)} 유출</a>' for n, s, _, _ in CATEGORIES)
         + (" · " + " · ".join(f'<a href="/monthly/{mo}/">{mo.replace("-", ".")}월 정리</a>' for mo in valid_months_list[:4]) if valid_months_list else "")
     )
@@ -1217,23 +1224,21 @@ def main() -> None:
     li_html = "\n".join(
         f'          <li><a href="/breach/{html.escape(inc["id"])}/"><strong>{html.escape(inc.get("company", ""))}</strong> '
         f"({html.escape(inc.get('service', ''))}) — {html.escape(inc.get('announcedDate', ''))} · "
-        f"{html.escape(inc.get('affectedLabel') or '')}</a>: {html.escape(inc.get('summary', ''))}</li>"
-        for inc in incidents_sorted
+        f"{html.escape(inc.get('affectedLabel') or '')}</a>: {html.escape(trim_description(inc.get('summary', ''), 120))}</li>"
+        for inc in incidents_sorted[:40]
     )
 
     noscript_block = (
-        "    <!-- SEO_AUTO_NOSCRIPT_START -->\n"
-        "    <noscript>\n"
-        '      <main style="max-width:760px;margin:2rem auto;padding:1rem;font-family:sans-serif;line-height:1.6;">\n'
-        "        <h1>오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 &amp; 공식 확인 허브</h1>\n"
-        f"        <p>국내 주요 개인정보 유출 사건 {total_inc}건을 최신순으로 정리하고, 개인정보 입력 없이 각 기업 공식 확인 페이지와 KISA 털린 내 정보 찾기·엠세이퍼로 바로 연결합니다.</p>\n"
-        f"        <nav>{hub_nav_links}</nav>\n"
-        "        <ul>\n"
+        "      <!-- SEO_AUTO_NOSCRIPT_START -->\n"
+        '      <main style="max-width:960px;margin:0 auto;padding:24px 18px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.65;color:#d6dce7;background:#171c26;">\n'
+        '        <h1 style="margin:0 0 8px;font-size:24px;color:#e6ebf3;">오늘도 털렸어? — 2025~2026 국내 개인정보 유출 타임라인 &amp; 공식 확인 허브</h1>\n'
+        f'        <p style="margin:0 0 14px;color:#94a0b6;">국내 주요 개인정보 유출 사건 {total_inc}건을 최신순으로 정리하고, 개인정보 입력 없이 각 기업 공식 확인 페이지와 KISA 털린 내 정보 찾기·엠세이퍼로 바로 연결합니다. (운영: 407X · leakedtoday.com)</p>\n'
+        f'        <nav style="margin:0 0 16px;font-size:13px;line-height:1.9;">{hub_nav_links}</nav>\n'
+        '        <ul style="padding-left:18px;margin:0;font-size:13.5px;line-height:1.7;">\n'
         f"{li_html}\n"
         "        </ul>\n"
         "      </main>\n"
-        "    </noscript>\n"
-        "    <!-- SEO_AUTO_NOSCRIPT_END -->"
+        "      <!-- SEO_AUTO_NOSCRIPT_END -->"
     )
 
     index_text = INDEX_HTML.read_text(encoding="utf-8")
@@ -1244,7 +1249,7 @@ def main() -> None:
         flags=re.DOTALL,
     )
     index_text = re.sub(
-        r"    <!-- SEO_AUTO_NOSCRIPT_START -->.*?<!-- SEO_AUTO_NOSCRIPT_END -->",
+        r"[ \t]*<!-- SEO_AUTO_NOSCRIPT_START -->.*?<!-- SEO_AUTO_NOSCRIPT_END -->",
         lambda _: noscript_block,
         index_text,
         flags=re.DOTALL,
