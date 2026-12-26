@@ -6,7 +6,15 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:08:36 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:04:33 +0900</lastBuildDate>
+    <item>
+      <title>[광주과학기술원 (GIST)] 광주과학기술원 (슈퍼컴퓨팅센터 AI 플랫폼 OpenHPC) 개인정보 유출 (329명 (탈퇴 회원 포함))</title>
+      <link>https://leakedtoday.com/breach/gist-openhpc-2026-12/</link>
+      <guid isPermaLink="true">https://leakedtoday.com/breach/gist-openhpc-2026-12/</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <category>교육·채용</category>
+      <description>광주과학기술원(GIST)이 운영하는 슈퍼컴퓨팅센터 AI 플랫폼(OpenHPC)에 2026년 12월 20일 오후 5시 45분부터 오후 6시 15분까지 약 30분간 외부 공격자가 불법 접근해 회원정보 데이터베이스(DB)를 무단 복사하면서 탈퇴 회원을 포함한 이용자 329명의 개인정보가 유출되었습니다. 유출된 항목은 이름, 아이디, 원문이 아닌 변환값 형태의 비밀번호, 휴대전화번호, 이메일 주소, 소속 등이며 이용자별로 일부 상이합니다. 광주과학기술원은 12월 21일 침해 정황을 인지한 직후 의심 접속 차단, 의심 계정 비활성화 및 권한 회수, 관리자 인증정보 변경, 서버 인증키 교체를 실시하고 12월 22일 개인정보보호위원회 등 관계기관 신고와 함께 피해 시스템 전체 네트워크를 차단했으며, 복사된 DB 사본의 외부 반출 여부를 조사하는 한편 12월 24일 공식 공지문 게시와 대상자 개별 통지(작업공간 이용자 추가 안내 포함)를 진행했습니다. / 유출 항목: 이름, 아이디, 비밀번호(변환값), 휴대전화번호, 이메일 주소, 소속 / 확인 방법: 광주과학기술원(GIST) 공식 공지 원문 확인 및 개별 통지 수신 여부 점검, 본인 유출 여부·항목 확인 및 피해 접수는 총무팀(062-715-2103, privacy@gist.ac.kr) 문의</description>
+    </item>
     <item>
       <title>[삼성소리샘복지관 (사회복지법인 서울삼성원)] 삼성소리샘복지관 (내부 전산시스템) 개인정보 유출 (이용자·보호자 (규모·유출 여부 조사 중))</title>
       <link>https://leakedtoday.com/breach/sorisaem-2026-12/</link>
