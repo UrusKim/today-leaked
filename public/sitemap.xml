@@ -109,7 +109,19 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/dongwonfnb-matrixcloud-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/kyobosec-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/elandmall-chatbot-2026-12/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -128,6 +140,18 @@
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/lgcns-techsupport-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/friendliai-suite-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/gs25-gsclass-getsmart-2026-12/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
