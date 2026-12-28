@@ -475,7 +475,22 @@ export default function App() {
             </div>
             <p className="nr-brand-sub">
               <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
-              마지막 확인 <strong className="mono">{lastUpdated}</strong>
+              <span>
+                마지막 확인 <strong className="mono">{lastUpdated}</strong>
+              </span>
+              <span className="nr-sub-sep" aria-hidden="true">·</span>
+              <a
+                href="/story/"
+                className="nr-story-link"
+                onClick={() => {
+                  trackEvent('story_click', { placement: 'header' });
+                  trackRtdbEvents(['story:click_header']);
+                }}
+              >
+                <Icon name="journal-text" size={11} />
+                <span>제작기</span>
+                <Icon name="chevron-right" size={10} />
+              </a>
             </p>
           </div>
 
@@ -1066,7 +1081,16 @@ export default function App() {
               </a>
             </span>
             <span className="footer-right">
-              <a href="/story/" className="footer-link">메이킹 스토리</a>
+              <a
+                href="/story/"
+                className="footer-link"
+                onClick={() => {
+                  trackEvent('story_click', { placement: 'footer' });
+                  trackRtdbEvents(['story:click_footer']);
+                }}
+              >
+                메이킹 스토리
+              </a>
               <span className="footer-sep">·</span>
               <a href="/about/" className="footer-link">서비스 소개</a>
               <span className="footer-sep">·</span>

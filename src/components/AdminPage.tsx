@@ -1097,6 +1097,20 @@ export default function AdminPage() {
                 제보 {activeEvents['board:post'] ?? 0}건 · 댓글 {activeEvents['board:reply'] ?? 0}건 (기간 내)
               </div>
             </div>
+
+            <div className="adm-ev-card is-story">
+              <div className="adm-ev-top">
+                <span className="adm-ev-l">메이킹 스토리 조회</span>
+                <Icon name="journal-text" size={14} />
+              </div>
+              <div className="adm-ev-v mono">
+                {(activeEvents['story:unique'] ?? 0).toLocaleString()}
+                <small>명</small>
+              </div>
+              <div className="adm-ev-s">
+                총 조회 {(activeEvents['story:view'] ?? 0).toLocaleString()}회 · 상단 {activeEvents['story:click_header'] ?? 0} · 푸터 {activeEvents['story:click_footer'] ?? 0}
+              </div>
+            </div>
           </div>
         </section>
 

@@ -339,11 +339,43 @@ button {
   margin: 5px 0 0;
   font-size: 13.5px;
   color: var(--muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
 }
 
 .nr-brand-sub strong {
   color: var(--ink-2);
   font-weight: 650;
+}
+
+.nr-sub-sep {
+  color: var(--muted-2);
+}
+
+.nr-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink-2);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.5;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.nr-story-link:hover {
+  color: var(--ink-strong);
+  border-color: var(--control-border);
+  background: var(--surface-hover);
+  text-decoration: none;
 }
 
 .nr-header-actions {
@@ -4084,7 +4116,7 @@ button {
 
 .adm-ev-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 10px;
 }
 
@@ -4108,6 +4140,11 @@ button {
   border-color: var(--red-border);
 }
 
+.adm-ev-card.is-story {
+  background: linear-gradient(180deg, rgba(110, 168, 254, 0.12), var(--surface-2) 78%);
+  border-color: rgba(110, 168, 254, 0.32);
+}
+
 .adm-ev-top {
   display: flex;
   align-items: center;
@@ -4121,6 +4158,10 @@ button {
 
 .adm-ev-card.is-red .adm-ev-top {
   color: var(--red-soft);
+}
+
+.adm-ev-card.is-story .adm-ev-top {
+  color: var(--link);
 }
 
 .adm-ev-l {

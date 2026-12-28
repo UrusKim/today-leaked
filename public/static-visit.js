@@ -288,6 +288,31 @@
     }
   } catch (e) {}
 
+  // 2b. Track dedicated page views for /story/ (unique daily readers + total views)
+  try {
+    var normPath = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    if (normPath === '/story') {
+      var storyToday = getKstDateString();
+      var storySeenKey = 'today-leaked:story_seen:' + storyToday;
+      var storyEvs = ['story:view'];
+      var isFirstStoryToday = false;
+      try {
+        if (!localStorage.getItem(storySeenKey)) {
+          storyEvs.push('story:unique');
+          localStorage.setItem(storySeenKey, '1');
+          isFirstStoryToday = true;
+        }
+      } catch (e) {
+        storyEvs.push('story:unique');
+        isFirstStoryToday = true;
+      }
+      trackEvents(storyEvs);
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'story_view', { is_unique_today: isFirstStoryToday });
+      }
+    }
+  } catch (e) {}
+
   // 3. Wire copy-share button and outbound click tracking on static breach pages
   document.addEventListener('DOMContentLoaded', function () {
     var copyBtn = document.getElementById('copy-share-btn');
