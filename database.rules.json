@@ -40,10 +40,21 @@
         }
       },
       "board": {
+        "images": {
+          "$imgId": {
+            ".read": true,
+            ".write": "!data.exists() && $imgId.matches(/^[A-Za-z0-9_-]{8,64}$/) && newData.hasChildren(['dataUrl', 'createdAt']) && newData.child('createdAt').isNumber() && newData.child('dataUrl').isString() && newData.child('dataUrl').val().length >= 50 && newData.child('dataUrl').val().length <= 350000 && (newData.child('dataUrl').val().beginsWith('data:image/webp;base64,') || newData.child('dataUrl').val().beginsWith('data:image/jpeg;base64,') || newData.child('dataUrl').val().beginsWith('data:image/png;base64,'))"
+          }
+        },
         "posts": {
           ".read": true,
           "$postId": {
-            ".write": "!data.exists() && newData.hasChildren(['text', 'nickname', 'createdAt', 'tokenHash']) && newData.child('text').isString() && newData.child('text').val().length >= 1 && newData.child('text').val().length <= 400 && newData.child('nickname').isString() && newData.child('nickname').val().length >= 1 && newData.child('nickname').val().length <= 24",
+            ".write": "!data.exists() && newData.hasChildren(['text', 'nickname', 'createdAt', 'tokenHash']) && newData.child('text').isString() && newData.child('text').val().length <= 2000 && (newData.child('text').val().length >= 1 || newData.child('imageIds').hasChild('0')) && newData.child('nickname').isString() && newData.child('nickname').val().length >= 1 && newData.child('nickname').val().length <= 24",
+            "imageIds": {
+              "$idx": {
+                ".validate": "($idx === '0' || $idx === '1' || $idx === '2') && newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{8,64}$/)"
+              }
+            },
             "likes": {
               ".write": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99999"
             },

@@ -2,11 +2,22 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import { trackEvent, trackRtdbEvents } from '../utils/analytics';
 import { getVisitorSignalContext } from '../utils/visitCounter';
+import {
+  MAX_BOARD_IMAGES,
+  compressImageFile,
+  fetchBoardImage,
+  formatFileSizeKb,
+  getCachedBoardImage,
+  isValidImageId,
+  uploadBoardImage,
+} from '../utils/boardImages';
 
 const BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
 const NOTIFY_URL =
   'https://asia-northeast3-gen-lang-client-0000786340.cloudfunctions.net/todayLeakedNotify';
+const MAX_POST_LENGTH = 2000;
+const COLLAPSE_TEXT_LENGTH = 400;
 
 interface ClientSignals {
   visitorTag: string;
@@ -59,7 +70,82 @@ export interface BoardPost {
   createdAt: number;
   likes: number;
   tokenHash: string;
+  imageIds: string[];
   replies: BoardReply[];
+}
+
+interface PendingAttachment {
+  localId: string;
+  dataUrl: string;
+  byteSize: number;
+}
+
+function BoardPostImages({
+  imageIds,
+  onPreview,
+}: {
+  imageIds: string[];
+  onPreview: (src: string) => void;
+}) {
+  const [urls, setUrls] = useState<Record<string, string | null>>(() => {
+    const init: Record<string, string | null> = {};
+    for (const id of imageIds) {
+      const cached = getCachedBoardImage(id);
+      if (cached) init[id] = cached;
+    }
+    return init;
+  });
+
+  useEffect(() => {
+    let active = true;
+    const missing = imageIds.filter((id) => urls[id] === undefined);
+    if (missing.length === 0) return;
+
+    Promise.all(missing.map(async (id) => [id, await fetchBoardImage(id)] as const)).then(
+      (results) => {
+        if (!active) return;
+        setUrls((prev) => {
+          const next = { ...prev };
+          for (const [id, src] of results) {
+            next[id] = src;
+          }
+          return next;
+        });
+      }
+    );
+
+    return () => {
+      active = false;
+    };
+  }, [imageIds, urls]);
+
+  if (imageIds.length === 0) return null;
+
+  return (
+    <div className={`board-img-grid count-${Math.min(imageIds.length, 3)}`}>
+      {imageIds.map((id, idx) => {
+        const src = urls[id];
+        if (src === undefined) {
+          return <div key={id} className="board-img-skeleton" aria-label="첨부 이미지 로딩 중" />;
+        }
+        if (!src) return null;
+        return (
+          <button
+            key={id}
+            type="button"
+            className="board-img-thumb"
+            onClick={() => onPreview(src)}
+            aria-label={`첨부 캡쳐 ${idx + 1} 크게 보기`}
+          >
+            <img src={src} alt={`제보 첨부 캡쳐 ${idx + 1}`} loading="lazy" />
+            <span className="board-img-zoom-badge">
+              <Icon name="zoom-in" size={12} />
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 interface BoardModalProps {
@@ -117,6 +203,12 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   const [submitting, setSubmitting] = useState(false);
   const [myTokens, setMyTokens] = useState<Record<string, string>>(() => loadMap(TOKENS_KEY));
   const [likedIds, setLikedIds] = useState<string[]>(() => loadArr(LIKES_KEY));
+  const [pendingImages, setPendingImages] = useState<PendingAttachment[]>([]);
+  const [processingImages, setProcessingImages] = useState(false);
+  const [attachError, setAttachError] = useState<string | null>(null);
+  const [expandedPostIds, setExpandedPostIds] = useState<Record<string, boolean>>({});
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // 1-depth reply state (only top-level posts can receive replies)
   const [openReplyPostId, setOpenReplyPostId] = useState<string | null>(null);
@@ -196,6 +288,10 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             })
             .sort((a, b) => a.createdAt - b.createdAt);
 
+          const imageIds = Array.isArray(row.imageIds)
+            ? row.imageIds.filter(isValidImageId).slice(0, MAX_BOARD_IMAGES)
+            : [];
+
           return {
             id,
             nickname: row.nickname || '익명',
@@ -203,6 +299,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             createdAt: typeof row.createdAt === 'number' ? row.createdAt : 0,
             likes: typeof row.likes === 'number' ? row.likes : 0,
             tokenHash: row.tokenHash || '',
+            imageIds,
             replies,
           };
         })
@@ -230,13 +327,96 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     }
   }, [open, fetchPosts]);
 
+  const addImageFiles = useCallback(
+    async (files: File[]) => {
+      if (!files.length) return;
+      setAttachError(null);
+      const remaining = MAX_BOARD_IMAGES - pendingImages.length;
+      if (remaining <= 0) {
+        setAttachError(`캡쳐 이미지는 최대 ${MAX_BOARD_IMAGES}장까지 첨부할 수 있습니다.`);
+        return;
+      }
+
+      const targets = files.slice(0, remaining);
+      if (files.length > remaining) {
+        setAttachError(`최대 ${MAX_BOARD_IMAGES}장까지만 첨부되어 앞 ${remaining}장만 추가했습니다.`);
+      }
+
+      setProcessingImages(true);
+      try {
+        const added: PendingAttachment[] = [];
+        for (const file of targets) {
+          try {
+            const compressed = await compressImageFile(file);
+            added.push({
+              localId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+              dataUrl: compressed.dataUrl,
+              byteSize: compressed.byteSize,
+            });
+          } catch (err) {
+            setAttachError(
+              err instanceof Error ? err.message : '이미지 처리 중 오류가 발생했습니다.'
+            );
+          }
+        }
+        if (added.length > 0) {
+          if (postFocusAtRef.current === null) {
+            postFocusAtRef.current = Date.now();
+          }
+          setPendingImages((prev) => [...prev, ...added].slice(0, MAX_BOARD_IMAGES));
+        }
+      } finally {
+        setProcessingImages(false);
+        if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+        }
+      }
+    },
+    [pendingImages.length]
+  );
+
+  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const list = e.target.files ? Array.from(e.target.files) : [];
+    if (list.length > 0) {
+      void addImageFiles(list);
+    }
+  };
+
+  const handleTextareaPaste = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    postPasteCountRef.current += 1;
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    const imageFiles: File[] = [];
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (item.kind === 'file' && item.type.startsWith('image/')) {
+        const f = item.getAsFile();
+        if (f) imageFiles.push(f);
+      }
+    }
+    if (imageFiles.length > 0) {
+      // Allow text paste too if clipboard also has plain text; otherwise stop empty paste side-effects
+      const hasPlainText = Boolean(e.clipboardData.getData('text/plain'));
+      if (!hasPlainText) {
+        e.preventDefault();
+      }
+      void addImageFiles(imageFiles);
+    }
+  };
+
+  const handleRemovePendingImage = (localId: string) => {
+    setPendingImages((prev) => prev.filter((item) => item.localId !== localId));
+    setAttachError(null);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = text.trim();
-    if (!trimmed || submitting) return;
+    if ((!trimmed && pendingImages.length === 0) || submitting || processingImages) return;
     if (honeypot.trim()) {
       // Silently ignore automated honeypot submissions without polluting public board
       setText('');
+      setPendingImages([]);
       return;
     }
 
@@ -253,17 +433,29 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
     );
 
     setSubmitting(true);
+    setAttachError(null);
     try {
+      const uploadedImageIds: string[] = [];
+      for (const att of pendingImages) {
+        const imgId = await uploadBoardImage(att.dataUrl);
+        uploadedImageIds.push(imgId);
+      }
+
+      const payload: Record<string, unknown> = {
+        nickname: finalNick,
+        text: trimmed.slice(0, MAX_POST_LENGTH),
+        createdAt: Date.now(),
+        likes: 0,
+        tokenHash: token,
+      };
+      if (uploadedImageIds.length > 0) {
+        payload.imageIds = uploadedImageIds;
+      }
+
       const res = await fetch(`${BOARD_BASE}.json`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nickname: finalNick,
-          text: trimmed.slice(0, 400),
-          createdAt: Date.now(),
-          likes: 0,
-          tokenHash: token,
-        }),
+        body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('post failed');
       const created = await res.json();
@@ -274,14 +466,25 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         notifyDiscord({ type: 'post', postId: created.name, signals });
       }
       setText('');
+      setPendingImages([]);
       postFocusAtRef.current = null;
       postKeyCountRef.current = 0;
       postPasteCountRef.current = 0;
-      trackEvent('board_post', { has_nickname: Boolean(nickname.trim()) });
-      trackRtdbEvents(['board:post']);
+      trackEvent('board_post', {
+        has_nickname: Boolean(nickname.trim()),
+        image_count: uploadedImageIds.length,
+        text_length: trimmed.length,
+      });
+      trackRtdbEvents(
+        uploadedImageIds.length > 0 ? ['board:post', 'board:post_image'] : ['board:post']
+      );
       await fetchPosts();
-    } catch {
-      alert('제보 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    } catch (err) {
+      alert(
+        err instanceof Error && err.message.includes('이미지')
+          ? err.message
+          : '제보 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -426,11 +629,17 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (lightboxSrc) {
+          setLightboxSrc(null);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+  }, [open, onClose, lightboxSrc]);
 
   if (!open) return null;
 
@@ -482,7 +691,11 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
               maxLength={24}
               aria-label="닉네임 (선택)"
             />
-            <span className="board-char-count">{text.length}/400</span>
+            <span
+              className={`board-char-count ${text.length >= MAX_POST_LENGTH - 100 ? 'is-near-max' : ''}`}
+            >
+              {text.length.toLocaleString()}/{MAX_POST_LENGTH.toLocaleString()}
+            </span>
           </div>
           <div className="board-form-row">
             <textarea
@@ -496,26 +709,78 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
               onKeyDown={() => {
                 postKeyCountRef.current += 1;
               }}
-              onPaste={() => {
-                postPasteCountRef.current += 1;
-              }}
+              onPaste={handleTextareaPaste}
               onChange={(e) => setText(e.target.value)}
-              placeholder="예) OO사이트도 오늘 유출 문자 왔네요 / 롯데온 조회해 보니..."
-              rows={2}
-              maxLength={400}
-              required
+              placeholder="예) OO사이트 유출 안내 문자·메일 전문이나 상황을 남겨주세요 (최대 2,000자 · Ctrl+V로 캡쳐 붙여넣기 가능)"
+              rows={3}
+              maxLength={MAX_POST_LENGTH}
             />
             <button
               type="submit"
               className="board-submit-btn"
-              disabled={submitting || !text.trim()}
+              disabled={
+                submitting ||
+                processingImages ||
+                (!text.trim() && pendingImages.length === 0)
+              }
             >
               <Icon name="send" size={14} />
               {submitting ? '등록 중' : '제보'}
             </button>
           </div>
+          <div className="board-attach-bar">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/*"
+              multiple
+              className="board-file-input"
+              onChange={handleFileInputChange}
+              aria-label="캡쳐 이미지 첨부"
+            />
+            <button
+              type="button"
+              className="board-attach-btn"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={
+                processingImages || submitting || pendingImages.length >= MAX_BOARD_IMAGES
+              }
+            >
+              <Icon name="image" size={14} />
+              <span>
+                {processingImages
+                  ? '캡쳐 압축 중...'
+                  : `캡쳐 첨부 (${pendingImages.length}/${MAX_BOARD_IMAGES})`}
+              </span>
+            </button>
+            <span className="board-attach-tip">문자·메일 캡쳐 선택 또는 Ctrl+V 붙여넣기</span>
+          </div>
+          {attachError && <p className="board-attach-error">{attachError}</p>}
+          {pendingImages.length > 0 && (
+            <div className="board-attach-previews">
+              {pendingImages.map((att, idx) => (
+                <div key={att.localId} className="board-preview-chip">
+                  <img
+                    src={att.dataUrl}
+                    alt={`첨부 예정 캡쳐 ${idx + 1}`}
+                    onClick={() => setLightboxSrc(att.dataUrl)}
+                  />
+                  <span className="board-preview-size">{formatFileSizeKb(att.byteSize)}</span>
+                  <button
+                    type="button"
+                    className="board-preview-remove"
+                    onClick={() => handleRemovePendingImage(att.localId)}
+                    aria-label={`첨부 캡쳐 ${idx + 1} 삭제`}
+                    title="첨부 취소"
+                  >
+                    <Icon name="x" size={14} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
           <p className="board-privacy-hint">
-            공개 게시판입니다. 이름·연락처·주민번호·계좌번호 등 개인정보는 적지 마세요.
+            공개 게시판입니다. 본문·캡쳐 속 이름·연락처·주민번호·계좌번호 등 개인정보는 꼭 가리고 올려주세요.
           </p>
         </form>
 
@@ -581,7 +846,53 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                       )}
                     </div>
                   </div>
-                  <p className="board-item-text">{post.text}</p>
+                  {(() => {
+                    const isLong = post.text.length > COLLAPSE_TEXT_LENGTH;
+                    const isExpanded = Boolean(expandedPostIds[post.id]);
+                    const visibleText =
+                      isLong && !isExpanded
+                        ? `${post.text.slice(0, COLLAPSE_TEXT_LENGTH).trimEnd()}…`
+                        : post.text;
+                    const hiddenChars = post.text.length - COLLAPSE_TEXT_LENGTH;
+                    return (
+                      <>
+                        {post.text && (
+                          <div className="board-item-body">
+                            <p className="board-item-text">{visibleText}</p>
+                            {isLong && (
+                              <button
+                                type="button"
+                                className="board-expand-btn"
+                                aria-expanded={isExpanded}
+                                onClick={() =>
+                                  setExpandedPostIds((prev) => ({
+                                    ...prev,
+                                    [post.id]: !prev[post.id],
+                                  }))
+                                }
+                              >
+                                <Icon
+                                  name={isExpanded ? 'chevron-up' : 'chevron-down'}
+                                  size={12}
+                                />
+                                <span>
+                                  {isExpanded
+                                    ? '접기'
+                                    : `펼쳐보기 (+${hiddenChars.toLocaleString()}자)`}
+                                </span>
+                              </button>
+                            )}
+                          </div>
+                        )}
+                        {post.imageIds.length > 0 && (
+                          <BoardPostImages
+                            imageIds={post.imageIds}
+                            onPreview={setLightboxSrc}
+                          />
+                        )}
+                      </>
+                    );
+                  })()}
 
                   {/* 1-depth replies list (no nested replies) */}
                   {(post.replies.length > 0 || isReplyOpen) && (
@@ -662,6 +973,36 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
           )}
         </div>
       </div>
+
+      {lightboxSrc && (
+        <div
+          className="board-lightbox"
+          onClick={(e) => {
+            e.stopPropagation();
+            setLightboxSrc(null);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="첨부 캡쳐 크게 보기"
+        >
+          <button
+            type="button"
+            className="board-lightbox-close"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxSrc(null);
+            }}
+            aria-label="이미지 닫기"
+          >
+            <Icon name="x-lg" size={20} />
+          </button>
+          <img
+            src={lightboxSrc}
+            alt="제보 첨부 캡쳐 원본"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }

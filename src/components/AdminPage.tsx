@@ -1,6 +1,14 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Icon } from './Icon';
 import rawIncidents from '../data/incidents.json';
+import {
+  MAX_BOARD_IMAGES,
+  fetchBoardImage,
+  getCachedBoardImage,
+  isValidImageId,
+} from '../utils/boardImages';
+
+const ADM_COLLAPSE_LENGTH = 400;
 
 const RTDB_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked';
@@ -65,7 +73,74 @@ interface BoardPost {
   deleted?: boolean;
   deletedAt?: number;
   deletedBy?: 'author' | 'admin';
+  imageIds: string[];
   replies: BoardReply[];
+}
+
+function AdminPostImages({
+  imageIds,
+  onPreview,
+}: {
+  imageIds: string[];
+  onPreview: (src: string) => void;
+}) {
+  const [urls, setUrls] = useState<Record<string, string | null>>(() => {
+    const init: Record<string, string | null> = {};
+    for (const id of imageIds) {
+      const cached = getCachedBoardImage(id);
+      if (cached) init[id] = cached;
+    }
+    return init;
+  });
+
+  useEffect(() => {
+    let active = true;
+    const missing = imageIds.filter((id) => urls[id] === undefined);
+    if (missing.length === 0) return;
+    Promise.all(missing.map(async (id) => [id, await fetchBoardImage(id)] as const)).then(
+      (results) => {
+        if (!active) return;
+        setUrls((prev) => {
+          const next = { ...prev };
+          for (const [id, src] of results) {
+            next[id] = src;
+          }
+          return next;
+        });
+      }
+    );
+    return () => {
+      active = false;
+    };
+  }, [imageIds, urls]);
+
+  if (imageIds.length === 0) return null;
+
+  return (
+    <div className={`board-img-grid count-${Math.min(imageIds.length, 3)}`} style={{ marginTop: 8 }}>
+      {imageIds.map((id, idx) => {
+        const src = urls[id];
+        if (src === undefined) {
+          return <div key={id} className="board-img-skeleton" />;
+        }
+        if (!src) return null;
+        return (
+          <button
+            key={id}
+            type="button"
+            className="board-img-thumb"
+            onClick={() => onPreview(src)}
+            aria-label={`첨부 캡쳐 ${idx + 1} 크게 보기`}
+          >
+            <img src={src} alt={`제보 첨부 캡쳐 ${idx + 1}`} loading="lazy" />
+            <span className="board-img-zoom-badge">
+              <Icon name="zoom-in" size={12} />
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -255,6 +330,17 @@ export default function AdminPage() {
   const [posts, setPosts] = useState<BoardPost[]>([]);
   const [boardMeta, setBoardMeta] = useState<Record<string, BoardMeta>>({});
   const [deletingPostId, setDeletingPostId] = useState<string | null>(null);
+  const [expandedPostIds, setExpandedPostIds] = useState<Record<string, boolean>>({});
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!lightboxSrc) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxSrc(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxSrc]);
 
   // Inject noindex meta & page title
   useEffect(() => {
@@ -373,6 +459,9 @@ export default function AdminPage() {
                   };
                 })
                 .sort((a, b) => a.createdAt - b.createdAt);
+              const imageIds = Array.isArray(row.imageIds)
+                ? row.imageIds.filter(isValidImageId).slice(0, MAX_BOARD_IMAGES)
+                : [];
               return {
                 id,
                 nickname: row.nickname || '익명',
@@ -382,6 +471,7 @@ export default function AdminPage() {
                 deleted: Boolean(row.deleted),
                 deletedAt: typeof row.deletedAt === 'number' ? row.deletedAt : undefined,
                 deletedBy: row.deletedBy === 'author' || row.deletedBy === 'admin' ? row.deletedBy : undefined,
+                imageIds,
                 replies,
               };
             })
@@ -1080,6 +1170,7 @@ export default function AdminPage() {
                         <span className="mono">{formatKstTime(p.createdAt)}</span>
                         <span>♥ {p.likes}</span>
                         <span>댓글 {p.replies.length}</span>
+                        {p.imageIds.length > 0 && <span>캡쳐 {p.imageIds.length}장</span>}
                         {p.deleted && (
                           <span className="adm-hidden-badge">
                             비노출 ({p.deletedBy === 'author' ? '작성자 삭제' : '관리자 숨김'}
@@ -1088,7 +1179,48 @@ export default function AdminPage() {
                         )}
                       </div>
                       {renderMetaBadges(p.id, p.nickname)}
-                      <p>{p.text}</p>
+                      {(() => {
+                        const isLong = p.text.length > ADM_COLLAPSE_LENGTH;
+                        const isExpanded = Boolean(expandedPostIds[p.id]);
+                        const shown =
+                          isLong && !isExpanded
+                            ? `${p.text.slice(0, ADM_COLLAPSE_LENGTH).trimEnd()}…`
+                            : p.text;
+                        return (
+                          <>
+                            {p.text && <p>{shown}</p>}
+                            {isLong && (
+                              <button
+                                type="button"
+                                className="board-expand-btn"
+                                style={{ marginTop: 6 }}
+                                onClick={() =>
+                                  setExpandedPostIds((prev) => ({
+                                    ...prev,
+                                    [p.id]: !prev[p.id],
+                                  }))
+                                }
+                              >
+                                <Icon
+                                  name={isExpanded ? 'chevron-up' : 'chevron-down'}
+                                  size={12}
+                                />
+                                <span>
+                                  {isExpanded
+                                    ? '접기'
+                                    : `펼쳐보기 (+${(p.text.length - ADM_COLLAPSE_LENGTH).toLocaleString()}자)`}
+                                </span>
+                              </button>
+                            )}
+                            {p.imageIds.length > 0 && (
+                              <AdminPostImages
+                                imageIds={p.imageIds}
+                                onPreview={setLightboxSrc}
+                              />
+                            )}
+                          </>
+                        );
+                      })()}
                     </div>
                     <button
                       type="button"
@@ -1140,6 +1272,30 @@ export default function AdminPage() {
           )}
         </section>
       </div>
+
+      {lightboxSrc && (
+        <div
+          className="board-lightbox"
+          onClick={() => setLightboxSrc(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="첨부 캡쳐 크게 보기"
+        >
+          <button
+            type="button"
+            className="board-lightbox-close"
+            onClick={() => setLightboxSrc(null)}
+            aria-label="이미지 닫기"
+          >
+            <Icon name="x-lg" size={20} />
+          </button>
+          <img
+            src={lightboxSrc}
+            alt="제보 첨부 캡쳐 원본"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }

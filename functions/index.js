@@ -20,6 +20,8 @@ const t3WebhookUrl = defineSecret('TODAY_LEAKED_T3_WEBHOOK_URL');
 const t3WebhookSecret = defineSecret('TODAY_LEAKED_T3_WEBHOOK_SECRET');
 const RTDB_BOARD_BASE =
   'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/posts';
+const RTDB_BOARD_IMAGES_BASE =
+  'https://bearstone202604-default-rtdb.asia-southeast1.firebasedatabase.app/today_leaked/board/images';
 const META_COLLECTION = 'today_leaked_board_meta';
 const ADMIN_AUTH_HASH = 'cd39f16ec9c1741cd5746cda153528eea2bbebca4023dc69fd0331cc1241c97b';
 const SITE_URL = 'https://leakedtoday.com';
@@ -316,17 +318,81 @@ function formatDiscordSignalLine(meta) {
   return parts.filter(Boolean).join(' · ');
 }
 
-async function postDiscordEmbed(webhookUrl, embed) {
+async function fetchBoardImageAttachments(imageIds) {
+  if (!Array.isArray(imageIds) || imageIds.length === 0) return [];
+  const validIds = imageIds.filter(isValidId).slice(0, 3);
+  const results = await Promise.all(
+    validIds.map(async (id, idx) => {
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(), 4000);
+      try {
+        const res = await fetch(`${RTDB_BOARD_IMAGES_BASE}/${encodeURIComponent(id)}.json`, {
+          signal: ac.signal,
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const rawUrl = typeof data?.dataUrl === 'string' ? data.dataUrl : '';
+        const match = rawUrl.match(/^data:(image\/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=\s]+)$/);
+        if (!match) return null;
+        const mime = match[1];
+        const ext = mime === 'image/png' ? 'png' : mime === 'image/jpeg' ? 'jpg' : 'webp';
+        const buffer = Buffer.from(match[2], 'base64');
+        if (!buffer.length || buffer.length > 512 * 1024) return null;
+        return {
+          filename: `capture-${idx + 1}.${ext}`,
+          mime,
+          buffer,
+        };
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+  return results.filter(Boolean);
+}
+
+async function postDiscordEmbed(webhookUrl, embed, attachments = []) {
   const url = String(webhookUrl || '').trim();
   if (!url) return;
+
+  const basePayload = {
+    username: '오늘도 털렸어? 알림',
+    allowed_mentions: { parse: [] },
+    embeds: [embed],
+  };
+
+  if (Array.isArray(attachments) && attachments.length > 0) {
+    try {
+      const embedWithImg = {
+        ...embed,
+        image: { url: `attachment://${attachments[0].filename}` },
+      };
+      const form = new FormData();
+      form.append(
+        'payload_json',
+        JSON.stringify({
+          ...basePayload,
+          embeds: [embedWithImg],
+        })
+      );
+      attachments.forEach((att, idx) => {
+        form.append(`files[${idx}]`, new Blob([att.buffer], { type: att.mime }), att.filename);
+      });
+      const res = await fetch(url, { method: 'POST', body: form });
+      if (res.ok) return;
+      const errBody = await res.text().catch(() => '');
+      console.error(`Discord multipart HTTP ${res.status}: ${errBody.slice(0, 200)}`);
+    } catch (mpErr) {
+      console.error('Discord multipart send failed, falling back to text embed:', mpErr);
+    }
+  }
+
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      username: '오늘도 털렸어? 알림',
-      allowed_mentions: { parse: [] },
-      embeds: [embed],
-    }),
+    body: JSON.stringify(basePayload),
   });
   if (!res.ok) {
     const body = await res.text().catch(() => '');
@@ -445,24 +511,41 @@ exports.todayLeakedNotify = onRequest(
           rawSignals: signals,
         });
         const signalLine = formatDiscordSignalLine(meta);
+        const imageIds = Array.isArray(post.imageIds)
+          ? post.imageIds.filter(isValidId).slice(0, 3)
+          : [];
+        const attachments = await fetchBoardImageAttachments(imageIds);
+        const rawText = String(post.text || '').trim();
+        const discordText = rawText
+          ? clip(rawText, 950)
+          : imageIds.length > 0
+            ? `(캡쳐 이미지 ${imageIds.length}장 첨부)`
+            : '(내용 없음)';
         const fields = [
           { name: '작성자', value: clip(post.nickname || '익명', 30), inline: true },
           { name: '관리', value: `[어드민 바로가기](${ADMIN_URL})`, inline: true },
-          { name: '제보 내용', value: clip(post.text, 400) },
+          ...(imageIds.length > 0
+            ? [{ name: '첨부 캡쳐', value: `${imageIds.length}장`, inline: true }]
+            : []),
+          { name: '제보 내용', value: discordText },
         ];
         if (signalLine) {
           fields.push({ name: '작성자 신호', value: signalLine });
         }
-        await postDiscordEmbed(discordWebhook.value(), {
-          title: '🚨 새 유출 제보가 등록되었습니다',
-          url: SITE_URL,
-          color: 0xef4444,
-          fields,
-          timestamp: new Date(createdAt).toISOString(),
-        });
+        await postDiscordEmbed(
+          discordWebhook.value(),
+          {
+            title: '🚨 새 유출 제보가 등록되었습니다',
+            url: SITE_URL,
+            color: 0xef4444,
+            fields,
+            timestamp: new Date(createdAt).toISOString(),
+          },
+          attachments
+        );
         if (
           post.nickname !== '오늘도 털렸어 운영팀' &&
-          looksLikeBreachReport(post.text)
+          (looksLikeBreachReport(post.text) || imageIds.length > 0)
         ) {
           try {
             await postT3ReportWebhook(t3WebhookUrl.value(), t3WebhookSecret.value(), {
@@ -471,7 +554,9 @@ exports.todayLeakedNotify = onRequest(
               type: 'post',
               postId,
               nickname: clip(post.nickname || '익명', 30),
-              text: clip(post.text, 600),
+              text: clip(post.text, 1800),
+              imageCount: imageIds.length,
+              imageIds,
               createdAt,
             });
           } catch (whErr) {
