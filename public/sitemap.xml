@@ -121,10 +121,28 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/kakaocloud-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/kma-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/elandmall-chatbot-2026-12/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/mindlogic-navercloud-2026-12/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/bgf-cuschool-2026-12/</loc>
