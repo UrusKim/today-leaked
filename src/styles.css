@@ -2272,13 +2272,13 @@ button {
 .board-item-head {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 9px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .board-avatar {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   color: #ffffff;
   font-size: 12.5px;
@@ -2289,20 +2289,37 @@ button {
   flex-shrink: 0;
 }
 
+.board-author-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 2px;
+}
+
 .board-author {
-  font-size: 14.5px;
+  font-size: 14px;
+  line-height: 1.25;
   color: var(--ink-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .board-time {
-  font-size: 12.5px;
+  font-size: 11.5px;
+  line-height: 1.2;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .board-item-actions {
   margin-left: auto;
   display: inline-flex;
-  gap: 7px;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .board-like-btn,
@@ -2311,12 +2328,21 @@ button {
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--muted);
-  font-size: 13px;
-  padding: 4px 10px;
+  font-size: 12.5px;
+  line-height: 1;
+  min-height: 30px;
+  padding: 5px 10px;
   border-radius: 7px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.board-del-btn {
+  padding: 5px 8px;
 }
 
 .board-reply-toggle:hover,
@@ -2530,6 +2556,10 @@ button {
 .board-reply-author {
   font-size: 13.5px;
   color: var(--ink-strong);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .board-reply-del {
@@ -2538,6 +2568,7 @@ button {
   background: transparent;
   color: var(--muted-2);
   padding: 2px 4px;
+  flex-shrink: 0;
 }
 
 .board-reply-del:hover {
@@ -3335,6 +3366,27 @@ button {
 
   .board-item {
     padding: 13px;
+  }
+
+  .board-item-head {
+    gap: 8px;
+  }
+
+  .board-item-actions {
+    gap: 5px;
+  }
+
+  .board-like-btn,
+  .board-reply-toggle {
+    font-size: 12px;
+    min-height: 28px;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .board-del-btn {
+    min-height: 28px;
+    padding: 4px 7px;
   }
 
   .board-item-text {

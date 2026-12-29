@@ -812,8 +812,10 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                     >
                       {initial}
                     </span>
-                    <strong className="board-author">{post.nickname}</strong>
-                    <span className="board-time">{formatKoreanTime(post.createdAt)}</span>
+                    <div className="board-author-meta">
+                      <strong className="board-author">{post.nickname}</strong>
+                      <span className="board-time">{formatKoreanTime(post.createdAt)}</span>
+                    </div>
                     <div className="board-item-actions">
                       <button
                         type="button"
