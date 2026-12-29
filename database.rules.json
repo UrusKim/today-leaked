@@ -50,6 +50,9 @@
           ".read": true,
           "$postId": {
             ".write": "!data.exists() && newData.hasChildren(['text', 'nickname', 'createdAt', 'tokenHash']) && newData.child('text').isString() && newData.child('text').val().length <= 2000 && (newData.child('text').val().length >= 1 || newData.child('imageIds').hasChild('0')) && newData.child('nickname').isString() && newData.child('nickname').val().length >= 1 && newData.child('nickname').val().length <= 24",
+            "category": {
+              ".validate": "newData.isString() && (newData.val() === 'breach' || newData.val() === 'feedback')"
+            },
             "imageIds": {
               "$idx": {
                 ".validate": "($idx === '0' || $idx === '1' || $idx === '2') && newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{8,64}$/)"

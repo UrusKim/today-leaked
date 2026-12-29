@@ -63,8 +63,11 @@ export interface BoardReply {
   tokenHash: string;
 }
 
+export type BoardCategory = 'breach' | 'feedback';
+
 export interface BoardPost {
   id: string;
+  category: BoardCategory;
   nickname: string;
   text: string;
   createdAt: number;
@@ -196,6 +199,7 @@ function makeToken(): string {
 }
 
 export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
+  const [activeTab, setActiveTab] = useState<BoardCategory>('breach');
   const [posts, setPosts] = useState<BoardPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [nickname, setNickname] = useState(() => localStorage.getItem(NICK_KEY) || '');
@@ -292,8 +296,11 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             ? row.imageIds.filter(isValidImageId).slice(0, MAX_BOARD_IMAGES)
             : [];
 
+          const category: BoardCategory = row.category === 'feedback' ? 'feedback' : 'breach';
+
           return {
             id,
+            category,
             nickname: row.nickname || '익명',
             text: row.text || '',
             createdAt: typeof row.createdAt === 'number' ? row.createdAt : 0,
@@ -319,6 +326,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
 
   useEffect(() => {
     if (open) {
+      setActiveTab('breach');
       modalOpenedAtRef.current = Date.now();
       postFocusAtRef.current = null;
       postKeyCountRef.current = 0;
@@ -442,6 +450,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       }
 
       const payload: Record<string, unknown> = {
+        category: activeTab,
         nickname: finalNick,
         text: trimmed.slice(0, MAX_POST_LENGTH),
         createdAt: Date.now(),
@@ -471,13 +480,15 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       postKeyCountRef.current = 0;
       postPasteCountRef.current = 0;
       trackEvent('board_post', {
+        category: activeTab,
         has_nickname: Boolean(nickname.trim()),
         image_count: uploadedImageIds.length,
         text_length: trimmed.length,
       });
-      trackRtdbEvents(
-        uploadedImageIds.length > 0 ? ['board:post', 'board:post_image'] : ['board:post']
-      );
+      const rtdbEvs = ['board:post'];
+      if (activeTab === 'feedback') rtdbEvs.push('board:feedback');
+      if (uploadedImageIds.length > 0) rtdbEvs.push('board:post_image');
+      trackRtdbEvents(rtdbEvs);
       await fetchPosts();
     } catch (err) {
       alert(
@@ -643,30 +654,68 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
 
   if (!open) return null;
 
+  const breachPosts = posts.filter((p) => p.category === 'breach');
+  const feedbackPosts = posts.filter((p) => p.category === 'feedback');
+  const visiblePosts = activeTab === 'feedback' ? feedbackPosts : breachPosts;
+  const isFeedbackTab = activeTab === 'feedback';
+
   return (
     <div
       className="board-overlay"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="유출 제보"
+      aria-label="유출 제보 및 오류·기능 제안"
     >
       <div className="board-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="board-header">
           <div className="board-title-group">
-            <Icon name="megaphone" size={18} style={{ color: 'var(--red-soft)' }} />
+            <Icon
+              name={isFeedbackTab ? 'tools' : 'megaphone'}
+              size={18}
+              style={{ color: isFeedbackTab ? 'var(--link)' : 'var(--red-soft)' }}
+            />
             <div>
-              <h2>유출 제보</h2>
-              <p>빠진 유출 사건 제보나 피해 경험, 대응 팁을 자유롭게 남겨주세요.</p>
+              <h2>{isFeedbackTab ? '오류 · 기능 제안' : '유출 제보'}</h2>
+              <p>
+                {isFeedbackTab
+                  ? '잘못된 날짜·깨진 링크·있었으면 하는 기능을 편하게 알려주세요.'
+                  : '빠진 유출 사건 제보나 피해 경험, 대응 팁을 자유롭게 남겨주세요.'}
+              </p>
             </div>
           </div>
           <button
             type="button"
             className="board-close"
             onClick={onClose}
-            aria-label="유출 제보 닫기"
+            aria-label="제보 창 닫기"
           >
             <Icon name="x-lg" size={20} />
+          </button>
+        </div>
+
+        <div className="board-tabs" role="tablist" aria-label="제보 유형 선택">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isFeedbackTab}
+            className={`board-tab ${!isFeedbackTab ? 'is-active' : ''}`}
+            onClick={() => setActiveTab('breach')}
+          >
+            <Icon name="megaphone" size={13} />
+            <span>유출 제보</span>
+            <span className="board-tab-cnt mono">{breachPosts.length}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isFeedbackTab}
+            className={`board-tab is-feedback ${isFeedbackTab ? 'is-active' : ''}`}
+            onClick={() => setActiveTab('feedback')}
+          >
+            <Icon name="tools" size={13} />
+            <span>오류·기능 제안</span>
+            <span className="board-tab-cnt mono">{feedbackPosts.length}</span>
           </button>
         </div>
 
@@ -712,13 +761,17 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                 }}
                 onPaste={handleTextareaPaste}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="유출 안내 문자·메일 내용이나 상황을 남겨주세요"
+                placeholder={
+                  isFeedbackTab
+                    ? '오류 내용(기업명·잘못된 정보·화면 깨짐)이나 기능 아이디어를 남겨주세요'
+                    : '유출 안내 문자·메일 내용이나 상황을 남겨주세요'
+                }
                 rows={3}
                 maxLength={MAX_POST_LENGTH}
               />
               <button
                 type="submit"
-                className="board-submit-btn"
+                className={`board-submit-btn ${isFeedbackTab ? 'is-feedback' : ''}`}
                 disabled={
                   submitting ||
                   processingImages ||
@@ -726,7 +779,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                 }
               >
                 <Icon name="send" size={14} />
-                {submitting ? '등록 중' : '제보'}
+                {submitting ? '등록 중' : isFeedbackTab ? '등록' : '제보'}
               </button>
             </div>
             <div className="board-attach-bar">
@@ -755,7 +808,9 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                 </span>
               </button>
               <span className="board-attach-tip hide-sm">
-                문자·메일 캡쳐 선택 또는 Ctrl+V 붙여넣기
+                {isFeedbackTab
+                  ? '오류 화면 캡쳐 선택 또는 Ctrl+V 붙여넣기'
+                  : '문자·메일 캡쳐 선택 또는 Ctrl+V 붙여넣기'}
               </span>
             </div>
             {attachError && <p className="board-attach-error">{attachError}</p>}
@@ -783,19 +838,23 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
               </div>
             )}
             <p className="board-privacy-hint">
-              공개 게시판입니다. 본문·캡쳐 속 이름·연락처·주민번호 등 개인정보는 꼭 가려주세요.
+              {isFeedbackTab
+                ? '공개 게시판입니다. 오류 화면 캡쳐 첨부 시 개인정보가 보이지 않게 가려주세요.'
+                : '공개 게시판입니다. 본문·캡쳐 속 이름·연락처·주민번호 등 개인정보는 꼭 가려주세요.'}
             </p>
           </form>
 
           <div className="board-list">
           {loading ? (
-            <div className="board-empty">제보를 불러오는 중...</div>
-          ) : posts.length === 0 ? (
+            <div className="board-empty">불러오는 중...</div>
+          ) : visiblePosts.length === 0 ? (
             <div className="board-empty">
-              아직 등록된 제보가 없습니다. 첫 번째 유출 제보를 남겨보세요!
+              {isFeedbackTab
+                ? '아직 등록된 오류·기능 제안이 없습니다. 불편한 점이나 아이디어를 편하게 남겨주세요!'
+                : '아직 등록된 유출 제보가 없습니다. 첫 번째 유출 제보를 남겨보세요!'}
             </div>
           ) : (
-            posts.map((post) => {
+            visiblePosts.map((post) => {
               const isMine =
                 Boolean(myTokens[post.id]) && myTokens[post.id] === post.tokenHash;
               const isLiked = likedIds.includes(post.id);

@@ -66,6 +66,7 @@ interface BoardReply {
 
 interface BoardPost {
   id: string;
+  category: 'breach' | 'feedback';
   nickname: string;
   text: string;
   createdAt: number;
@@ -328,6 +329,7 @@ export default function AdminPage() {
   const [dayStats, setDayStats] = useState<DayStat[]>([]);
   const [selectedDate, setSelectedDate] = useState<string>('ALL'); // 'ALL' | 'YYYY-MM-DD'
   const [posts, setPosts] = useState<BoardPost[]>([]);
+  const [boardCategoryFilter, setBoardCategoryFilter] = useState<'all' | 'breach' | 'feedback'>('all');
   const [boardMeta, setBoardMeta] = useState<Record<string, BoardMeta>>({});
   const [deletingPostId, setDeletingPostId] = useState<string | null>(null);
   const [expandedPostIds, setExpandedPostIds] = useState<Record<string, boolean>>({});
@@ -462,8 +464,11 @@ export default function AdminPage() {
               const imageIds = Array.isArray(row.imageIds)
                 ? row.imageIds.filter(isValidImageId).slice(0, MAX_BOARD_IMAGES)
                 : [];
+              const category: 'breach' | 'feedback' =
+                row.category === 'feedback' ? 'feedback' : 'breach';
               return {
                 id,
+                category,
                 nickname: row.nickname || '익명',
                 text: row.text || '',
                 createdAt: typeof row.createdAt === 'number' ? row.createdAt : 0,
@@ -1165,21 +1170,54 @@ export default function AdminPage() {
         <section className="adm-panel">
           <div className="adm-panel-head">
             <h2>
-              유출 제보 글·댓글 관리 (노출 {posts.filter((p) => !p.deleted).length}건 · 비노출{' '}
+              제보 · 개선 제안 관리 (노출 {posts.filter((p) => !p.deleted).length}건 · 비노출{' '}
               {posts.filter((p) => p.deleted).length}건 · 댓글{' '}
               {posts.reduce((s, p) => s + p.replies.length, 0)})
             </h2>
-            <span>모든 글·댓글은 소프트 삭제 보존 · 원본 IP 없이 익명 해시·기기·통신사·유입 요약만 표시</span>
+            <div className="adm-seg">
+              <button
+                type="button"
+                className={boardCategoryFilter === 'all' ? 'on' : ''}
+                onClick={() => setBoardCategoryFilter('all')}
+              >
+                전체 ({posts.length})
+              </button>
+              <button
+                type="button"
+                className={boardCategoryFilter === 'breach' ? 'on' : ''}
+                onClick={() => setBoardCategoryFilter('breach')}
+              >
+                유출 제보 ({posts.filter((p) => p.category === 'breach').length})
+              </button>
+              <button
+                type="button"
+                className={boardCategoryFilter === 'feedback' ? 'on' : ''}
+                onClick={() => setBoardCategoryFilter('feedback')}
+              >
+                오류·기능 ({posts.filter((p) => p.category === 'feedback').length})
+              </button>
+            </div>
           </div>
-          {posts.length === 0 ? (
-            <div className="adm-empty">등록된 유출 제보가 없습니다.</div>
-          ) : (
+          {(() => {
+            const filteredBoardPosts =
+              boardCategoryFilter === 'all'
+                ? posts
+                : posts.filter((p) => p.category === boardCategoryFilter);
+            if (filteredBoardPosts.length === 0) {
+              return <div className="adm-empty">해당 탭에 등록된 글이 없습니다.</div>;
+            }
+            return (
             <div className="adm-board-list">
-              {posts.map((p) => (
+              {filteredBoardPosts.map((p) => (
                 <div key={p.id} className={`adm-board-item ${p.deleted ? 'is-deleted' : ''}`}>
                   <div className="adm-board-row">
                     <div className="adm-board-main">
                       <div className="adm-board-meta">
+                        <span
+                          className={`adm-cat-badge ${p.category === 'feedback' ? 'is-feedback' : 'is-breach'}`}
+                        >
+                          {p.category === 'feedback' ? '오류·기능' : '유출 제보'}
+                        </span>
                         <strong>{p.nickname}</strong>
                         <span className="mono">{formatKstTime(p.createdAt)}</span>
                         <span>♥ {p.likes}</span>
@@ -1283,7 +1321,8 @@ export default function AdminPage() {
                 </div>
               ))}
             </div>
-          )}
+            );
+          })()}
         </section>
       </div>
 

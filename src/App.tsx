@@ -528,7 +528,7 @@ export default function App() {
           <div className="nr-brand-sub">
             <span className="nr-sub-meta">
               <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
-              마지막 확인 <strong className="mono">{lastUpdated}</strong>
+              Last updated <strong className="mono">{lastUpdated}</strong>
             </span>
             <span className="nr-sub-sep hide-sm" aria-hidden="true">·</span>
             <a

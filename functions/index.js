@@ -511,6 +511,8 @@ exports.todayLeakedNotify = onRequest(
           rawSignals: signals,
         });
         const signalLine = formatDiscordSignalLine(meta);
+        const category = post.category === 'feedback' ? 'feedback' : 'breach';
+        const isFeedback = category === 'feedback';
         const imageIds = Array.isArray(post.imageIds)
           ? post.imageIds.filter(isValidId).slice(0, 3)
           : [];
@@ -527,7 +529,7 @@ exports.todayLeakedNotify = onRequest(
           ...(imageIds.length > 0
             ? [{ name: '첨부 캡쳐', value: `${imageIds.length}장`, inline: true }]
             : []),
-          { name: '제보 내용', value: discordText },
+          { name: isFeedback ? '오류·제안 내용' : '제보 내용', value: discordText },
         ];
         if (signalLine) {
           fields.push({ name: '작성자 신호', value: signalLine });
@@ -535,15 +537,18 @@ exports.todayLeakedNotify = onRequest(
         await postDiscordEmbed(
           discordWebhook.value(),
           {
-            title: '🚨 새 유출 제보가 등록되었습니다',
+            title: isFeedback
+              ? '🛠️ 새 오류·기능 제안이 등록되었습니다'
+              : '🚨 새 유출 제보가 등록되었습니다',
             url: SITE_URL,
-            color: 0xef4444,
+            color: isFeedback ? 0x6366f1 : 0xef4444,
             fields,
             timestamp: new Date(createdAt).toISOString(),
           },
           attachments
         );
         if (
+          !isFeedback &&
           post.nickname !== '오늘도 털렸어 운영팀' &&
           (looksLikeBreachReport(post.text) || imageIds.length > 0)
         ) {
@@ -588,24 +593,29 @@ exports.todayLeakedNotify = onRequest(
         rawSignals: signals,
       });
       const signalLine = formatDiscordSignalLine(meta);
+      const parentCategory = post.category === 'feedback' ? 'feedback' : 'breach';
+      const isParentFeedback = parentCategory === 'feedback';
       const parentSummary = `**${clip(post.nickname || '익명', 24)}**: ${clip(post.text, 120)}`;
       const fields = [
         { name: '댓글 작성자', value: clip(reply.nickname || '익명', 30), inline: true },
         { name: '관리', value: `[어드민 바로가기](${ADMIN_URL})`, inline: true },
         { name: '댓글 내용', value: clip(reply.text, 300) },
-        { name: '원글 제보', value: parentSummary },
+        { name: isParentFeedback ? '원글 오류·제안' : '원글 제보', value: parentSummary },
       ];
       if (signalLine) {
         fields.push({ name: '작성자 신호', value: signalLine });
       }
       await postDiscordEmbed(discordWebhook.value(), {
-        title: '💬 유출 제보에 새 댓글이 달렸습니다',
+        title: isParentFeedback
+          ? '💬 오류·기능 제안에 새 댓글이 달렸습니다'
+          : '💬 유출 제보에 새 댓글이 달렸습니다',
         url: SITE_URL,
-        color: 0x3b82f6,
+        color: isParentFeedback ? 0x6366f1 : 0x3b82f6,
         fields,
         timestamp: new Date(createdAt).toISOString(),
       });
       if (
+        !isParentFeedback &&
         reply.nickname !== '오늘도 털렸어 운영팀' &&
         looksLikeBreachReport(reply.text, post.text)
       ) {

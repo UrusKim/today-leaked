@@ -1979,9 +1979,71 @@ button {
   justify-content: space-between;
   align-items: flex-start;
   gap: 14px;
-  padding: 20px 24px;
+  padding: 20px 24px 14px;
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+.board-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.board-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.board-tab:hover:not(.is-active) {
+  background: var(--surface-hover);
+  color: var(--ink-strong);
+}
+
+.board-tab.is-active {
+  background: var(--red-bg);
+  border-color: var(--red-border);
+  color: var(--red-pale);
+}
+
+.board-tab.is-feedback.is-active {
+  background: var(--ui-active-bg);
+  border-color: var(--ui-active-border);
+  color: var(--link);
+}
+
+.board-tab-cnt {
+  font-size: 11.5px;
+  font-weight: 750;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.board-tab.is-active .board-tab-cnt {
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+[data-theme='light'] .board-tab.is-active .board-tab-cnt {
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .board-scroll-body {
@@ -2253,6 +2315,14 @@ button {
 
 .board-submit-btn:hover:not(:disabled) {
   background: var(--red-hover);
+}
+
+.board-submit-btn.is-feedback {
+  background: var(--ui-accent);
+}
+
+.board-submit-btn.is-feedback:hover:not(:disabled) {
+  filter: brightness(0.92);
 }
 
 .board-submit-btn:disabled {
@@ -3354,7 +3424,18 @@ button {
   }
 
   .board-header {
-    padding: 15px 16px;
+    padding: 15px 16px 12px;
+  }
+
+  .board-tabs {
+    padding: 8px 16px;
+    gap: 6px;
+  }
+
+  .board-tab {
+    padding: 8px 6px;
+    font-size: 13px;
+    gap: 5px;
   }
 
   .board-title-group h2 {
@@ -4034,6 +4115,27 @@ button {
   background: var(--amber-bg);
   border: 1px solid var(--amber-border);
   color: var(--amber-soft);
+}
+
+.adm-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 750;
+}
+
+.adm-cat-badge.is-breach {
+  color: var(--red-pale);
+  background: var(--red-bg);
+  border: 1px solid var(--red-border);
+}
+
+.adm-cat-badge.is-feedback {
+  color: var(--link);
+  background: var(--ui-active-bg);
+  border: 1px solid var(--ui-active-border);
 }
 
 .adm-restore-btn {
