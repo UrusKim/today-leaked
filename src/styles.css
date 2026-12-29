@@ -273,14 +273,16 @@ button {
    ========================================================================== */
 .nr-header {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
+  flex-direction: column;
+  gap: 6px;
   padding: 18px 0 14px;
 }
 
-.nr-brand {
-  min-width: 0;
+.nr-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
 }
 
 .nr-brand-row {
@@ -288,6 +290,7 @@ button {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .visit-counter {
@@ -336,13 +339,18 @@ button {
 }
 
 .nr-brand-sub {
-  margin: 5px 0 0;
+  margin: 0;
   font-size: 13.5px;
   color: var(--muted);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0 6px;
+  flex-wrap: nowrap;
+  gap: 7px;
+}
+
+.nr-sub-meta {
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .nr-brand-sub strong {
@@ -362,12 +370,13 @@ button {
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
-  padding: 1px 6px;
+  flex-shrink: 0;
+  padding: 2px 7px;
   border-radius: 6px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.45;
   transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
 
@@ -2770,7 +2779,12 @@ button {
 
   .nr-header {
     padding: 12px 0 10px;
-    align-items: center;
+    gap: 8px;
+  }
+
+  .nr-header-top {
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .nr-brand-title {
@@ -2778,7 +2792,7 @@ button {
   }
 
   .nr-brand-row {
-    gap: 8px;
+    gap: 6px 8px;
   }
 
   .visit-counter {
@@ -2788,7 +2802,15 @@ button {
   }
 
   .nr-brand-sub {
+    width: 100%;
+    justify-content: space-between;
     font-size: 12px;
+    gap: 8px;
+  }
+
+  .nr-story-link {
+    font-size: 12px;
+    padding: 2px 8px;
   }
 
   .nr-header-actions {

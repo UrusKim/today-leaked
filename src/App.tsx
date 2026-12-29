@@ -456,9 +456,9 @@ export default function App() {
 
       {/* Main Content Container */}
       <div className="container">
-        {/* Clean 1-line Header */}
+        {/* Clean Header */}
         <header className="nr-header">
-          <div className="nr-brand">
+          <div className="nr-header-top">
             <div className="nr-brand-row">
               <h1 className="nr-brand-title">
                 오늘도 털렸어<span className="qmark">?</span>
@@ -473,73 +473,74 @@ export default function App() {
                 </div>
               )}
             </div>
-            <p className="nr-brand-sub">
-              <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
-              <span>
-                마지막 확인 <strong className="mono">{lastUpdated}</strong>
-              </span>
-              <span className="nr-sub-sep" aria-hidden="true">·</span>
-              <a
-                href="/story/"
-                className="nr-story-link"
-                onClick={() => {
-                  trackEvent('story_click', { placement: 'header' });
-                  trackRtdbEvents(['story:click_header']);
-                }}
-              >
-                <Icon name="journal-text" size={11} />
-                <span>제작기</span>
-                <Icon name="chevron-right" size={10} />
-              </a>
-            </p>
-          </div>
 
-          <div className="nr-header-actions">
-            <button
-              type="button"
-              className="nr-icon-btn"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
-              title={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
-            >
-              <Icon name={theme === 'dark' ? 'sun' : 'moon-stars'} size={15} />
-            </button>
-            {!isStandaloneApp && (
+            <div className="nr-header-actions">
+              <button
+                type="button"
+                className="nr-icon-btn"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+                title={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+              >
+                <Icon name={theme === 'dark' ? 'sun' : 'moon-stars'} size={15} />
+              </button>
+              {!isStandaloneApp && (
+                <button
+                  type="button"
+                  className="nr-hbtn hide-sm"
+                  onClick={() => openInstall('header')}
+                  title="홈 화면·바탕화면 앱으로 설치"
+                >
+                  <Icon name="download" size={14} />
+                  앱 설치
+                </button>
+              )}
               <button
                 type="button"
                 className="nr-hbtn hide-sm"
-                onClick={() => openInstall('header')}
-                title="홈 화면·바탕화면 앱으로 설치"
+                onClick={() => handleCopyShareLink('header')}
+                title="공유용 링크 복사 (슬랙·카톡·커뮤니티)"
               >
-                <Icon name="download" size={14} />
-                앱 설치
+                <Icon name="link-45deg" size={15} />
+                링크 복사
               </button>
-            )}
-            <button
-              type="button"
-              className="nr-hbtn hide-sm"
-              onClick={() => handleCopyShareLink('header')}
-              title="공유용 링크 복사 (슬랙·카톡·커뮤니티)"
+              <button
+                type="button"
+                className="nr-hbtn is-kakao hide-sm"
+                onClick={() => handleKakaoShare('header')}
+              >
+                <Icon name="chat-fill" size={14} />
+                카톡 공유
+              </button>
+              <button
+                type="button"
+                className="nr-icon-btn show-sm"
+                onClick={focusSearch}
+                aria-label="서비스 검색으로 이동"
+              >
+                <Icon name="search" size={16} />
+              </button>
+            </div>
+          </div>
+
+          <div className="nr-brand-sub">
+            <span className="nr-sub-meta">
+              <span className="hide-sm">2025–2026 국내 개인정보 유출 리포트 · </span>
+              마지막 확인 <strong className="mono">{lastUpdated}</strong>
+            </span>
+            <span className="nr-sub-sep hide-sm" aria-hidden="true">·</span>
+            <a
+              href="/story/"
+              className="nr-story-link"
+              onClick={() => {
+                trackEvent('story_click', { placement: 'header' });
+                trackRtdbEvents(['story:click_header']);
+              }}
             >
-              <Icon name="link-45deg" size={15} />
-              링크 복사
-            </button>
-            <button
-              type="button"
-              className="nr-hbtn is-kakao hide-sm"
-              onClick={() => handleKakaoShare('header')}
-            >
-              <Icon name="chat-fill" size={14} />
-              카톡 공유
-            </button>
-            <button
-              type="button"
-              className="nr-icon-btn show-sm"
-              onClick={focusSearch}
-              aria-label="서비스 검색으로 이동"
-            >
-              <Icon name="search" size={16} />
-            </button>
+              <Icon name="journal-text" size={11} />
+              <span>제작기</span>
+              <Icon name="chevron-right" size={10} />
+            </a>
           </div>
         </header>
 
