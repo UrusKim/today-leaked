@@ -212,7 +212,9 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   const [attachError, setAttachError] = useState<string | null>(null);
   const [expandedPostIds, setExpandedPostIds] = useState<Record<string, boolean>>({});
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const [composerExpanded, setComposerExpanded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   // 1-depth reply state (only top-level posts can receive replies)
   const [openReplyPostId, setOpenReplyPostId] = useState<string | null>(null);
@@ -327,6 +329,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
   useEffect(() => {
     if (open) {
       setActiveTab('breach');
+      setComposerExpanded(false);
       modalOpenedAtRef.current = Date.now();
       postFocusAtRef.current = null;
       postKeyCountRef.current = 0;
@@ -334,6 +337,19 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       fetchPosts();
     }
   }, [open, fetchPosts]);
+
+  // Auto-grow textarea smoothly when composer is expanded and user types longer text
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    if (!composerExpanded) {
+      el.style.height = '';
+      return;
+    }
+    el.style.height = 'auto';
+    const nextH = Math.max(140, Math.min(280, el.scrollHeight));
+    el.style.height = `${nextH}px`;
+  }, [text, composerExpanded]);
 
   const addImageFiles = useCallback(
     async (files: File[]) => {
@@ -371,6 +387,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
           if (postFocusAtRef.current === null) {
             postFocusAtRef.current = Date.now();
           }
+          setComposerExpanded(true);
           setPendingImages((prev) => [...prev, ...added].slice(0, MAX_BOARD_IMAGES));
         }
       } finally {
@@ -476,6 +493,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
       }
       setText('');
       setPendingImages([]);
+      setComposerExpanded(false);
       postFocusAtRef.current = null;
       postKeyCountRef.current = 0;
       postPasteCountRef.current = 0;
@@ -720,7 +738,10 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
         </div>
 
         <div className="board-scroll-body">
-          <form className="board-form" onSubmit={handleSubmit}>
+          <form
+            className={`board-form ${composerExpanded ? 'is-expanded' : ''}`}
+            onSubmit={handleSubmit}
+          >
             <input
               type="text"
               name="website"
@@ -749,9 +770,11 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
             </div>
             <div className="board-form-row">
               <textarea
+                ref={textareaRef}
                 className="board-textarea"
                 value={text}
                 onFocus={() => {
+                  setComposerExpanded(true);
                   if (postFocusAtRef.current === null) {
                     postFocusAtRef.current = Date.now();
                   }
@@ -766,21 +789,23 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                     ? '오류 내용(기업명·잘못된 정보·화면 깨짐)이나 기능 아이디어를 남겨주세요'
                     : '유출 안내 문자·메일 내용이나 상황을 남겨주세요'
                 }
-                rows={3}
+                rows={composerExpanded ? 5 : 2}
                 maxLength={MAX_POST_LENGTH}
               />
-              <button
-                type="submit"
-                className={`board-submit-btn ${isFeedbackTab ? 'is-feedback' : ''}`}
-                disabled={
-                  submitting ||
-                  processingImages ||
-                  (!text.trim() && pendingImages.length === 0)
-                }
-              >
-                <Icon name="send" size={14} />
-                {submitting ? '등록 중' : isFeedbackTab ? '등록' : '제보'}
-              </button>
+              {!composerExpanded && (
+                <button
+                  type="submit"
+                  className={`board-submit-btn ${isFeedbackTab ? 'is-feedback' : ''}`}
+                  disabled={
+                    submitting ||
+                    processingImages ||
+                    (!text.trim() && pendingImages.length === 0)
+                  }
+                >
+                  <Icon name="send" size={14} />
+                  {submitting ? '등록 중' : isFeedbackTab ? '등록' : '제보'}
+                </button>
+              )}
             </div>
             <div className="board-attach-bar">
               <input
@@ -812,6 +837,31 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
                   ? '오류 화면 캡쳐 선택 또는 Ctrl+V 붙여넣기'
                   : '문자·메일 캡쳐 선택 또는 Ctrl+V 붙여넣기'}
               </span>
+              {composerExpanded && (
+                <div className="board-form-actions">
+                  {!text.trim() && pendingImages.length === 0 && (
+                    <button
+                      type="button"
+                      className="board-collapse-btn"
+                      onClick={() => setComposerExpanded(false)}
+                    >
+                      접기
+                    </button>
+                  )}
+                  <button
+                    type="submit"
+                    className={`board-submit-btn is-bar ${isFeedbackTab ? 'is-feedback' : ''}`}
+                    disabled={
+                      submitting ||
+                      processingImages ||
+                      (!text.trim() && pendingImages.length === 0)
+                    }
+                  >
+                    <Icon name="send" size={14} />
+                    {submitting ? '등록 중' : isFeedbackTab ? '등록' : '제보'}
+                  </button>
+                </div>
+              )}
             </div>
             {attachError && <p className="board-attach-error">{attachError}</p>}
             {pendingImages.length > 0 && (
