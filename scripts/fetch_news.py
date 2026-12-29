@@ -37,7 +37,10 @@ GOOGLE_QUERIES = [
     ("개인정보 유출 사과문 OR 공지 when:7d", 30),
     ("해킹 개인정보 유출 when:7d", 30),
     ("개인정보 유출 공지 when:30d", 30),
+    ("개인정보 유출 안내 OR 통지 when:30d", 30),
     ("개인정보 유출 정황 OR 가능성 when:30d", 30),
+    ("위탁업체 OR 대행사 개인정보 유출 when:30d", 30),
+    ("사내 시스템 OR 인트라넷 OR 그룹웨어 개인정보 유출 when:30d", 30),
     ("침해사고 OR 해킹 개인정보 유출 신고 when:30d", 30),
     ("랜섬웨어 OR 개인신용정보 유출 when:90d", 30),
     ("개인정보 유출 과징금 when:180d", 25),
@@ -52,19 +55,44 @@ DIRECT_FEEDS = [
 PIPC_PRESS_URL = "https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000"
 PIPC_KEYWORDS = ("유출", "해킹", "과징금", "과태료", "침해", "시정명령", "처분", "제재")
 
+# (query, nso_filter) — 최신순(1주) + 관련도순(1개월) 병행으로 메인 팝업 공지까지 포착
 WEB_NOTICE_QUERIES = [
-    '"개인정보 유출 사실 안내"',
-    '"개인정보 유출 사고에 대해 진심으로 사과드립니다"',
-    '"개인정보 유출 여부 조회"',
-    '"개인정보 유출 가능성 안내"',
+    ('"개인정보 유출 사실 안내"', "so:dd,p:1w"),
+    ('"개인정보 유출 안내" "1833-6972"', "so:r,p:1m"),
+    ('"개인정보 유출 사고에 대해 진심으로 사과드립니다"', "so:r,p:1m"),
+    ('"개인정보가 유출된 사실이 확인되어"', "so:r,p:1m"),
+    ('"개인정보 유출 여부 조회"', "so:dd,p:1w"),
+    ('"개인정보 유출 가능성 안내"', "so:r,p:1m"),
+    ('"외부의 불법적인 접근" "개인정보" "1833-6972"', "so:r,p:1m"),
+    ('"개인정보침해신고센터" "1833-6972" "유출"', "so:r,p:1m"),
 ]
 
 WEB_NOISE_DOMAINS = (
     "search.naver.com", "help.naver.com", "nid.naver.com", "www.naver.com", "m.naver.com",
     "tv.naver.com", "policy.naver.com", "s.pstatic.net", "ssl.pstatic.net", "adcr.naver.com",
-    "ader.naver.com", "cr.shopping.naver.com", "namu.wiki", "ko.wikipedia.org", "leakedtoday.com",
-    "today-leaked.web.app", "youtube.com", "youtu.be", "gall.dcinside.com", "m.dcinside.com",
-    "fmkorea.com", "www.fmkorea.com", "m.fmkorea.com",
+    "ader.naver.com", "cr.shopping.naver.com", "search.shopping.naver.com", "dict.naver.com",
+    "map.naver.com", "keep.naver.com", "media.naver.com", "aibird.onelink.me",
+    "namu.wiki", "ko.wikipedia.org", "leakedtoday.com", "today-leaked.web.app",
+    "youtube.com", "youtu.be", "gall.dcinside.com", "m.dcinside.com", "edu.dcinside.com",
+    "fmkorea.com", "www.fmkorea.com", "m.fmkorea.com", "theqoo.net", "cashfeed.co.kr",
+    "kopico.go.kr", "privacy.go.kr", "eprivacy.go.kr", "pipc.go.kr",
+)
+
+# 검색 결과 제목·스니펫이 일반 가이드·SEO 정보글인 경우 제외
+WEB_GUIDE_NOISE = (
+    "바로가기", "확인 방법", "대처법", "대처방법", "대처 요령", "예방 대처", "총정리",
+    "기업 10곳", "연락을 받았을 때", "따로 판단하세요", "사칭 악성메일",
+    "분쟁조정위원회 홈페이지", "완벽 가이드", "해결 가이드", "작성 가이드",
+    "신고 방법", "신고절차", "접수 절차", "접수 순서", "조회 방법", "보상받는 방법",
+    "알려야 하나요", "어떻게 달라질까", "보상 기준", "보상받을 수 있을까",
+    "어디를 확인하나요", "신고 포상금", "조사기간 달라진다", "해야 할 7가지",
+    "해야 할 조치", "우리 회사 책임일까", "내 개인정보가 유출됐습니다",
+)
+
+# 메인 팝업 공지(<title>이 회사명뿐인 경우)도 스니펫으로 포착하기 위한 강한 공지 신호
+WEB_SNIPPET_STRONG_SIGNALS = (
+    "개인정보 유출", "개인정보가 유출", "유출 가능성", "유출 정황", "유출 사실",
+    "1833-6972", "개인정보침해신고센터", "비인가 접근", "외부 공격", "불법적인 접근",
 )
 
 BREACH_KEYWORDS = ("유출", "해킹", "랜섬웨어", "침해사고", "개인정보", "신용정보")
@@ -208,17 +236,37 @@ def fetch_pipc_press(pages: int = 2) -> list[dict]:
     return items
 
 
+def _extract_naver_date(texts: list[str], now_kst: datetime) -> str:
+    """네이버 검색 결과 앵커 텍스트 목록에서 날짜(YYYY.MM.DD. 또는 상대시각) 추출."""
+    for t in texts:
+        m = re.search(r"(20\d{2})\.(\d{2})\.(\d{2})\.?", t)
+        if m:
+            return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+        m_ago = re.search(r"^(\d+)(시간|일|주)\s*(이내|전)$", t)
+        if m_ago:
+            n = int(m_ago.group(1))
+            unit = m_ago.group(2)
+            if unit == "시간":
+                dt = now_kst - timedelta(hours=n)
+            elif unit == "일":
+                dt = now_kst - timedelta(days=n)
+            else:
+                dt = now_kst - timedelta(weeks=n)
+            return dt.strftime("%Y-%m-%d")
+    return now_kst.strftime("%Y-%m-%d")
+
+
 def fetch_naver_web_notices(limit_per_query: int = 12) -> list[dict]:
-    """네이버 웹문서 최신순(1주)에서 기업 공식 유출 공지·조회 페이지 상용구 탐색."""
+    """네이버 웹문서에서 기업 공식 유출 공지·조회 페이지·메인 팝업 공지(제목+스니펫) 탐색."""
     items: list[dict] = []
     seen_urls: set[str] = set()
-    now_str = datetime.now(KST).strftime("%Y-%m-%d")
+    now_kst = datetime.now(KST)
 
-    for phrase in WEB_NOTICE_QUERIES:
+    for phrase, nso in WEB_NOTICE_QUERIES:
         url = (
             "https://search.naver.com/search.naver?where=web&query="
             + urllib.parse.quote(phrase)
-            + "&nso=so:dd,p:1w"
+            + (f"&nso={nso}" if nso else "")
         )
         try:
             html_text = fetch_text(url)
@@ -226,31 +274,73 @@ def fetch_naver_web_notices(limit_per_query: int = 12) -> list[dict]:
             print(f"[WARN] Naver Web '{phrase}' 실패: {exc}")
             continue
 
-        count = 0
+        # 네이버 신형 DOM은 동일 href에 [시각, 브레드크럼, 제목, 스니펫]이 여러 <a>로 나뉘어 있으므로 URL별로 묶음
+        by_url: dict[str, list[str]] = {}
         for m in re.finditer(r'<a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>', html_text, re.S):
             href = html_lib.unescape(m.group(1)).strip()
             host = urllib.parse.urlparse(href).netloc.lower()
             if not host or any(nd in host for nd in WEB_NOISE_DOMAINS):
                 continue
+            raw_inner = m.group(2)
+            if "<img" in raw_inner.lower() or "<svg" in raw_inner.lower():
+                continue
+            text = re.sub(r"<[^>]+>|\s+", " ", html_lib.unescape(raw_inner)).strip()
+            text = re.sub(r"\s*새 창 열림$", "", text).strip()
+            if not text:
+                continue
+            by_url.setdefault(href, []).append(text)
+
+        count = 0
+        for href, raw_texts in by_url.items():
             if href in seen_urls:
                 continue
-            raw_inner = m.group(2)
-            if "<img" in raw_inner.lower():
+            host = urllib.parse.urlparse(href).netloc.lower()
+            # 중복 제거(순서 유지) + 브레드크럼/시간표기 제외한 본문성 텍스트 분리
+            uniq: list[str] = []
+            for t in raw_texts:
+                if t not in uniq:
+                    uniq.append(t)
+
+            pub_date = _extract_naver_date(uniq, now_kst)
+            content_texts = [
+                t
+                for t in uniq
+                if "›" not in t
+                and not re.match(r"^(20\d{2}\.\d{2}\.\d{2}\.?|\d+(분|시간|일|주)\s*(이내|전))$", t)
+            ]
+            if not content_texts:
                 continue
-            title = re.sub(r"<[^>]+>|\s+", " ", html_lib.unescape(raw_inner)).strip()
-            title = re.sub(r"\s*새 창 열림$", "", title).strip()
-            if len(title) < 10 or len(title) > 160:
+
+            # 가장 제목다운 짧은 문장(보통 첫 번째) + 나머지 스니펫 결합
+            title = content_texts[0]
+            snippet = " ".join(content_texts[1:])
+            combined = f"{title} {snippet}".strip()
+
+            # 사이트명 단일 링크(스니펫 없음 + 20자 미만 + 유출/침해 키워드 없음) 제외
+            if not snippet and len(title) < 10 and "유출" not in title and "침해" not in title:
                 continue
-            # 개인정보/유출 관련 공지·조회 문구가 실제 포함된 링크만 통과
-            if "유출" not in title and "침해" not in title:
+            if any(noise in combined for noise in WEB_GUIDE_NOISE):
                 continue
+
+            # 제목에 '유출/침해'가 없더라도(예: 메인 팝업 공지 <title>FNC TECH</title>)
+            # 스니펫에 강한 법정 공지 신호가 2개 이상(또는 '개인정보 유출'+'1833-6972') 있으면 통과
+            title_hit = ("유출" in title or "침해" in title)
+            snippet_hits = sum(1 for sig in WEB_SNIPPET_STRONG_SIGNALS if sig in combined)
+            if not title_hit and snippet_hits < 2:
+                continue
+            if "개인정보" not in combined and "유출" not in combined:
+                continue
+
             # 블로그/카페 일반 잡글 노이즈 필터: 공지·사과·조회 키워드 없으면 제외
             if ("blog.naver.com" in host or "cafe.naver.com" in host or "tistory.com" in host) and not any(
-                k in title for k in ("공지", "사과", "유출 사실", "유출 안내", "유출 여부")
+                k in combined for k in ("공지", "사과", "유출 사실", "유출 안내", "유출 여부")
             ):
                 continue
+
+            display_title = title if title_hit else f"{title} — {snippet[:90]}".strip(" —")
+            display_title = display_title[:160]
             seen_urls.add(href)
-            items.append(make_item(title, href, now_str, f"웹공지({host})", f"web_notice:{phrase}"))
+            items.append(make_item(display_title, href, pub_date, f"웹공지({host})", f"web_notice:{phrase}"))
             count += 1
             if count >= limit_per_query:
                 break
