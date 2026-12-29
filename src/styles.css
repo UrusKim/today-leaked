@@ -1960,6 +1960,30 @@ button {
   gap: 14px;
   padding: 20px 24px;
   border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.board-scroll-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.board-scroll-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.board-scroll-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.board-scroll-body::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
 }
 
 .board-title-group {
@@ -2026,6 +2050,7 @@ button {
 
 .board-nick-input {
   flex: 1;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--control-border);
   border-radius: 9px;
@@ -2041,6 +2066,7 @@ button {
   color: var(--muted);
   font-family: var(--font-mono);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .board-char-count.is-near-max {
@@ -2056,6 +2082,7 @@ button {
 
 .board-textarea {
   flex: 1;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--control-border);
   border-radius: 9px;
@@ -2213,27 +2240,10 @@ button {
 }
 
 .board-list {
-  flex: 1;
-  overflow-y: auto;
   padding: 16px 24px 22px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
-}
-
-.board-list::-webkit-scrollbar {
-  width: 8px;
-}
-
-.board-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.board-list::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
 }
 
 .board-empty {

@@ -670,121 +670,124 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
           </button>
         </div>
 
-        <form className="board-form" onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="website"
-            className="board-hp"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-          />
-          <div className="board-form-top">
+        <div className="board-scroll-body">
+          <form className="board-form" onSubmit={handleSubmit}>
             <input
               type="text"
-              className="board-nick-input"
-              value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
-              placeholder="닉네임 (선택 · 비우면 익명)"
-              maxLength={24}
-              aria-label="닉네임 (선택)"
+              name="website"
+              className="board-hp"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
             />
-            <span
-              className={`board-char-count ${text.length >= MAX_POST_LENGTH - 100 ? 'is-near-max' : ''}`}
-            >
-              {text.length.toLocaleString()}/{MAX_POST_LENGTH.toLocaleString()}
-            </span>
-          </div>
-          <div className="board-form-row">
-            <textarea
-              className="board-textarea"
-              value={text}
-              onFocus={() => {
-                if (postFocusAtRef.current === null) {
-                  postFocusAtRef.current = Date.now();
-                }
-              }}
-              onKeyDown={() => {
-                postKeyCountRef.current += 1;
-              }}
-              onPaste={handleTextareaPaste}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="예) OO사이트 유출 안내 문자·메일 전문이나 상황을 남겨주세요 (최대 2,000자 · Ctrl+V로 캡쳐 붙여넣기 가능)"
-              rows={3}
-              maxLength={MAX_POST_LENGTH}
-            />
-            <button
-              type="submit"
-              className="board-submit-btn"
-              disabled={
-                submitting ||
-                processingImages ||
-                (!text.trim() && pendingImages.length === 0)
-              }
-            >
-              <Icon name="send" size={14} />
-              {submitting ? '등록 중' : '제보'}
-            </button>
-          </div>
-          <div className="board-attach-bar">
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/*"
-              multiple
-              className="board-file-input"
-              onChange={handleFileInputChange}
-              aria-label="캡쳐 이미지 첨부"
-            />
-            <button
-              type="button"
-              className="board-attach-btn"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={
-                processingImages || submitting || pendingImages.length >= MAX_BOARD_IMAGES
-              }
-            >
-              <Icon name="image" size={14} />
-              <span>
-                {processingImages
-                  ? '캡쳐 압축 중...'
-                  : `캡쳐 첨부 (${pendingImages.length}/${MAX_BOARD_IMAGES})`}
+            <div className="board-form-top">
+              <input
+                type="text"
+                className="board-nick-input"
+                value={nickname}
+                onChange={(e) => setNickname(e.target.value)}
+                placeholder="닉네임 (선택 · 비우면 익명)"
+                maxLength={24}
+                aria-label="닉네임 (선택)"
+              />
+              <span
+                className={`board-char-count ${text.length >= MAX_POST_LENGTH - 100 ? 'is-near-max' : ''}`}
+              >
+                {text.length.toLocaleString()}/{MAX_POST_LENGTH.toLocaleString()}
               </span>
-            </button>
-            <span className="board-attach-tip">문자·메일 캡쳐 선택 또는 Ctrl+V 붙여넣기</span>
-          </div>
-          {attachError && <p className="board-attach-error">{attachError}</p>}
-          {pendingImages.length > 0 && (
-            <div className="board-attach-previews">
-              {pendingImages.map((att, idx) => (
-                <div key={att.localId} className="board-preview-chip">
-                  <img
-                    src={att.dataUrl}
-                    alt={`첨부 예정 캡쳐 ${idx + 1}`}
-                    onClick={() => setLightboxSrc(att.dataUrl)}
-                  />
-                  <span className="board-preview-size">{formatFileSizeKb(att.byteSize)}</span>
-                  <button
-                    type="button"
-                    className="board-preview-remove"
-                    onClick={() => handleRemovePendingImage(att.localId)}
-                    aria-label={`첨부 캡쳐 ${idx + 1} 삭제`}
-                    title="첨부 취소"
-                  >
-                    <Icon name="x" size={14} />
-                  </button>
-                </div>
-              ))}
             </div>
-          )}
-          <p className="board-privacy-hint">
-            공개 게시판입니다. 본문·캡쳐 속 이름·연락처·주민번호·계좌번호 등 개인정보는 꼭 가리고 올려주세요.
-          </p>
-        </form>
+            <div className="board-form-row">
+              <textarea
+                className="board-textarea"
+                value={text}
+                onFocus={() => {
+                  if (postFocusAtRef.current === null) {
+                    postFocusAtRef.current = Date.now();
+                  }
+                }}
+                onKeyDown={() => {
+                  postKeyCountRef.current += 1;
+                }}
+                onPaste={handleTextareaPaste}
+                onChange={(e) => setText(e.target.value)}
+                placeholder="유출 안내 문자·메일 내용이나 상황을 남겨주세요"
+                rows={3}
+                maxLength={MAX_POST_LENGTH}
+              />
+              <button
+                type="submit"
+                className="board-submit-btn"
+                disabled={
+                  submitting ||
+                  processingImages ||
+                  (!text.trim() && pendingImages.length === 0)
+                }
+              >
+                <Icon name="send" size={14} />
+                {submitting ? '등록 중' : '제보'}
+              </button>
+            </div>
+            <div className="board-attach-bar">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/*"
+                multiple
+                className="board-file-input"
+                onChange={handleFileInputChange}
+                aria-label="캡쳐 이미지 첨부"
+              />
+              <button
+                type="button"
+                className="board-attach-btn"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={
+                  processingImages || submitting || pendingImages.length >= MAX_BOARD_IMAGES
+                }
+              >
+                <Icon name="image" size={14} />
+                <span>
+                  {processingImages
+                    ? '캡쳐 압축 중...'
+                    : `캡쳐 첨부 (${pendingImages.length}/${MAX_BOARD_IMAGES})`}
+                </span>
+              </button>
+              <span className="board-attach-tip hide-sm">
+                문자·메일 캡쳐 선택 또는 Ctrl+V 붙여넣기
+              </span>
+            </div>
+            {attachError && <p className="board-attach-error">{attachError}</p>}
+            {pendingImages.length > 0 && (
+              <div className="board-attach-previews">
+                {pendingImages.map((att, idx) => (
+                  <div key={att.localId} className="board-preview-chip">
+                    <img
+                      src={att.dataUrl}
+                      alt={`첨부 예정 캡쳐 ${idx + 1}`}
+                      onClick={() => setLightboxSrc(att.dataUrl)}
+                    />
+                    <span className="board-preview-size">{formatFileSizeKb(att.byteSize)}</span>
+                    <button
+                      type="button"
+                      className="board-preview-remove"
+                      onClick={() => handleRemovePendingImage(att.localId)}
+                      aria-label={`첨부 캡쳐 ${idx + 1} 삭제`}
+                      title="첨부 취소"
+                    >
+                      <Icon name="x" size={14} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            <p className="board-privacy-hint">
+              공개 게시판입니다. 본문·캡쳐 속 이름·연락처·주민번호 등 개인정보는 꼭 가려주세요.
+            </p>
+          </form>
 
-        <div className="board-list">
+          <div className="board-list">
           {loading ? (
             <div className="board-empty">제보를 불러오는 중...</div>
           ) : posts.length === 0 ? (
@@ -971,6 +974,7 @@ export function BoardModal({ open, onClose, onCountChange }: BoardModalProps) {
               );
             })
           )}
+          </div>
         </div>
       </div>
 
