@@ -109,10 +109,22 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/ottogi-matrixcloud-2026-12/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/matrixcloud-2026-12/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/keris-riss-2026-12/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/gcmediai-misomall-2026-12/</loc>
