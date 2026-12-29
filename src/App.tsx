@@ -430,6 +430,8 @@ export default function App() {
   };
 
   return (
+    <>
+    <div className="ios-status-shield" aria-hidden="true" />
     <div className="app-shell">
       {/* Breaking Ticker */}
       <div className="ticker-bar" aria-label="최신 주요 개인정보 유출 속보">
@@ -1107,8 +1109,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+    </div>
 
-      {/* Mobile Bottom Dock — center slot aligned with Samsung Internet Go-To-Top overlay */}
+      {/* Mobile Bottom Dock — outside .app-shell so iOS WebKit PWA fixed bottom never drifts on scroll */}
       <nav
         className={`mobile-dock ${isStandaloneApp ? 'no-install' : ''}`}
         aria-label="빠른 실행"
@@ -1161,6 +1164,6 @@ export default function App() {
         externalOpenSignal={installTrigger}
         onStandaloneDetected={setIsStandaloneApp}
       />
-    </div>
+    </>
   );
 }

@@ -150,7 +150,6 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
 a {
@@ -173,10 +172,23 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.ios-status-shield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: #171c26;
+  z-index: 95;
+  pointer-events: none;
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .container {
@@ -3254,7 +3266,10 @@ button {
     right: 0;
     bottom: 0;
     z-index: 80;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
     background: var(--dock-bg);
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
     padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
