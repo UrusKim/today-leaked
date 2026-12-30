@@ -245,7 +245,7 @@ export default function App() {
     }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', next === 'light' ? '#f6f4ef' : '#171c26');
+      meta.setAttribute('content', next === 'light' ? '#e8ecef' : '#131822');
     }
     trackEvent('theme_toggle', { theme: next });
   };
