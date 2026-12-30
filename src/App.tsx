@@ -9,12 +9,13 @@ import { BoardModal } from './components/BoardModal';
 import { fetchLastCheckedAt, trackAndFetchVisits, VisitStats } from './utils/visitCounter';
 import { trackEvent, trackRtdbEvents } from './utils/analytics';
 import { formatSummaryParagraphs } from './utils/formatSummary';
+import { isMajorIncident, scoreIncidentSearch } from './utils/searchIncidents';
 
 declare const __LAST_UPDATED__: string;
 
 const INCIDENTS: BreachIncident[] = [...(rawIncidents as BreachIncident[])];
 
-type TabMode = 'major' | 'all' | 'direct' | 'delayed';
+type TabMode = 'all' | 'major';
 
 const RISK_TAGS: RiskTag[] = [
   '결제·계좌',
@@ -58,14 +59,6 @@ const OFFICIAL_HUBS = [
   },
 ];
 
-const LAG_THRESHOLD_DAYS = 7;
-
-function daysBetween(from: string, to: string): number {
-  const a = new Date(`${from}T00:00:00`).getTime();
-  const b = new Date(`${to}T00:00:00`).getTime();
-  return Math.round((b - a) / (1000 * 60 * 60 * 24));
-}
-
 function getDaysSince(dateStr: string): number {
   const today = new Date();
   const target = new Date(`${dateStr}T00:00:00`);
@@ -95,9 +88,9 @@ function scoreHeroIncident(inc: BreachIncident): number {
 
 function formatTotalAffected(total: number): { num: string; unit: string } {
   if (total >= 100_000_000) {
-    return { num: (total / 100_000_000).toFixed(1), unit: '억 명분' };
+    return { num: (total / 100_000_000).toFixed(1), unit: '억' };
   }
-  return { num: Math.round(total / 10000).toLocaleString(), unit: '만 명분' };
+  return { num: Math.round(total / 10000).toLocaleString(), unit: '만' };
 }
 
 const shortName = (service: string) => service.split(' (')[0];
@@ -143,10 +136,8 @@ export default function App() {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('q')?.trim() || '';
   });
-  const [tab, setTab] = useState<TabMode>(() => {
-    if (typeof window === 'undefined') return 'major';
-    return new URLSearchParams(window.location.search).get('q')?.trim() ? 'all' : 'major';
-  });
+  const [tab, setTab] = useState<TabMode>('all');
+  const [onlyLookup, setOnlyLookup] = useState(false);
   const [sortBy, setSortBy] = useState<'occurred' | 'announced'>('announced');
   const [selectedRisk, setSelectedRisk] = useState<RiskTag | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
@@ -253,10 +244,15 @@ export default function App() {
   const focusSearch = () => {
     trackEvent('dock_search_click');
     const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
-    controlsRef.current?.scrollIntoView({ behavior, block: 'start' });
-    window.setTimeout(() => {
-      document.getElementById('service-search')?.focus({ preventScroll: true });
-    }, 320);
+    const input = document.getElementById('service-search');
+    if (input) {
+      input.scrollIntoView({ behavior, block: 'center' });
+      window.setTimeout(() => {
+        input.focus({ preventScroll: true });
+      }, 280);
+    } else {
+      controlsRef.current?.scrollIntoView({ behavior, block: 'start' });
+    }
   };
 
   const scrollToTop = () => {
@@ -283,17 +279,22 @@ export default function App() {
   }, [dateField]);
 
   const majorIncidents = useMemo(
-    () => sortedIncidents.filter((i) => i.tier === 'major'),
+    () => sortedIncidents.filter(isMajorIncident),
     [sortedIncidents]
   );
 
-  const directCount = useMemo(
-    () => INCIDENTS.filter((i) => i.linkType !== 'home').length,
+  const lookupCount = useMemo(
+    () => INCIDENTS.filter((i) => i.linkType === 'lookup').length,
     []
   );
 
-  const delayedCount = useMemo(
-    () => INCIDENTS.filter((i) => daysBetween(i.occurredDate, i.announcedDate) >= LAG_THRESHOLD_DAYS).length,
+  const recent7dCount = useMemo(
+    () => INCIDENTS.filter((i) => getDaysSince(i.announcedDate) <= 7).length,
+    []
+  );
+
+  const disclosedCount = useMemo(
+    () => INCIDENTS.filter((i) => typeof i.affectedCount === 'number' && i.affectedCount > 0).length,
     []
   );
 
@@ -336,53 +337,40 @@ export default function App() {
     return formatTotalAffected(sum);
   }, []);
 
-  const avgLagDays = useMemo(() => {
-    const lags = INCIDENTS.map((i) => daysBetween(i.occurredDate, i.announcedDate)).filter((d) => d >= 0);
-    if (lags.length === 0) return 0;
-    return Math.round(lags.reduce((a, b) => a + b, 0) / lags.length);
-  }, []);
+  const tickerItems = sortedIncidents.filter((i) => i.tier === 'major').slice(0, 10);
 
-  const decCount = useMemo(
-    () => INCIDENTS.filter((i) => i[dateField].startsWith('2026-12')).length,
-    [dateField]
-  );
-
-  const tickerItems = majorIncidents.slice(0, 10);
+  const isSearching = Boolean(search.trim());
 
   const filteredIncidents = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return sortedIncidents.filter((inc) => {
-      if (!q && !selectedMonth) {
-        if (tab === 'major' && inc.tier !== 'major') return false;
+    const q = search.trim();
+    const matched: { inc: BreachIncident; score: number }[] = [];
+
+    for (const inc of sortedIncidents) {
+      if (!q && !selectedMonth && tab === 'major' && !isMajorIncident(inc)) {
+        continue;
       }
-      if (tab === 'direct' && inc.linkType === 'home') return false;
-      if (tab === 'delayed' && daysBetween(inc.occurredDate, inc.announcedDate) < LAG_THRESHOLD_DAYS) {
-        return false;
-      }
-      if (selectedRisk && !inc.riskTags.includes(selectedRisk)) return false;
-      if (selectedMonth && !inc[dateField].startsWith(selectedMonth)) return false;
+      if (onlyLookup && inc.linkType !== 'lookup') continue;
+      if (selectedRisk && !inc.riskTags.includes(selectedRisk)) continue;
+      if (selectedMonth && !inc[dateField].startsWith(selectedMonth)) continue;
+
       if (q) {
-        const haystack = [
-          inc.company,
-          inc.service,
-          inc.summary,
-          inc.cause,
-          inc.category,
-          inc.articleTitle,
-          ...inc.leakedItems,
-          ...inc.riskTags,
-        ]
-          .join(' ')
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
+        const score = scoreIncidentSearch(inc, q);
+        if (score === 0) continue;
+        matched.push({ inc, score });
+      } else {
+        matched.push({ inc, score: 1 });
       }
-      return true;
-    });
-  }, [sortedIncidents, dateField, search, tab, selectedRisk, selectedMonth]);
+    }
+
+    if (q) {
+      matched.sort((a, b) => b.score - a.score);
+    }
+    return matched.map((m) => m.inc);
+  }, [sortedIncidents, dateField, search, tab, onlyLookup, selectedRisk, selectedMonth]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [tab, sortBy, selectedRisk, selectedMonth, search]);
+  }, [tab, sortBy, onlyLookup, selectedRisk, selectedMonth, search]);
 
   const handleChangeSortBy = (next: 'occurred' | 'announced') => {
     if (next === sortBy) return;
@@ -420,11 +408,12 @@ export default function App() {
     return Array.from(map.entries());
   }, [visibleIncidents, dateField]);
 
-  const hasActiveFilter = Boolean(search.trim() || selectedRisk || selectedMonth || tab !== 'major');
+  const hasActiveFilter = Boolean(search.trim() || onlyLookup || selectedRisk || selectedMonth || tab !== 'all');
 
   const resetAllFilters = () => {
     setSearch('');
-    setTab('major');
+    setTab('all');
+    setOnlyLookup(false);
     setSelectedRisk(null);
     setSelectedMonth(null);
   };
@@ -514,14 +503,6 @@ export default function App() {
                 <Icon name="chat-fill" size={14} />
                 카톡 공유
               </button>
-              <button
-                type="button"
-                className="nr-icon-btn show-sm"
-                onClick={focusSearch}
-                aria-label="서비스 검색으로 이동"
-              >
-                <Icon name="search" size={16} />
-              </button>
             </div>
           </div>
 
@@ -546,456 +527,452 @@ export default function App() {
           </div>
         </header>
 
-        {/* Top Report CTA Bar (PC & Mobile) */}
-        <button
-          type="button"
-          className="report-top-bar"
-          onClick={() => openBoard('top_banner')}
-          aria-label="유출 안내 문자·메일 제보하기"
-        >
-          <span className="rtb-left">
-            <span className="rtb-badge" aria-hidden="true">
-              <Icon name="megaphone" size={14} />
-            </span>
-            <span className="rtb-copy">
-              <strong>유출 안내 문자·메일을 받으셨나요?</strong>
-              <span className="rtb-sub hide-sm">
-                목록에 없는 사건을 제보해 주시면 공식 공지 확인 후 바로 반영합니다
-              </span>
-            </span>
-          </span>
-          <span className="rtb-cta">
-            제보하기
-            {boardCount > 0 && <span className="rtb-cnt mono">{boardCount}</span>}
-            <Icon name="chevron-right" size={12} />
-          </span>
-        </button>
-
-        {/* Hero Bento: Left = Recent 3d Top 3 BREAKING | Right = 3 KPIs + Spike Chart */}
-        <section className="hero-bento" aria-label={`${heroWindowLabel} 및 통계 요약`}>
-          <div className="breaking-card">
-            <span className="breaking-wm" aria-hidden="true">
-              BREAKING
-            </span>
-            <div className="breaking-kicker">
-              <span className="breaking-dot" />
-              {heroWindowLabel}
-            </div>
-            <div className="breaking-slots">
-              {heroIncidents.map((item, idx) => {
-                const displayName = shortName(item.service).split(' · ')[0];
-                const compactItems = item.leakedItems.slice(0, 2).join(' · ');
-                const compactScale = formatCompactScale(item);
-                const isOpen = openHeroId === item.id;
-                const ctaPrimary = item.linkType === 'lookup' || item.linkType === 'notice';
-                const ctaLabel =
-                  item.linkType === 'lookup'
-                    ? '내 정보 유출 조회'
-                    : item.linkType === 'notice'
-                    ? '공식 공지 원문'
-                    : item.linkType === 'board'
-                    ? '공식 공지 게시판'
-                    : '공식 사이트 이동';
-
-                return (
-                  <div
-                    key={item.id}
-                    className={`bslot-wrap ${idx === 0 ? 'is-first' : ''} ${isOpen ? 'is-open' : ''}`}
+        {/* Responsive Newsroom Workspace: PC 2-column (65% Left / 35% Right Rail) | Mobile unified vertical */}
+        <div className={`nr-workspace ${isSearching ? 'is-searching' : ''}`}>
+          {/* Left Column (PC): Top Search + Tabs/Filters + Timeline Feed */}
+          <div className="nr-col-main">
+            {/* Top Search Bar */}
+            <div className="nr-area-search">
+              <div className="nr-search-box">
+                <Icon name="search" size={15} className="nr-search-ico" />
+                <input
+                  id="service-search"
+                  type="search"
+                  className="nr-search-input"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="내가 쓰는 서비스 검색 (쿠팡, SKT, 롯데온...)"
+                  aria-label="서비스명 또는 유출 항목 검색"
+                  autoComplete="off"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    className="nr-search-clear"
+                    onClick={() => setSearch('')}
+                    aria-label="검색어 지우기"
                   >
+                    <Icon name="x-lg" size={13} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Feed Area: 2 Tabs + Inline Sort + Filter Pills + Timeline */}
+            <div className="nr-area-feed" ref={controlsRef}>
+              <div className="nr-controls-wrap">
+                <div className="nr-controls">
+                  <div className="nr-tabs" role="tablist" aria-label="사건 보기 필터">
                     <button
                       type="button"
-                      className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}
-                      aria-expanded={isOpen}
-                      onClick={() => {
-                        const next = isOpen ? null : item.id;
-                        setOpenHeroId(next);
-                        if (next) {
-                          trackEvent('card_expand', { incident_id: item.id, placement: `hero_${idx + 1}` });
-                          trackRtdbEvents(['card:expand']);
-                        }
-                      }}
+                      role="tab"
+                      aria-selected={tab === 'all'}
+                      className={`nr-tab ${tab === 'all' ? 'on' : ''}`}
+                      onClick={() => setTab('all')}
                     >
-                      <span className="bslot-rank mono">{idx + 1}</span>
-                      <div className="bslot-main">
-                        <div className="bslot-co-row">
-                          <h2 className="bslot-co">{displayName}</h2>
-                          <span className="bslot-scale">{compactScale}</span>
-                        </div>
-                        <div className="bslot-meta">
-                          <span className="mono">{item.announcedDate.slice(5).replace('-', '.')}</span>
-                          <span>·</span>
-                          <span className="bslot-items">{compactItems}</span>
-                        </div>
-                      </div>
-                      <span className="bslot-go">
-                        {isOpen ? '접기' : '상세'}
-                        <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={11} />
-                      </span>
+                      전체 <small>{INCIDENTS.length}</small>
                     </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={tab === 'major'}
+                      className={`nr-tab ${tab === 'major' ? 'on' : ''}`}
+                      onClick={() => setTab('major')}
+                      title="피해 규모 1만 명 이상 또는 주요 대중 브랜드"
+                    >
+                      대형 사건 <small>{majorIncidents.length}</small>
+                    </button>
+                  </div>
 
-                    {isOpen && (
-                      <div className="bslot-drawer">
-                        <div className="nr-pills">
-                          {item.leakedItems.map((lItem) => (
-                            <span key={lItem} className="nr-pill">
-                              {lItem}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="nr-summary">
-                          {formatSummaryParagraphs(item.summary).map((para, pIdx) => (
-                            <p key={pIdx}>{para}</p>
-                          ))}
-                        </div>
-                        <div className="nr-details">
-                          <div className="nr-detail-line">
-                            <strong>일시</strong>
-                            <span>
-                              발생·인지 {item.occurredDate} · 공지·보도 {item.announcedDate}
-                              {item.incidentPeriod ? ` (${item.incidentPeriod})` : ''}
-                            </span>
-                          </div>
-                          <div className="nr-detail-line">
-                            <strong>경위</strong>
-                            <span>{item.cause}</span>
-                          </div>
-                          <div className="nr-detail-line">
-                            <strong>확인</strong>
-                            <span>{item.checkGuide}</span>
-                          </div>
-                        </div>
-                        <div className="nr-cta-row">
-                          <a
-                            href={item.officialCheckUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`nr-cta ${ctaPrimary ? 'is-primary' : 'is-ghost'}`}
-                            title={item.officialCheckLabel}
-                            onClick={() => {
-                              trackEvent('click_official_check', {
-                                incident_id: item.id,
-                                service: item.service,
-                                link_type: item.linkType,
-                                placement: `hero_${idx + 1}`,
-                              });
-                              trackRtdbEvents(['official:click', 'official:hero']);
-                            }}
-                          >
-                            {ctaLabel}
-                            <Icon name="arrow-right" size={13} />
-                          </a>
-                          {item.articleUrl && (
-                            <a
-                              href={item.articleUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="nr-cta is-ghost"
-                              title={`${item.articleSource} · ${item.articleTitle}`}
-                              onClick={() => {
-                                trackEvent('click_article', {
-                                  incident_id: item.id,
-                                  service: item.service,
-                                  source: item.articleSource,
-                                  placement: `hero_${idx + 1}`,
-                                });
-                                trackRtdbEvents(['article:click']);
-                              }}
-                            >
-                              <Icon name="newspaper" size={12} />
-                              {item.articleSource || '기사 원문'}
-                            </a>
-                          )}
-                          {item.hotline && (
-                            <a href={`tel:${item.hotline}`} className="nr-cta is-ghost">
-                              <Icon name="telephone" size={12} />
-                              {item.hotline}
-                            </a>
-                          )}
-                          <a href={`/breach/${item.id}/`} className="nr-cta is-ghost">
-                            <Icon name="link-45deg" size={13} />
-                            요약 페이지
-                          </a>
-                          <button
-                            type="button"
-                            className="nr-cta is-ghost"
-                            onClick={() => handleCopyShareLink('hero', item.id)}
-                          >
-                            <Icon name="share" size={12} />
-                            링크 복사
-                          </button>
-                        </div>
-                      </div>
+                  <div className="nr-sort-seg" role="group" aria-label="타임라인 정렬 기준">
+                    <button
+                      type="button"
+                      className={sortBy === 'announced' ? 'on' : ''}
+                      onClick={() => handleChangeSortBy('announced')}
+                    >
+                      <span className="hide-sm">공지·보도순</span>
+                      <span className="show-sm">공지순</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={sortBy === 'occurred' ? 'on' : ''}
+                      onClick={() => handleChangeSortBy('occurred')}
+                    >
+                      <span className="hide-sm">발생일순</span>
+                      <span className="show-sm">발생순</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="risk-strip" aria-label="유출 항목 및 조회 필터">
+                  <button
+                    type="button"
+                    className={`rpill is-neutral ${selectedRisk === null && !onlyLookup ? 'on' : ''}`}
+                    onClick={() => {
+                      setSelectedRisk(null);
+                      setOnlyLookup(false);
+                    }}
+                  >
+                    전체
+                  </button>
+                  <button
+                    type="button"
+                    className={`rpill is-lookup-chip ${onlyLookup ? 'on' : ''}`}
+                    onClick={() => setOnlyLookup((prev) => !prev)}
+                    title="기업이 공식 '유출 여부 조회 페이지'를 별도 제공하는 사건만 보기"
+                  >
+                    공식 조회
+                    <b className="mono">{lookupCount}</b>
+                  </button>
+                  {selectedMonth && (
+                    <button
+                      type="button"
+                      className="rpill is-month-chip"
+                      onClick={() => setSelectedMonth(null)}
+                    >
+                      {selectedMonth.replace('-', '.')}월 ×
+                    </button>
+                  )}
+                  {RISK_TAGS.map((tag) => (
+                    <button
+                      key={tag}
+                      type="button"
+                      className={`rpill ${selectedRisk === tag ? 'on' : ''}`}
+                      onClick={() => setSelectedRisk((prev) => (prev === tag ? null : tag))}
+                    >
+                      {tag}
+                      <b className="mono">{riskCounts[tag]}</b>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Main Newsroom Timeline */}
+              <main className="nr-timeline" aria-label="개인정보 유출 타임라인">
+                {(isSearching || onlyLookup || selectedMonth || selectedRisk) && (
+                  <div className="nr-filter-banner" aria-live="polite">
+                    <span>
+                      {onlyLookup && !isSearching && !selectedMonth && !selectedRisk ? (
+                        <>
+                          기업 공식 유출 여부 조회 페이지 제공 <strong>{filteredIncidents.length}곳</strong>
+                        </>
+                      ) : (
+                        <>
+                          {isSearching ? `‘${search.trim()}’ ` : ''}
+                          {onlyLookup ? '[공식 조회] ' : ''}
+                          {selectedMonth ? `${selectedMonth.replace('-', '.')}월 ` : ''}
+                          {selectedRisk ? `[${selectedRisk}] ` : ''}
+                          결과 <strong>{filteredIncidents.length}건</strong>
+                        </>
+                      )}
+                    </span>
+                    {hasActiveFilter && (
+                      <button type="button" className="nr-reset-link" onClick={resetAllFilters}>
+                        초기화
+                      </button>
                     )}
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                )}
 
-          <div className="bento-right">
-            <div className="kpi-row">
-              <div className="kpi-card">
-                <div className="kpi-label">12월 {sortBy === 'occurred' ? '발생' : '보도'}</div>
-                <div className="kpi-val is-red mono">
-                  {decCount}
-                  <small>건</small>
-                </div>
-              </div>
-              <div className="kpi-card">
-                <div className="kpi-label">공개 피해 합계</div>
-                <div className="kpi-val mono">
-                  {totalAffected.num}
-                  <small>{totalAffected.unit}</small>
-                </div>
-              </div>
-              <div className="kpi-card">
-                <div className="kpi-label">평균 공지 지연</div>
-                <div className="kpi-val mono">
-                  {avgLagDays}
-                  <small>일</small>
-                </div>
-              </div>
-            </div>
-
-            <MonthlyChart
-              incidents={INCIDENTS}
-              sortBy={sortBy}
-              onChangeSortBy={handleChangeSortBy}
-              selectedMonth={selectedMonth}
-              onSelectMonth={(ym) => {
-                setSelectedMonth(ym);
-                if (ym) trackEvent('chart_month_filter', { month: ym });
-              }}
-            />
-          </div>
-        </section>
-
-        {/* Controls: Tabs + Search + Risk Strip */}
-        <div className="nr-controls-wrap" ref={controlsRef}>
-          <div className="nr-controls">
-            <div className="nr-tabs" role="tablist" aria-label="사건 보기 필터">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === 'major'}
-                className={`nr-tab ${tab === 'major' ? 'on' : ''}`}
-                onClick={() => setTab('major')}
-              >
-                주요 <small>{majorIncidents.length}</small>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === 'all'}
-                className={`nr-tab ${tab === 'all' ? 'on' : ''}`}
-                onClick={() => setTab('all')}
-              >
-                전체 <small>{INCIDENTS.length}</small>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === 'direct'}
-                className={`nr-tab ${tab === 'direct' ? 'on' : ''}`}
-                onClick={() => setTab('direct')}
-              >
-                조회·공지 <small>{directCount}</small>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={tab === 'delayed'}
-                className={`nr-tab ${tab === 'delayed' ? 'on' : ''}`}
-                onClick={() => setTab('delayed')}
-              >
-                늑장 공지 <small>{delayedCount}</small>
-              </button>
-            </div>
-
-            <div className="nr-search-box">
-              <Icon name="search" size={14} className="nr-search-ico" />
-              <input
-                id="service-search"
-                type="search"
-                className="nr-search-input"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="서비스명 검색 (쿠팡, SKT, 롯데온...)"
-                aria-label="서비스명 또는 유출 항목 검색"
-                autoComplete="off"
-              />
-              {search && (
-                <button
-                  type="button"
-                  className="nr-search-clear"
-                  onClick={() => setSearch('')}
-                  aria-label="검색어 지우기"
-                >
-                  <Icon name="x-lg" size={13} />
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="risk-strip" aria-label="유출 항목별 필터">
-            <button
-              type="button"
-              className={`rpill is-neutral ${selectedRisk === null ? 'on' : ''}`}
-              onClick={() => setSelectedRisk(null)}
-            >
-              전체 유출항목
-            </button>
-            {selectedMonth && (
-              <button
-                type="button"
-                className="rpill is-month-chip"
-                onClick={() => setSelectedMonth(null)}
-              >
-                {selectedMonth.replace('-', '.')}월 필터 ×
-              </button>
-            )}
-            {RISK_TAGS.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                className={`rpill ${selectedRisk === tag ? 'on' : ''}`}
-                onClick={() => setSelectedRisk((prev) => (prev === tag ? null : tag))}
-              >
-                {tag}
-                <b className="mono">{riskCounts[tag]}</b>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Main Newsroom Timeline */}
-        <main className="nr-timeline" aria-label="개인정보 유출 타임라인">
-          <div className="nr-list-bar">
-            <span className="nr-list-count">
-              {remainingCount > 0 ? (
-                <>
-                  <strong className="mono">{visibleIncidents.length}</strong> /{' '}
-                  <span className="mono">{filteredIncidents.length}</span>건 표시
-                </>
-              ) : (
-                <>
-                  총 <strong className="mono">{filteredIncidents.length}</strong>건
-                </>
-              )}
-              <span className="nr-list-hint hide-sm"> · 행 클릭 시 상세·공식조회</span>
-            </span>
-
-            <div className="nr-sort-seg" role="group" aria-label="타임라인 정렬 기준">
-              <button
-                type="button"
-                className={sortBy === 'announced' ? 'on' : ''}
-                onClick={() => handleChangeSortBy('announced')}
-              >
-                공지·보도순
-              </button>
-              <button
-                type="button"
-                className={sortBy === 'occurred' ? 'on' : ''}
-                onClick={() => handleChangeSortBy('occurred')}
-              >
-                발생일순
-              </button>
-            </div>
-          </div>
-
-          {(search.trim() || selectedMonth || selectedRisk) && (
-            <div className="nr-filter-banner" aria-live="polite">
-              <span>
-                {search.trim() ? `‘${search.trim()}’ ` : ''}
-                {selectedMonth ? `${selectedMonth.replace('-', '.')}월 ` : ''}
-                {selectedRisk ? `[${selectedRisk}] ` : ''}
-                {search.trim() || selectedMonth ? '전체 통합 결과 ' : '필터 결과 '}
-                <strong>{filteredIncidents.length}건</strong>
-              </span>
-              {hasActiveFilter && (
-                <button type="button" className="nr-reset-link" onClick={resetAllFilters}>
-                  필터 초기화
-                </button>
-              )}
-            </div>
-          )}
-
-          {groupedByMonth.length === 0 ? (
-            <div className="nr-empty">
-              <p className="nr-empty-title">
-                {search.trim()
-                  ? `‘${search.trim()}’ 관련 유출 기록이 없습니다.`
-                  : '조건에 맞는 유출 사건이 없습니다.'}
-              </p>
-              <p className="nr-empty-sub">
-                <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">
-                  KISA ‘털린 내 정보 찾기’ ↗
-                </a>
-                에서 내 계정 유출 여부를 한 번 더 확인해 보세요.
-              </p>
-              <button type="button" className="breaking-btn-secondary" onClick={resetAllFilters}>
-                전체 타임라인 보기
-              </button>
-            </div>
-          ) : (
-            groupedByMonth.map(([ym, items], idx) => {
-              const [y, m] = ym.split('-');
-              const totalInMonth = monthTotalCounts.get(ym) ?? items.length;
-              const countLabel =
-                items.length < totalInMonth ? `${items.length}/${totalInMonth}건` : `${items.length}건`;
-              return (
-                <section key={ym} className="nr-month-group">
-                  <div className="nr-month-head">
-                    <span className={`nr-month-ym mono ${idx === 0 ? 'is-latest' : ''}`}>
-                      {y}.{m}
-                    </span>
-                    <span className="nr-month-meta">
-                      {countLabel} · {sortBy === 'occurred' ? '발생일' : '공지·보도일'} 기준
-                    </span>
+                {groupedByMonth.length === 0 ? (
+                  <div className="nr-empty">
+                    <p className="nr-empty-title">
+                      {isSearching
+                        ? `‘${search.trim()}’ 관련 유출 기록이 없습니다.`
+                        : '조건에 맞는 유출 사건이 없습니다.'}
+                    </p>
+                    <p className="nr-empty-sub">
+                      유출 안내 문자·메일을 받으셨다면 제보해 주세요.{' '}
+                      <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">
+                        KISA 털린 내 정보 찾기 ↗
+                      </a>
+                    </p>
+                    <div className="nr-empty-actions">
+                      {isSearching && (
+                        <button
+                          type="button"
+                          className="nr-cta is-primary"
+                          onClick={() => openBoard('top_banner')}
+                        >
+                          <Icon name="megaphone" size={13} />
+                          이 서비스 제보하기
+                        </button>
+                      )}
+                      <button type="button" className="breaking-btn-secondary" onClick={resetAllFilters}>
+                        전체 타임라인 보기
+                      </button>
+                    </div>
                   </div>
-                  <div className="nr-list">
-                    {items.map((incident) => (
-                      <IncidentCard key={incident.id} incident={incident} sortBy={sortBy} />
-                    ))}
-                  </div>
-                </section>
-              );
-            })
-          )}
+                ) : (
+                  groupedByMonth.map(([ym, items], idx) => {
+                    const [y, m] = ym.split('-');
+                    const totalInMonth = monthTotalCounts.get(ym) ?? items.length;
+                    const countLabel =
+                      items.length < totalInMonth ? `${items.length}/${totalInMonth}건` : `${items.length}건`;
+                    return (
+                      <section key={ym} className="nr-month-group">
+                        <div className="nr-month-head">
+                          <span className={`nr-month-ym mono ${idx === 0 ? 'is-latest' : ''}`}>
+                            {y}.{m}
+                          </span>
+                          <span className="nr-month-meta">
+                            {countLabel} · {sortBy === 'occurred' ? '발생일' : '공지·보도일'} 기준
+                          </span>
+                        </div>
+                        <div className="nr-list">
+                          {items.map((incident) => (
+                            <IncidentCard key={incident.id} incident={incident} sortBy={sortBy} />
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })
+                )}
 
-          {remainingCount > 0 && (
-            <div className="nr-more-wrap">
-              <button
-                type="button"
-                className="nr-more-btn"
-                onClick={() => {
-                  const next = Math.min(filteredIncidents.length, visibleCount + PAGE_SIZE);
-                  setVisibleCount(next);
-                  trackEvent('timeline_load_more', {
-                    visible: next,
-                    total: filteredIncidents.length,
-                  });
-                }}
-              >
-                <span>더보기 (+{Math.min(PAGE_SIZE, remainingCount)}건)</span>
-                <span className="nr-more-meta mono">
-                  {visibleIncidents.length} / {filteredIncidents.length}
+                {remainingCount > 0 && (
+                  <div className="nr-more-wrap">
+                    <button
+                      type="button"
+                      className="nr-more-btn"
+                      onClick={() => {
+                        const next = Math.min(filteredIncidents.length, visibleCount + PAGE_SIZE);
+                        setVisibleCount(next);
+                        trackEvent('timeline_load_more', {
+                          visible: next,
+                          total: filteredIncidents.length,
+                        });
+                      }}
+                    >
+                      <span>더보기 (+{Math.min(PAGE_SIZE, remainingCount)}건)</span>
+                      <span className="nr-more-meta mono">
+                        {visibleIncidents.length} / {filteredIncidents.length}
+                      </span>
+                      <Icon name="chevron-down" size={13} />
+                    </button>
+                    <button
+                      type="button"
+                      className="nr-more-all"
+                      onClick={() => {
+                        setVisibleCount(filteredIncidents.length);
+                        trackEvent('timeline_show_all', { total: filteredIncidents.length });
+                      }}
+                    >
+                      전체 보기
+                    </button>
+                  </div>
+                )}
+              </main>
+            </div>
+          </div>
+
+          {/* Right Rail (PC Sticky Sidebar) | Ordered into Mobile Flow via display:contents */}
+          <aside className="nr-col-rail" aria-label="속보, 통계 및 제보">
+            {/* Compact TOP 3 Breaking Card */}
+            <div className="nr-area-breaking">
+              <div className="breaking-card">
+                <span className="breaking-wm" aria-hidden="true">
+                  BREAKING
                 </span>
-                <Icon name="chevron-down" size={13} />
-              </button>
+                <div className="breaking-kicker">
+                  <span className="breaking-dot" />
+                  {heroWindowLabel}
+                </div>
+                <div className="breaking-slots">
+                  {heroIncidents.map((item, idx) => {
+                    const displayName = shortName(item.service).split(' · ')[0];
+                    const compactScale = formatCompactScale(item);
+                    const isOpen = openHeroId === item.id;
+                    const ctaPrimary = item.linkType === 'lookup' || item.linkType === 'notice';
+                    const ctaLabel =
+                      item.linkType === 'lookup'
+                        ? '내 정보 유출 조회'
+                        : item.linkType === 'notice'
+                        ? '공식 공지 원문'
+                        : item.linkType === 'board'
+                        ? '공식 공지 게시판'
+                        : '공식 사이트 이동';
+
+                    return (
+                      <div
+                        key={item.id}
+                        className={`bslot-wrap ${idx === 0 ? 'is-first' : ''} ${isOpen ? 'is-open' : ''}`}
+                      >
+                        <button
+                          type="button"
+                          className={`breaking-slot ${idx === 0 ? 'is-first' : ''}`}
+                          aria-expanded={isOpen}
+                          onClick={() => {
+                            const next = isOpen ? null : item.id;
+                            setOpenHeroId(next);
+                            if (next) {
+                              trackEvent('card_expand', { incident_id: item.id, placement: `hero_${idx + 1}` });
+                              trackRtdbEvents(['card:expand']);
+                            }
+                          }}
+                        >
+                          <span className="bslot-rank mono">{idx + 1}</span>
+                          <div className="bslot-main">
+                            <div className="bslot-co-row">
+                              <h2 className="bslot-co">{displayName}</h2>
+                              <span className="bslot-scale">{compactScale}</span>
+                            </div>
+                          </div>
+                          <span className="bslot-go" aria-hidden="true">
+                            <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={12} />
+                          </span>
+                        </button>
+
+                        {isOpen && (
+                          <div className="bslot-drawer">
+                            <div className="nr-pills">
+                              {item.leakedItems.map((lItem) => (
+                                <span key={lItem} className="nr-pill">
+                                  {lItem}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="nr-summary">
+                              {formatSummaryParagraphs(item.summary).map((para, pIdx) => (
+                                <p key={pIdx}>{para}</p>
+                              ))}
+                            </div>
+                            <div className="nr-details">
+                              <div className="nr-detail-line">
+                                <strong>일시</strong>
+                                <span>
+                                  발생·인지 {item.occurredDate} · 공지·보도 {item.announcedDate}
+                                  {item.incidentPeriod ? ` (${item.incidentPeriod})` : ''}
+                                </span>
+                              </div>
+                              <div className="nr-detail-line">
+                                <strong>경위</strong>
+                                <span>{item.cause}</span>
+                              </div>
+                              <div className="nr-detail-line">
+                                <strong>확인</strong>
+                                <span>{item.checkGuide}</span>
+                              </div>
+                            </div>
+                            <div className="nr-cta-row">
+                              <a
+                                href={item.officialCheckUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`nr-cta ${ctaPrimary ? 'is-primary' : 'is-ghost'}`}
+                                title={item.officialCheckLabel}
+                                onClick={() => {
+                                  trackEvent('click_official_check', {
+                                    incident_id: item.id,
+                                    service: item.service,
+                                    link_type: item.linkType,
+                                    placement: `hero_${idx + 1}`,
+                                  });
+                                  trackRtdbEvents(['official:click', 'official:hero']);
+                                }}
+                              >
+                                {ctaLabel}
+                                <Icon name="arrow-right" size={13} />
+                              </a>
+                              {item.articleUrl && (
+                                <a
+                                  href={item.articleUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="nr-cta is-ghost"
+                                  title={`${item.articleSource} · ${item.articleTitle}`}
+                                  onClick={() => {
+                                    trackEvent('click_article', {
+                                      incident_id: item.id,
+                                      service: item.service,
+                                      source: item.articleSource,
+                                      placement: `hero_${idx + 1}`,
+                                    });
+                                    trackRtdbEvents(['article:click']);
+                                  }}
+                                >
+                                  <Icon name="newspaper" size={12} />
+                                  {item.articleSource || '기사 원문'}
+                                </a>
+                              )}
+                              {item.hotline && (
+                                <a href={`tel:${item.hotline}`} className="nr-cta is-ghost">
+                                  <Icon name="telephone" size={12} />
+                                  {item.hotline}
+                                </a>
+                              )}
+                              <a href={`/breach/${item.id}/`} className="nr-cta is-ghost">
+                                <Icon name="link-45deg" size={13} />
+                                요약 페이지
+                              </a>
+                              <button
+                                type="button"
+                                className="nr-cta is-ghost"
+                                onClick={() => handleCopyShareLink('hero', item.id)}
+                              >
+                                <Icon name="share" size={12} />
+                                링크 복사
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Unified Stats & Dynamic Rolling 12-Month Chart */}
+            <div className="nr-area-stats">
+              <MonthlyChart
+                incidents={INCIDENTS}
+                sortBy={sortBy}
+                selectedMonth={selectedMonth}
+                onSelectMonth={(ym) => {
+                  setSelectedMonth(ym);
+                  if (ym) trackEvent('chart_month_filter', { month: ym });
+                }}
+                totalAffectedNum={totalAffected.num}
+                totalAffectedUnit={totalAffected.unit}
+                disclosedCount={disclosedCount}
+                recent7dCount={recent7dCount}
+                lookupCount={lookupCount}
+                onlyLookup={onlyLookup}
+                onToggleLookup={() => {
+                  setOnlyLookup((prev) => !prev);
+                  trackEvent('stats_lookup_toggle');
+                }}
+              />
+            </div>
+
+            {/* Top Report Bar (Mobile Top Position Kept | PC Right Sidebar Card) */}
+            <div className="nr-area-report">
               <button
                 type="button"
-                className="nr-more-all"
-                onClick={() => {
-                  setVisibleCount(filteredIncidents.length);
-                  trackEvent('timeline_show_all', { total: filteredIncidents.length });
-                }}
+                className="report-top-bar"
+                onClick={() => openBoard('top_banner')}
+                aria-label="유출 안내 문자·메일 제보하기"
               >
-                전체 보기
+                <span className="rtb-left">
+                  <span className="rtb-badge" aria-hidden="true">
+                    <Icon name="megaphone" size={14} />
+                  </span>
+                  <span className="rtb-copy">
+                    <strong>유출 안내 문자·메일을 받으셨나요?</strong>
+                    <span className="rtb-sub hide-sm">
+                      목록에 없는 사건을 제보해 주시면 공식 공지 확인 후 반영합니다
+                    </span>
+                  </span>
+                </span>
+                <span className="rtb-cta">
+                  제보하기
+                  {boardCount > 0 && <span className="rtb-cnt mono">{boardCount}</span>}
+                  <Icon name="chevron-right" size={12} />
+                </span>
               </button>
             </div>
-          )}
-        </main>
+          </aside>
+        </div>
       </div>
 
       {/* Official Government Hub Footer */}

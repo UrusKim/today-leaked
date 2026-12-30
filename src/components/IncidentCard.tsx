@@ -116,7 +116,7 @@ export function IncidentCard({ incident, sortBy }: IncidentCardProps) {
               {titleParts.sub && <span className="nr-title-sub">{titleParts.sub}</span>}
             </span>
             {incident.linkType === 'lookup' && (
-              <span className="nr-lookup-tag">직접 조회</span>
+              <span className="nr-lookup-tag">공식 조회</span>
             )}
             {microBadge && <span className="nr-rtag">{microBadge}</span>}
             {incident.tier === 'minor' && <span className="nr-minor">기타</span>}
