@@ -1315,6 +1315,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://leakedtoday.com/breach/cardiflife-globalfm-2026-12/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://leakedtoday.com/breach/kpc-onkpc-2026-12/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -1475,6 +1481,18 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/ecopro-recruit-2026-12/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/isusystem-recruit-2026-12/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://leakedtoday.com/breach/taling-2026-12/</loc>
