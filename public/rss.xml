@@ -6,7 +6,7 @@
     <atom:link href="https://leakedtoday.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>2025~2026 국내 주요 개인정보 유출 사건을 최신순으로 정리하고 기업 공식 유출 확인 페이지로 연결하는 허브</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 31 Dec 2026 23:06:03 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 05:34:58 +0900</lastBuildDate>
     <item>
       <title>[볼보자동차코리아㈜ (Volvo Car Korea)] 볼보자동차코리아 (딜러관리시스템 DMS · 차량 판매·상담·정비 고객) 개인정보 유출 (조사 중 (볼보자동차코리아 딜러관리시스템 일부 고객 · 실제 유출 여부·규모 확인 중))</title>
       <link>https://leakedtoday.com/breach/volvocars-korea-dms-2026-12/</link>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://leakedtoday.com/breach/snu-googlemail-2026-12/</guid>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
       <category>교육·채용</category>
-      <description>서울대학교의 구글 연동 이메일 서비스(Google Workspace) 유지보수 사업자인 ㈜에쓰비씨테크놀러지(SBC Technology) 침해사고로 서울대학교 구글 메일을 이용하는 전체 구성원의 기본 목록 정보가 유출되었습니다. 2026년 12월 31일 서울대학교 정보화본부(14:55)와 SBC Technology(22:13)가 각각 구성원에게 발송한 개인정보 보호법 제34조 개별 통지 이메일에 따르면, 12월 30일 12시 1분부터 16시 44분경 사이(유출 일시 15:11) 유지보수 사업자의 관리 연동 정보가 외부 공격자에 의해 악용되면서 서울대학교 Google Workspace 관리 환경에 비정상 접근이 발생해 전체 사용자 목록 파일이 유출되었습니다. 유출된 항목은 성명(일부 계정은 성명란에 기재된 부서·학과·소속·신분 정보 포함), 서울대학교 Google 이메일 주소(@snu.ac.kr, @cc.snu.ac.kr), 소속, 학생/교직원 구분이며, 비밀번호는 유출되지 않았습니다. 서울대와 SBC Technology는 사고 인지 직후 연동 권한 회수·공격자 IP 및 유출 경로 차단을 완료해 12월 30일 16시 47분 이후 추가 비정상 접근이 없음을 확인했으며, 개인정보보호위원회·한국인터넷진흥원(KISA)·교육부에 신고하고 Google 보안 지원팀과 정밀 조사 및 모니터링을 진행 중입니다. 양측은 학회 참석·교수·기관 관리자 사칭 피싱 이메일 주의와 구글 계정 2단계 인증 설정을 당부했습니다. / 유출 항목: 성명 (성·이름), 서울대학교 Google 이메일 주소 (@snu.ac.kr · @cc.snu.ac.kr), 소속 (부서·학과 등), 학생/교직원 신분 구분 / 확인 방법: 서울대학교 Google Workspace(@snu.ac.kr · @cc.snu.ac.kr) 이용자 대상 서울대 정보화본부 및 유지보수 사업자 SBC Technology 명의의 개별 통지 이메일을 확인하세요. 문의·피해 신고는 서울대 정보화본부 정보화지원과(02-880-5382 / snucert@snu.ac.kr, 02-880-5377 / snusys@snu.ac.kr), 사무국 총무과(02-880-2070 / privacy@snu.ac.kr), ㈜에쓰비씨테크놀러지 고객지원팀(02-557-5265 / sbc.support@sbctech.net)을 이용할 수 있습니다.</description>
+      <description>서울대학교의 구글 연동 이메일 서비스(Google Workspace) 유지보수 사업자인 ㈜에쓰비씨테크놀러지(SBC Technology) 침해사고로 서울대학교 구글 메일을 이용하는 전체 구성원의 기본 목록 정보가 유출되었습니다. 2026년 12월 31일 서울대학교 정보화본부가 포털(mySNU) 전체공지(13:33) 및 개별 이메일(14:55)로 안내하고 SBC Technology가 법정 통지 이메일(22:13)을 발송한 내용에 따르면, 12월 30일 12시 1분부터 16시 44분경 사이(유출 일시 15:11) 유지보수 사업자의 관리 연동 정보가 외부 공격자에 의해 악용되면서 서울대학교 Google Workspace 관리 환경에 비정상 접근이 발생해 전체 사용자 목록 파일이 유출되었습니다. 유출된 항목은 성명(일부 계정은 성명란에 기재된 부서·학과·소속·신분 정보 포함), 서울대학교 Google 이메일 주소(@snu.ac.kr, @cc.snu.ac.kr), 소속, 학생/교직원 구분이며, 비밀번호는 유출되지 않았습니다. 서울대와 SBC Technology는 사고 인지 직후 연동 권한 회수·공격자 IP 및 유출 경로 차단을 완료해 12월 30일 16시 47분 이후 추가 비정상 접근이 없음을 확인했으며, 개인정보보호위원회·한국인터넷진흥원(KISA)·교육부에 신고하고 Google 보안 지원팀과 정밀 조사 및 모니터링을 진행 중입니다. 양측은 학회 참석·교수·기관 관리자 사칭 피싱 이메일 주의와 구글 계정 2단계 인증 설정을 당부했습니다. / 유출 항목: 성명 (성·이름), 서울대학교 Google 이메일 주소 (@snu.ac.kr · @cc.snu.ac.kr), 소속 (부서·학과 등), 학생/교직원 신분 구분 / 확인 방법: 서울대학교 포털(mySNU) 공식 공지 원문(my.snu.ac.kr/ctt/bb/bulletin?b=1&amp;p=27227&amp;dm=pr) 및 Google Workspace(@snu.ac.kr · @cc.snu.ac.kr) 개별 통지 이메일을 확인하세요. 문의·피해 신고는 서울대 정보화본부 정보화지원과(02-880-5382 / snucert@snu.ac.kr, 02-880-5377 / snusys@snu.ac.kr), 사무국 총무과(02-880-2070 / privacy@snu.ac.kr), ㈜에쓰비씨테크놀러지 고객지원팀(02-557-5265 / sbc.support@sbctech.net)을 이용할 수 있습니다.</description>
     </item>
     <item>
       <title>[주식회사 에이클런 (AICLRUN)] 에이클런 (구글 클라우드 국내 총판 파트너 포털) 개인정보 유출 (규모 비공개 (구글 클라우드 국내 파트너사 담당자 · 파트너 포털 접속 전면 제한 중))</title>
