@@ -1,5 +1,39 @@
 [
   {
+    "id": "webzen-sunclassic-global-2026-12",
+    "company": "㈜웹젠 (WEBZEN)",
+    "service": "웹젠 (글로벌 썬 클래식 · SUN Classic)",
+    "occurredDate": "2026-12-01",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "2026년 12월 초 외부 비인가 접근 발생 / 12-23 외부 침입 정황 공지·비밀번호 변경 권고 / 12-25 개인정보 유출 확인 / 12-28 글로벌 공식 홈페이지 개인정보 유출 공식 안내 / 12-31 데일리시큐 보도",
+    "category": "통신·플랫폼",
+    "severity": "medium",
+    "tier": "major",
+    "affectedCount": null,
+    "affectedLabel": "글로벌 썬 클래식 일부 이용자 (규모 비공개 · 조사 중)",
+    "leakedItems": [
+      "계정 아이디",
+      "이메일 주소 (비밀번호·인증 토큰·결제정보 노출 증거 미발견)"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "글로벌 온라인 게임 썬 클래식(SUN Classic) 시스템에 외부인의 비인가 접근(해킹)이 발생해 일부 이용자의 계정 아이디와 이메일 주소가 노출",
+    "summary": "국내 게임사 ㈜웹젠(WEBZEN)이 서비스하는 글로벌 온라인 MMORPG '썬 클래식(SUN Classic)'에서도 외부 해킹(비인가 접근)으로 일부 이용자의 개인정보가 유출된 사실이 공식 확인되었습니다. 2026년 12월 28일 글로벌 썬 클래식 공식 홈페이지 영문 공지문('Notice of a Personal Data Breach')과 12월 31일 데일리시큐 보도에 따르면, 웹젠은 2026년 12월 초 외부인의 비인가 접근에 따른 시스템 침해를 인지한 뒤 긴급 보안 조치와 조사를 진행했으며 12월 23일 외부 침입 정황을 선공지하고 비밀번호 변경을 권고한 데 이어 12월 25일 일부 이용자의 계정 아이디와 이메일 주소가 노출된 사실을 확인했습니다. 현재까지 비밀번호, 인증 토큰, 결제정보가 노출되거나 접근된 증거는 발견되지 않았으나, 전체 피해 규모와 구체적인 침입 경로는 공개되지 않았습니다. 웹젠은 영향 시스템에 긴급 보안 조치를 적용하고 추가 침해 여부를 확인하기 위한 전면 보안 점검을 진행 중이며, 계정 탈취 및 사칭 피싱 예방을 위해 비밀번호 변경을 권고했습니다.",
+    "officialCheckUrl": "https://sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach",
+    "officialCheckLabel": "웹젠 글로벌 썬 클래식 개인정보 유출 공식 안내문 (영문 원문)",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "글로벌 썬 클래식 공식 공지 원문(sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach) 확인 및 공식 홈페이지 로그인 후 [My Account(우측 상단) → Account Information → Password Change]에서 비밀번호 변경",
+    "articleTitle": "웹젠 글로벌 게임 ‘썬 클래식’ 해킹…이용자 아이디·이메일 유출 확인",
+    "articleSource": "데일리시큐",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210623",
+    "actionTips": [
+      "글로벌 썬 클래식 계정의 비밀번호를 즉시 변경하고, 동일한 아이디·이메일·비밀번호 조합을 사용하는 다른 게임이나 온라인 서비스의 비밀번호도 함께 변경하세요.",
+      "웹젠이나 썬 클래식 운영진을 사칭해 계정 복구·보안 인증·보상 지급을 빌미로 링크 클릭이나 로그인 정보 입력을 유도하는 피싱 이메일에 절대 응하지 마세요."
+    ]
+  },
+  {
     "id": "samjinpharm-2026-12",
     "company": "삼진제약㈜",
     "service": "삼진제약 (웹서비스 · 데이터베이스)",
