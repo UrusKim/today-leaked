@@ -197,6 +197,20 @@ def xml_escape(text: str) -> str:
     return html.escape(text or "", quote=True)
 
 
+SEO_SHORT_ALIAS_MAP = {
+    "한국전력공사": "한전",
+    "한국수력원자력": "한수원",
+    "대한의사협회": "의협",
+    "국민건강보험공단": "건보공단",
+    "한국교육학술정보원": "RISS",
+    "전국은행연합회": "은행연합회",
+    "한국인터넷진흥원": "KISA",
+    "SK텔레콤": "SKT",
+}
+
+SEO_KEEP_ASCII_TOKENS = {"RISS", "TEPS", "NKS", "VPN", "ERP", "SSO", "API", "LMS", "KISA", "USIM"}
+
+
 def short_service_name(service: str, company: str) -> str:
     base = (service or company or "").strip()
     stripped = re.sub(r"\s*\([^)]*\)\s*$", "", base).strip()
@@ -207,6 +221,38 @@ def short_service_name(service: str, company: str) -> str:
         if len(first) >= 2:
             base = first
     return base[:24].strip()
+
+
+def derive_short_alias(short_svc: str) -> str:
+    if short_svc in SEO_SHORT_ALIAS_MAP:
+        return SEO_SHORT_ALIAS_MAP[short_svc]
+    if short_svc.endswith("대학교병원") and len(short_svc) >= 6:
+        return short_svc[:-5] + "대병원"
+    if short_svc.endswith("대학교") and len(short_svc) >= 4:
+        return short_svc[:-2]
+    return ""
+
+
+def extract_service_detail(service: str, short_svc: str, alias: str) -> str:
+    m = re.search(r"\(([^)]+)\)\s*$", (service or "").strip())
+    if not m:
+        return ""
+    inner = m.group(1).strip()
+    parts = [p.strip() for p in re.split(r"\s*·\s*", inner) if p.strip()]
+    for p in parts:
+        if re.fullmatch(r"[A-Za-z0-9 &.,'-]+", p) and len(p) <= 20 and p.upper() not in SEO_KEEP_ASCII_TOKENS:
+            continue
+        if p.startswith("구 "):
+            continue
+        if p.lower() in short_svc.lower() or (alias and p.lower() == alias.lower()):
+            continue
+        detail = p
+        if len(detail) > 16:
+            cut = detail[:16]
+            sp = cut.rfind(" ")
+            detail = cut[:sp].strip() if sp >= 7 else cut.strip()
+        return detail
+    return ""
 
 
 def trim_description(text: str, limit: int = 152) -> str:
@@ -366,28 +412,44 @@ def render_breach_page(
     page_url = f"{SITE_URL}/breach/{inc_id}/"
     action_kw = "조회·확인" if link_type == "lookup" else "확인·대응"
     ym_part = f" ({ym_dot})" if ym_dot else ""
-    page_title = f"{short_svc} 개인정보 유출 {action_kw}{ym_part} — 오늘도 털렸어?"
+    short_alias = derive_short_alias(short_svc)
+    svc_detail = extract_service_detail(service, short_svc, short_alias)
+    if short_alias and short_alias != short_svc and len(short_svc) + len(short_alias) <= 16:
+        title_head = f"{short_svc}({short_alias})"
+    else:
+        title_head = short_svc
+    if svc_detail and svc_detail not in title_head and len(title_head) + len(svc_detail) <= 26:
+        title_subject = f"{title_head} {svc_detail}"
+    else:
+        title_subject = title_head
+    page_title = f"{title_subject} 개인정보 유출 {action_kw}{ym_part} — 오늘도 털렸어?"
     leaked_str = ", ".join(items[:5])
+    desc_subject = title_subject if (not company or short_svc in company) else f"{title_subject}({company})"
     meta_desc = trim_description(
-        f"{short_svc}({company}) 개인정보 유출({occ} 발생 · {ann} 보도 · {scale}). "
+        f"{desc_subject} 개인정보 유출({occ} 발생 · {ann} 공지·보도 · {scale}). "
         f"유출 항목: {leaked_str}. 공식 유출 확인 페이지 바로가기 및 피해 예방 방법.",
         152,
     )
 
-    keywords = ", ".join(
-        dict.fromkeys(
-            [
-                f"{short_svc} 개인정보 유출",
-                f"{short_svc} 유출 확인",
-                f"{company} 개인정보 유출",
-                f"{company} 유출 조회",
-                "개인정보 유출 확인",
-                "오늘도 털렸어",
-                "털린 내 정보 찾기",
-                *risk_tags,
-            ]
-        )
+    kw_candidates = [
+        f"{short_svc} 개인정보 유출",
+        f"{short_svc} 유출 확인",
+    ]
+    if short_alias and short_alias != short_svc:
+        kw_candidates.extend([f"{short_alias} 개인정보 유출", f"{short_alias} 유출 확인"])
+    if svc_detail:
+        kw_candidates.append(f"{short_alias or short_svc} {svc_detail} 유출")
+    kw_candidates.extend(
+        [
+            f"{company} 개인정보 유출",
+            f"{company} 유출 조회",
+            "개인정보 유출 확인",
+            "오늘도 털렸어",
+            "털린 내 정보 찾기",
+            *risk_tags,
+        ]
     )
+    keywords = ", ".join(dict.fromkeys(k for k in kw_candidates if k.strip()))
 
     ld = {
         "@context": "https://schema.org",
