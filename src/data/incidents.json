@@ -1,5 +1,252 @@
 [
   {
+    "id": "greenpress-2026-12",
+    "company": "도서출판 그린",
+    "service": "도서출판 그린 (출판사 홈페이지 · 회원 및 거래처)",
+    "occurredDate": "2026-12-26",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "12월 26일 14:09~18:01 무단 접속 / 12월 29일 인지 / 12월 31일 공식 공지 / 1월 2일 보도",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "회원 및 거래처 관계자 (규모 미공개)",
+    "leakedItems": [
+      "회원 아이디·이름·재직 학교 및 학과·연락처·가입일",
+      "일부 회원의 이메일·집전화·휴대전화·직위·전공·강의과목",
+      "거래처 연락처·주소·대표자 및 담당자 이름·사업자번호·잔액 및 일부 거래 내역"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "홈페이지 관리자 화면 비인가 접속과 회원·거래처 정보 무단 조회",
+    "summary": "도서출판 그린의 홈페이지 관리자 화면에서 회원 및 거래처 정보가 무단 조회됐습니다. 출판사는 비밀번호를 암호화하지 않고 저장했으며 비밀번호와 생년월일, 비밀번호 찾기 답변의 조회 여부는 확인되지 않았다고 밝혔습니다. 출판사는 기존 회원제 홈페이지를 중단하고 관계기관에 신고했습니다.",
+    "officialCheckUrl": "http://www.greenpress.co.kr/notice.html",
+    "officialCheckLabel": "도서출판 그린 개인정보 유출 공식 공지",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "출판사가 안내한 전화번호(02-333-2574)로 피해 관련 사항을 문의하세요.",
+    "hotline": "02-333-2574",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030090",
+    "articleTitle": "도서출판 그린, 회원·거래처 정보 유출···비밀번호 암호화 無",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "기존 그린 홈페이지와 같은 비밀번호를 쓴 다른 서비스의 비밀번호를 변경하고 이메일 계정에 2단계 인증을 설정하세요.",
+      "출판사를 사칭한 계좌 변경이나 송금 요청은 평소 거래 연락처 또는 출판사 대표전화로 직접 확인하세요."
+    ]
+  },
+  {
+    "id": "gsmbiz-lgcns-2026-12",
+    "company": "GS엠비즈",
+    "service": "GS엠비즈 (임직원 인사시스템 Next-HR · LG CNS G-CSS 연계)",
+    "occurredDate": "2026-12-19",
+    "announcedDate": "2027-01-02",
+    "incidentPeriod": "12월 19일 위탁사 시스템 침해 및 유출 / 12월 28일 GS엠비즈 인지 / 1월 2일 보도",
+    "category": "솔루션·공급망",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "GS엠비즈 전·현직 임직원 (규모 미공개)",
+    "leakedItems": [
+      "사번·이름·회사 전화번호·휴대전화번호·주소·성별",
+      "일부 대상자의 직장·직급·근로경력·인사평가·근태·이메일·사진·생년월일·교육 내역·연봉 및 급여·상여액"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "인사시스템 위탁사 LG CNS의 지원시스템(G-CSS)에 대한 외부 비인가 접근",
+    "summary": "인사시스템 운영을 위탁받은 LG CNS의 지원시스템 침해로 GS엠비즈 전·현직 임직원의 개인정보가 유출됐습니다. 연락처 외에도 일부 대상자의 평가기록과 연봉, 급여·상여액 등 총 19종의 인사정보가 유출 범위에 포함됐으며, 대상자별 항목은 다릅니다.",
+    "officialCheckUrl": "https://www.gsmbiz.com/introduce/map",
+    "officialCheckLabel": "GS엠비즈 공식 대표 연락처",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "전·현직 임직원은 회사 공식 대표번호나 사내 인사 담당부서를 통해 본인 유출 항목 문의처를 확인하세요.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030089",
+    "articleTitle": "GS엠비즈, 전·현직 임직원 정보 유출···LG CNS 여파 계속",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "급여·평가·연말정산을 언급하며 인증정보나 송금을 요구하는 연락은 사내 인사 담당부서에 별도로 확인하세요."
+    ]
+  },
+  {
+    "id": "mainbiz-connect-2026-12",
+    "company": "한국경영혁신중소기업협회",
+    "service": "한국경영혁신중소기업협회 (메인비즈 상생플랫폼)",
+    "occurredDate": "2026-12-19",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "12월 19~21일 침해 / 12월 21일 서비스 재개 / 12월 31일 공식 공지",
+    "category": "통신·플랫폼",
+    "severity": "critical",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "메인비즈 상생플랫폼 회원 및 일부 첨부서류 정보주체 (규모 미공개)",
+    "leakedItems": [
+      "아이디·성명·기업명·대표자명·사업자등록번호·회원 구분·가입일·소속 연합회 및 지회",
+      "전화번호·팩스번호·이메일·주소",
+      "일부 첨부서류의 주민등록번호 전체 또는 일부·생년월일·계좌번호"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "외부 클라우드에 구축한 메인비즈 상생플랫폼 침해",
+    "summary": "메인비즈 상생플랫폼에서 회원정보와 일부 첨부파일이 유출됐습니다. 일부 첨부서류에는 주민등록번호와 계좌번호가 포함됐습니다. 협회는 개인별 유출 항목을 문자와 이메일로 안내했으며 회원 비밀번호 유출 여부와 관련해 확인된 정황은 없다고 밝혔습니다.",
+    "officialCheckUrl": "https://connect-mainbiz.or.kr/board/assconotice/view.do?postId=30",
+    "officialCheckLabel": "메인비즈 상생플랫폼 개인정보 유출 공식 공지",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "공식 공지와 개별 통지에서 본인에게 해당하는 항목과 협회 문의처를 확인하세요.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030088",
+    "articleTitle": "메인비즈협회, 상생플랫폼 침해···회원정보·첨부서류 주민번호 유출",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "회비 납부나 계좌 변경을 요청하는 연락은 협회 공식 채널로 직접 확인하세요.",
+      "주민등록번호나 계좌번호가 유출된 경우 본인 명의 계좌·회선과 금융거래에 이상이 없는지 확인하세요."
+    ]
+  },
+  {
+    "id": "donga-marathon-2026-12",
+    "company": "동아대학교",
+    "service": "동아대학교 (2018년 개교 72주년 기념 마라톤 참가 신청 자료)",
+    "occurredDate": "2026-12-30",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "2018년 참가 신청 자료 수집 / 2026년 12월 30일 타 기관 서버 보관 확인 / 12월 31일 공식 공지",
+    "category": "교육·채용",
+    "severity": "critical",
+    "tier": "minor",
+    "affectedCount": 1443,
+    "affectedLabel": "마라톤 신청자 1,443명 (중복 포함 자료 1,470건)",
+    "leakedItems": [
+      "이름·연락처·성별·이메일·비밀번호·생년월일·주소·혈액형·소속·학번 또는 직번",
+      "주민등록번호 149건·외국인등록번호 42건"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "비밀번호",
+      "연락처·주소"
+    ],
+    "cause": "참가 신청 사이트 외주 개발 과정에서 신청 자료가 다른 기관의 서버로 이전된 것으로 파악",
+    "summary": "동아대학교는 2018년 마라톤 신청자 1,443명의 개인정보가 담긴 자료가 대학의 관리 범위를 벗어나 다른 기관의 서버에 보관된 사실을 확인했습니다. 대학은 외부 공개나 악용 여부를 조사하면서 유출 사고에 준하는 보호 조치를 진행하고 있습니다.",
+    "officialCheckUrl": "https://www.donga.ac.kr/article/bbs-61/8584301?from=/community/notices",
+    "officialCheckLabel": "동아대학교 개인정보 유출 가능성 공식 공지",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "2018년 대회 신청자는 공식 공지에 안내된 대학 담당 부서에 문의하세요.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030087",
+    "articleTitle": "동아대학교, 2018년 마라톤 1,443명 정보 유출···타 기관 서버서 발견",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "당시 대회 신청에 쓴 비밀번호를 다른 서비스에서 사용 중이면 변경하세요.",
+      "대학이나 대회 관계자를 사칭해 피해 보상이나 본인확인을 요구하는 연락은 대학 공식 채널로 직접 확인하세요."
+    ]
+  },
+  {
+    "id": "medicnc-medicaldepot-2026-12",
+    "company": "메디씨앤씨",
+    "service": "메디씨앤씨 (메디칼데포 중고 의료기기 거래 플랫폼)",
+    "occurredDate": "2026-12-23",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "12월 23일 비인가 접근 / 12월 31일 인지 및 공식 공지",
+    "category": "커머스·유통",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "메디칼데포 회원 (규모 미공개)",
+    "leakedItems": [
+      "이름·아이디·이메일·전화 및 휴대전화번호·주소·생년월일·성별·직업·근무처",
+      "휴면회원의 비밀번호"
+    ],
+    "riskTags": [
+      "비밀번호",
+      "연락처·주소"
+    ],
+    "cause": "외부인이 메디칼데포 회원정보에 비인가 접근",
+    "summary": "메디칼데포 회원의 개인정보 10종이 유출됐습니다. 비밀번호는 휴면회원에 한해 유출 항목에 포함됐습니다. 회사는 접근을 차단하고 한국인터넷진흥원과 개인정보보호위원회에 신고 절차를 진행했습니다.",
+    "officialCheckUrl": "https://medicaldepot.medigate.net/notice/view?id=21",
+    "officialCheckLabel": "메디칼데포 개인정보 유출 공식 공지",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "공식 공지에서 확인된 항목과 피해 문의 방법을 확인하세요.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030086",
+    "articleTitle": "메디씨앤씨, 메디칼데포 회원정보 유출···휴면회원 비번·생년월일·근무처 포함",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "휴면 계정과 같은 비밀번호를 사용한 다른 서비스에서 비밀번호를 변경하세요.",
+      "거래처나 메디칼데포를 사칭한 송금·계좌 변경·앱 설치 요청은 공식 채널로 직접 확인하세요."
+    ]
+  },
+  {
+    "id": "jeisys-ehr-2026-12",
+    "company": "제이시스메디칼",
+    "service": "제이시스메디칼 (임직원 인사시스템 E-HR)",
+    "occurredDate": "2026-12-26",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "12월 26일 00:57~07:51 비인가 접근 / 12월 29일 확인 / 12월 31일 사과문",
+    "category": "교육·채용",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "일부 임직원 및 퇴직자 (규모 미공개)",
+    "leakedItems": [
+      "사번·성명·회사 이메일"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부인이 인사시스템(E-HR)에 비정상적으로 접근해 임직원 정보 조회",
+    "summary": "제이시스메디칼 인사시스템에서 일부 임직원과 퇴직자의 사번, 이름, 회사 이메일이 유출됐습니다. 회사는 인사시스템 접속을 차단하고 한국인터넷진흥원에 신고했으며 추가 유출 범위를 조사 중입니다.",
+    "officialCheckUrl": "https://career.jeisys.com/privacy",
+    "officialCheckLabel": "제이시스메디칼 공식 HR 및 개인정보 담당부서 연락처",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "임직원과 퇴직자는 회사 인사팀이나 공식 개인정보 보호담당부서에 사고 관련 문의 경로를 확인하세요.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030085",
+    "articleTitle": "제이시스메디칼, 임직원·퇴직자 정보 유출···인사시스템 침입",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "인사시스템과 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 변경하세요.",
+      "사내 인사 담당자를 사칭해 인증정보를 요청하는 이메일은 평소 연락처로 확인하세요."
+    ]
+  },
+  {
+    "id": "kmi-lgcns-2026-12",
+    "company": "KMI 한국의학연구소",
+    "service": "KMI 한국의학연구소 (임직원 인사시스템 HR:ON·NextHR · LG CNS G-CSS 연계)",
+    "occurredDate": "2026-12-19",
+    "announcedDate": "2027-01-01",
+    "incidentPeriod": "12월 19일 위탁사 비인가 접근 확인 / 12월 27일 위탁사 통보 / 12월 28일 연구소 인지 / 1월 1일 보도",
+    "category": "솔루션·공급망",
+    "severity": "critical",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "연구소 전·현직 임직원 (규모 미공개)",
+    "leakedItems": [
+      "사번·이름·평가기록·자격증",
+      "일부 임직원의 연락처·주소·인사이력·주민등록번호·계좌번호·급여",
+      "일부 임직원의 건강상태·진료기록·임신 관련 정보·종교 또는 정당 가입 정보·가족 개인정보"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "결제·계좌",
+      "연락처·주소"
+    ],
+    "cause": "인사시스템 위탁 운영사 LG CNS의 지원시스템(G-CSS)에 대한 외부 비인가 접근",
+    "summary": "LG CNS 지원시스템 침해로 KMI 한국의학연구소 전·현직 임직원 정보가 유출됐습니다. 연구소는 유출 대상이 임직원으로 한정됐다고 밝혔으며, 개인별 유출 항목을 문자로 안내할 예정이라고 설명했습니다.",
+    "officialCheckUrl": "https://www.kmi.or.kr/PRIVACY",
+    "officialCheckLabel": "KMI 공식 개인정보 보호담당부서 연락처",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "전·현직 임직원은 연구소의 개별 통지와 사내 인사·개인정보 담당부서에서 본인 유출 항목을 확인하세요.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030083",
+    "articleTitle": "KMI 한국의학연구소, 전·현직임직원 정보 유출···LG CNS 침해 여파",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "인사 안내를 사칭하며 주민등록번호나 계좌정보를 요청하는 연락은 사내 공식 경로에 확인하세요.",
+      "주민등록번호나 계좌번호가 유출된 경우 명의도용 알림과 금융거래 내역을 확인하세요."
+    ]
+  },
+  {
     "id": "sevenelec-healthnyou-2026-12",
     "company": "주식회사 세븐일렉 (더조인 · 헬스앤유)",
     "service": "세븐일렉 (헬스앤유 Health&U · 스마트 헬스케어 앱·서버)",
