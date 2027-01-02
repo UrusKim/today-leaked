@@ -144,6 +144,28 @@ function AdminPostImages({
   );
 }
 
+const BOT_LABELS: Record<string, { label: string; sub: string; badge?: string }> = {
+  'bot:adsense': { label: '애드센스 봇', sub: 'Mediapartners-Google', badge: 'AdSense' },
+  'bot:adsbot': { label: '구글 광고심사 봇', sub: 'AdsBot-Google', badge: 'AdSense' },
+  'bot:googlebot': { label: '구글 검색봇', sub: 'Googlebot', badge: 'SEO' },
+  'bot:google_other': { label: '구글 검사·기타 봇', sub: 'GoogleOther / Inspection', badge: 'SEO' },
+  'bot:naver_yeti': { label: '네이버 검색봇', sub: 'Yeti', badge: 'SEO' },
+  'bot:daum': { label: '다음 검색봇', sub: 'Daumoa', badge: 'SEO' },
+  'bot:bingbot': { label: 'Bing 검색봇', sub: 'Bingbot', badge: 'SEO' },
+  'bot:applebot': { label: 'Apple 검색봇', sub: 'Applebot', badge: 'SEO' },
+  'bot:openai': { label: 'OpenAI 봇', sub: 'GPTBot / OAI-SearchBot', badge: 'AI' },
+  'bot:anthropic': { label: 'Claude 봇', sub: 'ClaudeBot', badge: 'AI' },
+  'bot:perplexity': { label: 'Perplexity 봇', sub: 'PerplexityBot', badge: 'AI' },
+  'bot:bytespider': { label: '바이트스파이더', sub: 'Bytespider', badge: 'AI' },
+  'bot:yandex': { label: 'Yandex 봇', sub: 'YandexBot', badge: 'SEO' },
+  'bot:search_other': { label: '기타 검색봇', sub: 'DuckDuck / Baidu 등', badge: 'SEO' },
+  'bot:social_preview': { label: 'SNS 미리보기 봇', sub: '카톡·페북·슬랙·X 스크랩', badge: 'SNS' },
+  'bot:seo_crawler': { label: 'SEO 분석 봇', sub: 'Ahrefs / Semrush 등', badge: 'Crawler' },
+  'bot:monitor': { label: '성능·모니터링 봇', sub: 'Lighthouse / Uptime', badge: 'Monitor' },
+  'bot:headless': { label: '헤드리스·자동화 봇', sub: 'HeadlessChrome / webdriver', badge: 'Auto' },
+  'bot:other': { label: '기타 크롤러', sub: 'generic bot/crawler', badge: 'Bot' },
+};
+
 const SOURCE_LABELS: Record<string, string> = {
   direct: '직접 접속 (기존 통합)',
   'direct:desktop': '직접 접속 · PC (카톡PC·슬랙·URL)',
@@ -257,8 +279,14 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 
 function formatSourceLabel(key: string): { label: string; sub: string } {
+  if (BOT_LABELS[key]) {
+    return { label: `🤖 ${BOT_LABELS[key].label}`, sub: BOT_LABELS[key].sub };
+  }
   if (SOURCE_LABELS[key]) {
     return { label: SOURCE_LABELS[key], sub: key.replace(/^ref:/, '').replace(/_/g, '.') };
+  }
+  if (key.startsWith('bot:')) {
+    return { label: `🤖 ${key.slice(4)}`, sub: key };
   }
   if (key.startsWith('ref:')) {
     const host = key.slice(4).replace(/_/g, '.');
@@ -650,6 +678,41 @@ export default function AdminPage() {
     }
     return agg;
   }, [dayStats, selectedDate]);
+
+  const activeBots = useMemo(() => {
+    const entries = Object.entries(activeEvents)
+      .filter(([k]) => k.startsWith('bot:') && k !== 'bot:total')
+      .sort((a, b) => b[1] - a[1]);
+    const totalCrawls =
+      activeEvents['bot:total'] ?? entries.reduce((sum, [, v]) => sum + v, 0);
+    const botSourceCount = activeSources.entries
+      .filter(([k]) => k.startsWith('bot:'))
+      .reduce((sum, [, v]) => sum + v, 0);
+    const adsenseCount =
+      (activeEvents['bot:adsense'] ?? 0) + (activeEvents['bot:adsbot'] ?? 0);
+    return { entries, totalCrawls, botSourceCount, adsenseCount };
+  }, [activeEvents, activeSources]);
+
+  const hourlyStats = useMemo(() => {
+    const hours = Array.from({ length: 24 }, (_, h) => {
+      const hh = String(h).padStart(2, '0');
+      const total = activeEvents[`hr:${hh}`] ?? 0;
+      const bots = activeEvents[`bot_hr:${hh}`] ?? 0;
+      return { hh, total, bots };
+    });
+    const maxVal = Math.max(1, ...hours.map((x) => Math.max(x.total, x.bots)));
+    const totalRecorded = hours.reduce((s, x) => s + x.total, 0);
+    const pages = {
+      home: activeEvents['pg:home'] ?? 0,
+      breach: activeEvents['pg:breach'] ?? 0,
+      story: activeEvents['pg:story'] ?? 0,
+      hub: activeEvents['pg:hub'] ?? 0,
+      botHome: activeEvents['bot_pg:home'] ?? 0,
+      botBreach: activeEvents['bot_pg:breach'] ?? 0,
+      botHub: (activeEvents['bot_pg:hub'] ?? 0) + (activeEvents['bot_pg:story'] ?? 0),
+    };
+    return { hours, maxVal, totalRecorded, pages };
+  }, [activeEvents]);
 
   const maxDayVisitors = useMemo(
     () => Math.max(1, ...dayStats.map((d) => d.visitors)),
@@ -1117,6 +1180,122 @@ export default function AdminPage() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Hourly KST Traffic & Entry Page Panel */}
+        <section className="adm-panel" style={{ marginBottom: 14 }}>
+          <div className="adm-panel-head">
+            <h2>
+              시간대별 접속 추이 (KST 00–23시){' '}
+              <span className="adm-scope mono">
+                {selectedDate === 'ALL' ? '기간 전체' : selectedDate}
+              </span>
+            </h2>
+            <span>
+              집계 {hourlyStats.totalRecorded.toLocaleString()}건 · 메인 {hourlyStats.pages.home} · 상세 {hourlyStats.pages.breach} · 제작기 {hourlyStats.pages.story} · 허브 {hourlyStats.pages.hub}
+            </span>
+          </div>
+          {hourlyStats.totalRecorded === 0 && activeBots.totalCrawls === 0 ? (
+            <div className="adm-empty">
+              시간대별 집계는 배포 시점 이후 접속부터 실시간으로 누적됩니다.
+            </div>
+          ) : (
+            <div className="adm-hchart">
+              {hourlyStats.hours.map(({ hh, total, bots }) => {
+                const hPct = total > 0 ? Math.max(8, Math.round((total / hourlyStats.maxVal) * 100)) : 2;
+                const bPct = bots > 0 ? Math.max(8, Math.round((bots / hourlyStats.maxVal) * 100)) : 0;
+                return (
+                  <div
+                    key={hh}
+                    className="adm-hcol"
+                    title={`${hh}시: 접속 ${total}건 · 봇 탐지 ${bots}회`}
+                  >
+                    <span className="adm-hnum mono">{total > 0 ? total : ''}</span>
+                    <div className="adm-htrack">
+                      <span className="adm-hbar" style={{ height: `${hPct}%` }} />
+                      {bots > 0 && (
+                        <span className="adm-hbar-bot" style={{ height: `${bPct}%` }} />
+                      )}
+                    </div>
+                    <span className="adm-hlbl mono">{hh}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* Crawler & Bot Telemetry Panel (Non-blocking, Visitor Count Preserved) */}
+        <section className="adm-panel" style={{ marginBottom: 14 }}>
+          <div className="adm-panel-head">
+            <h2>
+              크롤러 · 봇 실시간 추적{' '}
+              <span className="adm-scope mono">
+                {selectedDate === 'ALL' ? '기간 전체' : selectedDate}
+              </span>
+            </h2>
+            <span>
+              총 {activeBots.totalCrawls.toLocaleString()}회 탐지
+              {activeBots.adsenseCount > 0 && ` · 애드센스 계열 ${activeBots.adsenseCount.toLocaleString()}회`}
+              {(hourlyStats.pages.botHome > 0 || hourlyStats.pages.botBreach > 0) &&
+                ` · 메인 ${hourlyStats.pages.botHome} / 상세 ${hourlyStats.pages.botBreach}`}
+              {' · 비차단(방문자 카운트 유지)'}
+            </span>
+          </div>
+          {activeBots.entries.length === 0 ? (
+            <div className="adm-empty">
+              해당 기간에 탐지된 크롤러·봇이 아직 없습니다. (Mediapartners-Google · AdsBot · Googlebot · Yeti · Bingbot · AI 봇 · Headless 자동 식별 중)
+            </div>
+          ) : (
+            <div className="adm-src-list">
+              {activeBots.entries.map(([key, count], idx) => {
+                const info = BOT_LABELS[key] || { label: key.slice(4), sub: key };
+                const pct = activeBots.totalCrawls > 0 ? (count / activeBots.totalCrawls) * 100 : 0;
+                const maxCnt = activeBots.entries[0]?.[1] || 1;
+                const barPct = Math.max(4, Math.round((count / maxCnt) * 100));
+                return (
+                  <div key={key} className="adm-src-row">
+                    <div className="adm-src-lbl">
+                      <strong>
+                        {info.label}
+                        {info.badge && (
+                          <span
+                            className="mono"
+                            style={{
+                              marginLeft: 6,
+                              fontSize: 10,
+                              padding: '1px 5px',
+                              borderRadius: 4,
+                              background:
+                                info.badge === 'AdSense'
+                                  ? 'var(--red-bg)'
+                                  : 'var(--ui-active-bg)',
+                              color:
+                                info.badge === 'AdSense'
+                                  ? 'var(--red-pale)'
+                                  : 'var(--ui-accent)',
+                            }}
+                          >
+                            {info.badge}
+                          </span>
+                        )}
+                      </strong>
+                      <small className="mono">{info.sub}</small>
+                    </div>
+                    <div className="adm-src-track">
+                      <div
+                        className={`adm-src-bar c-${idx % 5}`}
+                        style={{ width: `${barPct}%` }}
+                      />
+                    </div>
+                    <div className="adm-src-val mono">
+                      {count.toLocaleString()}회 <span>{pct.toFixed(1)}%</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* Daily Table */}

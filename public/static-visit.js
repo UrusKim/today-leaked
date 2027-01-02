@@ -98,8 +98,64 @@
     return attr;
   }
 
+  function getKstHourString() {
+    var now = new Date();
+    var kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+    return kst.toISOString().slice(11, 13);
+  }
+
+  function detectPageGroup() {
+    var p = (location.pathname || '/').toLowerCase();
+    if (p === '/' || p === '/index.html') return 'home';
+    if (p.indexOf('/breach/') === 0) return 'breach';
+    if (p.indexOf('/story') === 0) return 'story';
+    if (p.indexOf('/monthly/') === 0 || p.indexOf('/category/') === 0 || p.indexOf('/check') === 0) return 'hub';
+    return 'other';
+  }
+
+  function detectBotKey() {
+    try {
+      var ua = (navigator && navigator.userAgent) || '';
+      if (/Mediapartners-Google/i.test(ua)) return 'bot:adsense';
+      if (/AdsBot-Google/i.test(ua)) return 'bot:adsbot';
+      if (/Google-InspectionTool|GoogleOther|Storebot-Google|Google-Extended|Google-Read-Aloud/i.test(ua)) {
+        return 'bot:google_other';
+      }
+      if (/Googlebot/i.test(ua)) return 'bot:googlebot';
+      if (/Yeti/i.test(ua)) return 'bot:naver_yeti';
+      if (/Daumoa|Daum\/\d/i.test(ua)) return 'bot:daum';
+      if (/bingbot|bingpreview|msnbot|adidxbot/i.test(ua)) return 'bot:bingbot';
+      if (/Applebot/i.test(ua)) return 'bot:applebot';
+      if (/GPTBot|OAI-SearchBot|ChatGPT-User/i.test(ua)) return 'bot:openai';
+      if (/ClaudeBot|Claude-Web|anthropic-ai/i.test(ua)) return 'bot:anthropic';
+      if (/PerplexityBot|Perplexity-User/i.test(ua)) return 'bot:perplexity';
+      if (/Bytespider/i.test(ua)) return 'bot:bytespider';
+      if (/YandexBot|Yandex/i.test(ua)) return 'bot:yandex';
+      if (/DuckDuckBot|Baiduspider|Sogou|SeznamBot|Qwantify/i.test(ua)) return 'bot:search_other';
+      if (/facebookexternalhit|Facebot|kakaotalk-scrap|Twitterbot|Slackbot|Discordbot|LinkedInBot|TelegramBot|WhatsApp\//i.test(ua)) {
+        return 'bot:social_preview';
+      }
+      if (/AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|DataForSeoBot|BLEXBot|Screaming Frog/i.test(ua)) {
+        return 'bot:seo_crawler';
+      }
+      if (/Chrome-Lighthouse|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot/i.test(ua)) {
+        return 'bot:monitor';
+      }
+      if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua) || (navigator && navigator.webdriver === true)) {
+        return 'bot:headless';
+      }
+      if (/\b(bot|crawler|spider|slurp|scraper|archiver)\b/i.test(ua)) return 'bot:other';
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function detectSourceKey() {
     try {
+      var botKey = detectBotKey();
+      if (botKey) return botKey;
+
       var redir = readAndConsumeRedirectAttr();
       var redirectedRef = sanitizeSegment(redir.r, 56);
       if (redirectedRef) return 'ref:' + redirectedRef;
@@ -240,6 +296,14 @@
     } catch (e) {}
   }
 
+  // 0. Non-blocking bot/crawler telemetry (keeps visitor count intact, fires immediately with keepalive)
+  var kstHour = getKstHourString();
+  var pageGroup = detectPageGroup();
+  var detectedBotKey = detectBotKey();
+  if (detectedBotKey) {
+    trackEvents([detectedBotKey, 'bot:total', 'bot_hr:' + kstHour, 'bot_pg:' + pageGroup]);
+  }
+
   // 1. Capture entry source into sessionStorage so navigating to "/" never loses referrer
   var sourceKey = detectSourceKey();
   try {
@@ -258,11 +322,13 @@
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: 'true',
+        keepalive: true,
       })
         .then(function (putRes) {
           if (putRes && putRes.ok) {
             var srcPayload = {};
             srcPayload[sourceKey] = { '.sv': { increment: 1 } };
+            trackEvents(['hr:' + kstHour, 'pg:' + pageGroup]);
             return Promise.all([
               fetch(RTDB_VISITS + '/totals.json', {
                 method: 'PATCH',
@@ -369,7 +435,7 @@
           localStorage.setItem('today-leaked:theme', next);
         } catch (e) {}
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', next === 'light' ? '#f6f4ef' : '#171c26');
+        if (meta) meta.setAttribute('content', next === 'light' ? '#e8ecef' : '#131822');
         syncLabel();
       });
     }

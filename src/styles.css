@@ -6716,3 +6716,83 @@ html:not([data-theme='light']) .stats-kpi-cell.is-clickable.is-active {
     font-size: 12px;
   }
 }
+
+/* Admin 24-Hour KST Bar Chart */
+.adm-hchart {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  align-items: end;
+  height: 118px;
+  padding-top: 8px;
+}
+
+.adm-hcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+
+.adm-hnum {
+  font-size: 9.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.adm-htrack {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.adm-hbar {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: var(--ui-accent);
+  opacity: 0.72;
+  min-height: 2px;
+}
+
+.adm-hbar-bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--red-soft);
+  opacity: 0.88;
+}
+
+.adm-hlbl {
+  font-size: 9.5px;
+  color: var(--muted-2);
+  margin-top: 4px;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .adm-hchart {
+    gap: 2px;
+    height: 104px;
+  }
+
+  .adm-hnum {
+    display: none;
+  }
+
+  .adm-hlbl {
+    font-size: 8.5px;
+  }
+
+  .adm-hcol:nth-child(2n) .adm-hlbl {
+    opacity: 0.45;
+  }
+}

@@ -213,9 +213,85 @@ function consumeRedirectAttr(): { r: string; from: string } {
   return attr;
 }
 
+function detectBotKey(): string | null {
+  try {
+    if (typeof navigator === 'undefined') return null;
+    const ua = navigator.userAgent || '';
+    // Check AdSense / AdsBot before generic Googlebot
+    if (/Mediapartners-Google/i.test(ua)) return 'bot:adsense';
+    if (/AdsBot-Google/i.test(ua)) return 'bot:adsbot';
+    if (/Google-InspectionTool|GoogleOther|Storebot-Google|Google-Extended|Google-Read-Aloud/i.test(ua)) {
+      return 'bot:google_other';
+    }
+    if (/Googlebot/i.test(ua)) return 'bot:googlebot';
+    if (/Yeti/i.test(ua)) return 'bot:naver_yeti';
+    if (/Daumoa|Daum\/\d/i.test(ua)) return 'bot:daum';
+    if (/bingbot|bingpreview|msnbot|adidxbot/i.test(ua)) return 'bot:bingbot';
+    if (/Applebot/i.test(ua)) return 'bot:applebot';
+    if (/GPTBot|OAI-SearchBot|ChatGPT-User/i.test(ua)) return 'bot:openai';
+    if (/ClaudeBot|Claude-Web|anthropic-ai/i.test(ua)) return 'bot:anthropic';
+    if (/PerplexityBot|Perplexity-User/i.test(ua)) return 'bot:perplexity';
+    if (/Bytespider/i.test(ua)) return 'bot:bytespider';
+    if (/YandexBot|Yandex/i.test(ua)) return 'bot:yandex';
+    if (/DuckDuckBot|Baiduspider|Sogou|SeznamBot|Qwantify/i.test(ua)) return 'bot:search_other';
+    if (
+      /facebookexternalhit|Facebot|kakaotalk-scrap|Twitterbot|Slackbot|Discordbot|LinkedInBot|TelegramBot|WhatsApp\//i.test(
+        ua
+      )
+    ) {
+      return 'bot:social_preview';
+    }
+    if (/AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|DataForSeoBot|BLEXBot|Screaming Frog/i.test(ua)) {
+      return 'bot:seo_crawler';
+    }
+    if (/Chrome-Lighthouse|Lighthouse|PageSpeed|GTmetrix|Pingdom|UptimeRobot/i.test(ua)) {
+      return 'bot:monitor';
+    }
+    if (
+      /HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(ua) ||
+      Boolean((navigator as Navigator & { webdriver?: boolean }).webdriver)
+    ) {
+      return 'bot:headless';
+    }
+    if (/\b(bot|crawler|spider|slurp|scraper|archiver)\b/i.test(ua)) {
+      return 'bot:other';
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function getKstHourString(): string {
+  const now = new Date();
+  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(11, 13);
+}
+
+function recordVisitTelemetryEvents(todayStr: string, keys: string[]): void {
+  try {
+    const payload: Record<string, { '.sv': { increment: number } }> = {};
+    for (const k of keys) {
+      if (k) payload[k] = { '.sv': { increment: 1 } };
+    }
+    if (Object.keys(payload).length === 0) return;
+    fetch(`${RTDB_ROOT}/events/${todayStr}.json`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // ignore tracking failures
+  }
+}
+
 function detectTrafficSourceKey(): string {
   try {
     if (typeof window === 'undefined') return 'direct:desktop';
+
+    const botKey = detectBotKey();
+    if (botKey) return botKey;
 
     const redir = consumeRedirectAttr();
     const redirectedRef = sanitizeSourceSegment(redir.r, 56);
@@ -349,6 +425,13 @@ function detectTrafficSourceKey(): string {
 export async function trackAndFetchVisits(): Promise<VisitStats | null> {
   try {
     const todayStr = getKstDateString();
+    const kstHour = getKstHourString();
+    const botKey = detectBotKey();
+    if (botKey) {
+      // Fire immediately with keepalive so fast-closing crawlers are still logged; visitor count stays intact
+      recordVisitTelemetryEvents(todayStr, [botKey, 'bot:total', `bot_hr:${kstHour}`, 'bot_pg:home']);
+    }
+
     const visitorId = getOrCreateVisitorId();
     const visitedMarkKey = `today-leaked:visited:${todayStr}`;
     const detectedSource = rememberTrafficSource(detectTrafficSourceKey());
@@ -360,20 +443,24 @@ export async function trackAndFetchVisits(): Promise<VisitStats | null> {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: 'true',
+          keepalive: true,
         }
       );
 
       if (putRes.ok) {
+        recordVisitTelemetryEvents(todayStr, [`hr:${kstHour}`, 'pg:home']);
         await Promise.all([
           fetch(`${RTDB_BASE}/totals.json`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ count: { '.sv': { increment: 1 } } }),
+            keepalive: true,
           }),
           fetch(`${RTDB_BASE}/sources/${todayStr}.json`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ [detectedSource]: { '.sv': { increment: 1 } } }),
+            keepalive: true,
           }),
         ]);
         localStorage.setItem(visitedMarkKey, '1');
