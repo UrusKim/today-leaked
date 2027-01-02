@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://leakedtoday.com/category/public/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
@@ -47,6 +47,12 @@
     <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/monthly/2027-01/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://leakedtoday.com/monthly/2026-12/</loc>
@@ -147,6 +153,12 @@
   <url>
     <loc>https://leakedtoday.com/breach/gsmbiz-lgcns-2026-12/</loc>
     <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://leakedtoday.com/breach/donor-cheoumsoft-2027-01/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
