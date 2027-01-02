@@ -1,5 +1,42 @@
 [
   {
+    "id": "flyingdoctor-mobidoc-2026-12",
+    "company": "플라잉닥터",
+    "service": "플라잉닥터 (모비닥 · 의료진 로그인 연동)",
+    "occurredDate": "2026-12-19",
+    "announcedDate": "2026-12-21",
+    "incidentPeriod": "12월 19일 오전 7시 20분대~7시 40분경 유출 / 12월 21일 공식 공지 / 1월 2일 보도",
+    "category": "통신·플랫폼",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "모비닥을 이용하는 일부 의료진 (규모 미공개)",
+    "leakedItems": [
+      "성명",
+      "의료인 면허번호",
+      "휴대전화번호"
+    ],
+    "riskTags": [
+      "주민·신분증",
+      "연락처·주소"
+    ],
+    "cause": "모비닥 로그인 연동 기능의 보안 취약점을 통한 외부 무단 접근",
+    "summary": "플라잉닥터는 모비닥 로그인 연동 기능에 대한 외부 무단 접근으로 일부 의료진의 개인정보가 유출됐다고 밝혔습니다. 개인별 유출 항목은 다르며, 전체 피해 인원은 공개되지 않았습니다. 회사는 사고 당일 로그인 연동 인증 절차를 강화해 무단 접근을 차단하고 관계기관에 신고했습니다.",
+    "officialCheckUrl": "https://mobidoc.us/notice/privacy-incident.html",
+    "officialCheckLabel": "모비닥 개인정보 유출 공식 공지",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "공식 공지를 확인하고 플라잉닥터 고객지원팀(031-926-2701, 10:00~19:00) 또는 help@mobidoc.us로 본인의 유출 여부와 항목을 문의하세요.",
+    "hotline": "031-926-2701",
+    "articleUrl": "https://www.dailysecu.com/news/articleView.html?idxno=210670",
+    "articleTitle": "의료 플랫폼 모비닥 해킹…의료진 면허번호·휴대전화번호 유출",
+    "articleSource": "데일리시큐",
+    "actionTips": [
+      "의료기관이나 의료 관련 단체를 사칭해 개인정보·인증번호를 요구하면 기존에 알고 있는 공식 연락처로 확인하세요.",
+      "의료진 명의나 면허번호 도용이 의심되면 플라잉닥터 고객지원팀에 접수하세요."
+    ]
+  },
+  {
     "id": "sebang-lithium-battery-srm-2026-12",
     "company": "세방리튬배터리",
     "service": "세방리튬배터리 (협력사 관리 시스템 SRM)",
