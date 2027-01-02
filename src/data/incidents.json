@@ -1,5 +1,40 @@
 [
   {
+    "id": "megazonesoft-workspace-billing-2026-12",
+    "company": "메가존소프트",
+    "service": "메가존소프트 (Google Workspace 이용 내역서 발송 시스템)",
+    "occurredDate": "2026-11-30",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "11월 30일~12월 1일 비정상 접근 / 12월 29일 인지 / 12월 31일 고객사 통지",
+    "category": "솔루션·공급망",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "일부 Google Workspace 고객사 정산 담당자 (규모 미공개)",
+    "leakedItems": [
+      "이용 내역서 수신자 이름·이메일 주소",
+      "회사명·대표자명·사업장 소재지·사업자등록번호",
+      "이용 중인 Google Workspace 상품명"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "Google Workspace 월별 이용 내역서 발송 시스템에 대한 외부 비정상 접근",
+    "summary": "메가존소프트는 이용 내역서 발송 시스템에 외부에서 비정상적으로 접근해 일부 고객사의 정산 담당자 이름과 이메일 등 7개 항목이 유출됐다고 밝혔습니다. 회사에 따르면 이 시스템에는 고객의 Google Workspace 이메일, 문서, 파일이 저장되지 않습니다. 회사는 비정상 접근을 차단하고 보안 패치를 적용했으며, 12월 31일 고객사에 통지하고 관계기관에 신고했습니다.",
+    "officialCheckUrl": "https://www.megazonesoft.com/",
+    "officialCheckLabel": "메가존소프트 홈페이지 (유출 안내 팝업 게시처)",
+    "linkType": "home",
+    "checkStatus": "notice",
+    "checkGuide": "2026년 12월 31일 회사가 정산 담당자에게 보낸 개별 통지를 확인하세요. 회사는 홈페이지에서 정산 담당자 이메일 또는 사업자등록번호로 조회할 수 있다고 안내했습니다. 홈페이지에 조회 메뉴가 보이지 않으면 기존 담당 창구로 문의하세요.",
+    "articleUrl": "https://www.newsspace.kr/news/article.html?no=18029",
+    "articleTitle": "[이슈&논란] 호스팅케이알 이어 메가존소프트까지 \"열흘 새 계열사 두 번째 유출\"…구글 워크스페이스 '정산 담당자' 정보까지 유출",
+    "articleSource": "뉴스스페이스",
+    "actionTips": [
+      "청구서 미납, 정산 계좌 변경, 환불을 안내하는 메시지의 링크를 열기 전에 평소 이용하던 거래처 연락처로 사실을 확인하세요.",
+      "금융정보나 수신자 정보 변경을 요구하는 이메일이나 문자에는 응답하지 말고 사내 정산·보안 담당자에게 알리세요."
+    ]
+  },
+  {
     "id": "donor-cheoumsoft-2027-01",
     "company": "사랑의장기기증운동본부",
     "service": "사랑의장기기증운동본부 (이메일 발송 · 수탁사 처음소프트)",
