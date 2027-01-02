@@ -1,5 +1,108 @@
 [
   {
+    "id": "sebang-lithium-battery-srm-2026-12",
+    "company": "세방리튬배터리",
+    "service": "세방리튬배터리 (협력사 관리 시스템 SRM)",
+    "occurredDate": "2026-12-27",
+    "announcedDate": "2027-01-02",
+    "incidentPeriod": "12월 27일 유출 / 12월 30일 정오 인지 / 1월 2일 공식 공지",
+    "category": "솔루션·공급망",
+    "severity": "high",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "협력사 관리 시스템(SRM) 이용자 (규모 미공개)",
+    "leakedItems": [
+      "협력사 계정 코드와 일방향 암호화된 비밀번호",
+      "회사명·회사 전화번호·이메일·휴대전화번호"
+    ],
+    "riskTags": [
+      "비밀번호",
+      "연락처·주소"
+    ],
+    "cause": "외부인의 협력사 관리 시스템 무단 접근",
+    "summary": "세방리튬배터리는 외부인의 무단 접근으로 협력사 관리 시스템 이용자의 계정 코드와 연락처 등 6개 항목이 유출됐다고 밝혔습니다. 회사는 12월 30일 외부 사이트의 정보 판매 추정 게시물을 보고 사고를 인지했습니다. 해당 시스템과 서버를 중단하고 한국인터넷진흥원에 신고했으며, 추가 유출 항목을 조사하고 있습니다.",
+    "officialCheckUrl": "https://www.slbattery.co.kr/#popup13",
+    "officialCheckLabel": "세방리튬배터리 개인정보 유출 안내 팝업",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "회사 홈페이지의 유출 안내 팝업에서 대상과 항목을 확인하세요. 피해가 의심되면 회사가 안내한 이앤에스글로벌 보안전략팀(securityteam@ensglobal.co.kr)에 문의하세요.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030093",
+    "articleTitle": "세방리튬배터리, 협력사 계정·연락처 유출···서버 중지·차단",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "협력사 관리 시스템과 같은 비밀번호를 쓴 다른 서비스의 비밀번호를 즉시 바꾸세요.",
+      "회사나 협력사를 사칭해 정산 정보나 인증번호를 요구하면 기존 업무 연락처로 확인하세요."
+    ]
+  },
+  {
+    "id": "bbtree-utoimage-2026-12",
+    "company": "비비트리",
+    "service": "비비트리 (유토이미지 작가 등록 시스템)",
+    "occurredDate": "2026-12-30",
+    "announcedDate": "2026-12-31",
+    "incidentPeriod": "12월 30일 21:15 유출 정황 인지 / 12월 31일 공식 공지 / 1월 2일 보도",
+    "category": "통신·플랫폼",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "유토이미지 일부 등록 작가 (실제 유출 범위 조사 중)",
+    "leakedItems": [
+      "작가 성명·휴대전화번호·이메일 주소 (유출 가능성)",
+      "작가 신청서에 포함된 정보 (유출 가능성)"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "외부 비정상 접근으로 작가 등록 정보 유출 정황 확인",
+    "summary": "비비트리는 유토이미지에서 외부 비정상 접근을 발견하고 일부 작가 등록 정보가 유출됐을 가능성을 공지했습니다. 회사는 정황을 확인한 직후 사이트를 점검 상태로 전환하고 해외 접속을 차단했으며, 유출 가능성이 있는 작가에게 이메일로 안내했습니다. 일반 고객의 개인정보나 결제정보 유출 정황은 현재까지 확인되지 않았습니다.",
+    "officialCheckUrl": "https://www.utoimage.com/?m=customer.notice",
+    "officialCheckLabel": "유토이미지 공지사항의 ‘개인정보 유출 관련 안내’",
+    "linkType": "board",
+    "checkStatus": "notice",
+    "checkGuide": "작가 등록 이메일로 받은 개별 안내와 공지사항 상단의 2026년 12월 31일자 공지를 확인하세요. 관련 안내 메일에는 링크가 포함되지 않는다고 회사가 밝혔습니다.",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030092",
+    "articleTitle": "비비트리, 유토이미지 작가 정보 유출 정황···결제정보 미확인",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "작가 등록이나 정산을 사칭하는 메일의 링크를 열지 말고 공식 고객지원 채널에서 확인하세요.",
+      "비밀번호·인증번호·계좌 정보를 요구하는 전화나 메시지에 응하지 마세요."
+    ]
+  },
+  {
+    "id": "torder-matrixcloud-2026-12",
+    "company": "티오더",
+    "service": "티오더 (고객센터 상담 시스템 · 수탁사 매트릭스클라우드)",
+    "occurredDate": "2026-12-25",
+    "announcedDate": "2026-12-30",
+    "incidentPeriod": "12월 25일 유출 / 12월 28일 티오더 통보 / 12월 30일 공식 공지·개별 문자 안내 / 1월 2일 보도",
+    "category": "솔루션·공급망",
+    "severity": "medium",
+    "tier": "minor",
+    "affectedCount": null,
+    "affectedLabel": "티오더 고객센터를 이용한 일부 고객 (규모 미공개)",
+    "leakedItems": [
+      "전화번호·통화 날짜·통화 식별번호"
+    ],
+    "riskTags": [
+      "연락처·주소"
+    ],
+    "cause": "상담 솔루션 수탁사 매트릭스클라우드 서버 무단 접근으로 음성 콜백 녹음 파일명 목록 반출",
+    "summary": "티오더 고객센터 상담 시스템을 운영하는 매트릭스클라우드의 서버에서 음성 콜백 녹음 파일명 목록이 반출돼 일부 고객의 전화번호와 통화 정보가 유출됐습니다. 이름·주소·상담 내용·녹음 음성의 유출은 현재까지 확인되지 않았습니다. 티오더는 12월 28일 수탁사로부터 통보받고 12월 30일 유출 대상 고객에게 문자로 안내했습니다.",
+    "officialCheckUrl": "https://www.torder.com/ceoGuide/post/notice4",
+    "officialCheckLabel": "티오더 고객센터 상담 시스템 개인정보 유출 공지",
+    "linkType": "notice",
+    "checkStatus": "notice",
+    "checkGuide": "2026년 12월 30일자 개별 문자와 티오더 공식 공지를 확인하세요. 유출 관련 문의는 티오더 고객지원(1644-4425)으로 연락하세요.",
+    "hotline": "1644-4425",
+    "articleUrl": "https://www.nbntv.co.kr/news/articleView.html?idxno=4030094",
+    "articleTitle": "티오더, 고객센터 이용자 번호 유출···자체 시스템 연관 無",
+    "articleSource": "내외경제TV",
+    "actionTips": [
+      "티오더나 금융기관을 사칭해 인증번호·계좌번호·송금을 요구하는 연락에 응하지 마세요.",
+      "상담이나 피해 보상을 언급하는 문자에 링크가 있으면 열기 전에 공식 고객지원으로 확인하세요."
+    ]
+  },
+  {
     "id": "megazonesoft-workspace-billing-2026-12",
     "company": "메가존소프트",
     "service": "메가존소프트 (Google Workspace 이용 내역서 발송 시스템)",
